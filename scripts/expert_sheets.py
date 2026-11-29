@@ -191,3 +191,38 @@ def build() -> None:
 
 if __name__ == "__main__":
     build()
+
+
+def build_sets(n_sets: int = 5) -> list[Path]:
+    """Split the 50 answers into balanced sets (round-robin, so topics and languages mix) for many raters.
+    Each rater fills one set; with 20 raters and 5 sets every answer gets 4 independent ratings."""
+    files = sorted(OUT.glob("answers_*.json"))
+    data = json.loads(files[-1].read_text(encoding="utf-8"))
+    out = []
+    for k in range(n_sets):
+        letter = "ABCDE"[k]
+        subset = {**data, "answers": data["answers"][k::n_sets]}
+        wb = Workbook()
+        _readme(wb, f"PRAMAAN answer review — external Ayurveda expert, set {letter} ({len(subset['answers'])} answers)", [
+            "Thank you for helping validate PRAMAAN for the AyushTech Innovate challenge (Techfest, IIT Bombay).",
+            "PRAMAAN shows original verses from the Caraka (Charaka) Saṃhitā and Aṣṭāṅga Hṛdaya and lets AyurParam explain them.",
+            "Each row is exactly what the app showed for that question; the verse id after each sentence is the verse it cites.",
+            "",
+            "Please fill the 'Rater' tab first, then rate each answer in '1 Answers':",
+            "• Q1 Relevance: are the verses shown the right ones for this question? (Yes / Partly / No)",
+            "• Q2 Faithfulness: does each explanation sentence say what its cited verse says? (Yes / Partly / No / No explanation)",
+            "• Q3 Clinical correctness: is the explanation correct from an Ayurveda standpoint? (Yes / Partly / No / No explanation)",
+            "• Q4 Overall: would you accept this answer for a BAMS student? (Good / Acceptable / Poor)",
+            "• Please rate on your own, without discussing with other reviewers. It takes about 30 minutes.",
+        ])
+        ws = wb.create_sheet("Rater")
+        _head(ws, [("Field", 34), ("Your answer", 50)])
+        for r, field in enumerate(["Name", "Designation (e.g. Professor, Kayachikitsa)", "Institution",
+                                   "Qualification (BAMS / MD / PhD)", "Years of experience",
+                                   "May we print your name and designation in our report? (Yes / No)"], start=2):
+            _row(ws, r, [field, None], fill_from=2)
+        answers_sheet(wb, subset)
+        f = DELIVER / f"PRAMAAN_Review_Expert_Set_{letter}.xlsx"
+        wb.save(f)
+        out.append(f)
+    return out
