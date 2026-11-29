@@ -27,14 +27,16 @@ from .terms import IAST_LETTERS, Terminology, deva_to_iast, has_devanagari, nfc
 
 NEG_RE = re.compile(rf"(?<![{IAST_LETTERS}])(?:na|nā|naiva|varjayet|varjayed|tyajet|tyajed|varjya\w*|niṣiddh\w*|ahita\w*|a-hita\w*)(?![{IAST_LETTERS}])")
 INTERACTION_RE = re.compile(r"\binteract\w*|\btogether with\b|\balong with\b|\bwith my (?:medicine|medication|tablets?)\b|\bcombine\w*\b|परस्पर|के साथ ले", re.I)
-LOCATOR_RE = re.compile(r"\b(Ca|Ah)\.(\d{1,2})\.(\d{1,3})\.(\d{1,4}(?:[-+]\d+)*)\b")
+LOCATOR_RE = re.compile(r"\b(Ca|Ah|Su|As)\.(\d{1,2})\.(\d{1,3})\.(\d{1,4}(?:[-+]\d+)*)\b")
 NAMED_LOCATOR_RE = re.compile(
-    r"\b(charaka|caraka|ashtanga\s*hridaya|aṣṭāṅga\s*hṛdaya|astanga\s*hrdaya|ah)\b[\s,]*"
+    r"\b(charaka|caraka|sushruta|suśruta|susruta|ashtanga\s*sangraha|aṣṭāṅga\s*saṅgraha|astanga\s*sangraha|ashtanga\s*hridaya|aṣṭāṅga\s*hṛdaya|astanga\s*hrdaya|ah)\b[\s,]*"
     r"(sutra|sūtra|su|sū|nidana|nidāna|vimana|vimāna|sharira|śārīra|sarira|indriya|chikitsa|cikitsā|cikitsa|chikitsita|kalpa|siddhi|uttara)\w*"
     r"[\s,]*(\d{1,3})\s*[.:/]\s*(\d{1,4})", re.I)
 STHANA_NUM = {
     "Ca": {"su": 1, "nid": 2, "vim": 3, "sha": 4, "sar": 4, "śār": 4, "ind": 5, "chi": 6, "cik": 6, "kal": 7, "sid": 8},
     "Ah": {"su": 1, "sū": 1, "sha": 2, "sar": 2, "śār": 2, "nid": 3, "chi": 4, "cik": 4, "kal": 5, "utt": 6},
+    "Su": {"su": 1, "sū": 1, "nid": 2, "sha": 3, "sar": 3, "śār": 3, "chi": 4, "cik": 4, "kal": 5, "utt": 6},
+    "As": {"su": 1, "sū": 1, "sha": 2, "sar": 2, "śār": 2, "nid": 3, "chi": 4, "cik": 4, "kal": 5, "utt": 6},
 }
 
 # AyurParam expansion may only widen retrieval with these core module concepts (support-detection
@@ -46,8 +48,8 @@ EXPANSION_ALLOWED = {"agni", "mandagni", "vishamagni", "tikshnagni", "samagni", 
                      "tridosha", "panchamahabhuta", "saptadhatu", "ahara_tattva", "aharavidhi_vidhana",
                      "ahara_ayatana", "ahara_mala", "dhatumala", "srotas_vimana", "koshtha"}
 
-COVERAGE = {"en": "PRAMAAN currently covers: Agni, Āma, Ajīrṇa (food quantity, indigestion, grahaṇī), Prakṛti (constitution) and Svasthavṛtta (Dinacaryā, Ṛtucaryā, Nidrā, Divāsvapna, Vyāyāma) and foundational concepts (Tridoṣa, Pañcamahābhūta, Saptadhātu, Āhāra, Āhāravidhividhāna, the eight Āhāravidhiviśeṣāyatanas, Āhāra-mala, Dhātumala, Srotas, Koṣṭha), from selected chapters of Caraka Saṃhitā and Aṣṭāṅga Hṛdaya.",
-            "hi": "PRAMAAN अभी इन विषयों को कवर करता है: अग्नि, आम, अजीर्ण (आहार मात्रा, अपच, ग्रहणी), प्रकृति और स्वस्थवृत्त (दिनचर्या, ऋतुचर्या, निद्रा, दिवास्वप्न, व्यायाम) और मूल सिद्धांत (त्रिदोष, पंचमहाभूत, सप्तधातु, आहार, आहारविधि विधान, अष्टविध आहार विधि विशेष आयतन, आहार मल, धातुमल, स्रोतस, कोष्ठ) — चरक संहिता और अष्टांग हृदय के चुने हुए अध्यायों से।"}
+COVERAGE = {"en": "PRAMAAN currently covers: Agni, Āma, Ajīrṇa (food quantity, indigestion, grahaṇī), Prakṛti (constitution) and Svasthavṛtta (Dinacaryā, Ṛtucaryā, Nidrā, Divāsvapna, Vyāyāma) and foundational concepts (Tridoṣa, Pañcamahābhūta, Saptadhātu, Āhāra, Āhāravidhividhāna, the eight Āhāravidhiviśeṣāyatanas, Āhāra-mala, Dhātumala, Srotas, Koṣṭha), from selected chapters of the Caraka Saṃhitā, Suśruta Saṃhitā, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha.",
+            "hi": "PRAMAAN अभी इन विषयों को कवर करता है: अग्नि, आम, अजीर्ण (आहार मात्रा, अपच, ग्रहणी), प्रकृति और स्वस्थवृत्त (दिनचर्या, ऋतुचर्या, निद्रा, दिवास्वप्न, व्यायाम) और मूल सिद्धांत (त्रिदोष, पंचमहाभूत, सप्तधातु, आहार, आहारविधि विधान, अष्टविध आहार विधि विशेष आयतन, आहार मल, धातुमल, स्रोतस, कोष्ठ) — चरक संहिता, सुश्रुत संहिता, अष्टांग हृदय और अष्टांग संग्रह के चुने हुए अध्यायों से।"}
 
 NOTICES = {
     "en": {
@@ -124,7 +126,9 @@ class Engine:
             pid = f"{m.group(1)}.{int(m.group(2))}.{int(m.group(3))}.{m.group(4)}"
             out.append((m.group(0), pid))
         for m in NAMED_LOCATOR_RE.finditer(text):
-            work = "Ca" if m.group(1).lower().startswith(("cha", "car")) else "Ah"
+            w = m.group(1).lower()
+            work = ("Ca" if w.startswith(("cha", "car")) else "Su" if w.startswith(("sus", "suś")) else
+                    "As" if ("sang" in w or "saṅg" in w) else "Ah")
             key = m.group(2).lower()[:3]
             sth = STHANA_NUM[work].get(key) or STHANA_NUM[work].get(key[:2])
             if sth:
@@ -233,7 +237,7 @@ class Engine:
             p = self.store.get(pid) if pid else None
             if p is None:
                 boundary.append(_boundary(run_id, len(boundary) + 1,
-                    f"The requested reference '{disp}' does not resolve to any passage in the indexed editions (SARIT Caraka / Aṣṭāṅgahṛdaya). PRAMAAN will not cite or describe it.", meta_base))
+                    f"The requested reference '{disp}' does not resolve to any passage in the indexed editions (SARIT Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Aṣṭāṅga Saṅgraha). PRAMAAN will not cite or describe it.", meta_base))
             else:
                 requested_cards.append(EvidenceCard(label="", passage=p, retrieval={"requested_locator": disp}, role="primary",
                                                     role_note="Explicitly requested locator (resolved)."))

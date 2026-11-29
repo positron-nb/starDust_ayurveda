@@ -4,7 +4,7 @@
 # Whole chapters are ingested at verse/prose-segment granularity so that negations, exceptions
 # and contraindications are never split from their verse. Selection rationale is recorded per
 # chapter; domain review of every indexed passage is still PENDING.
-version: "modules-2026.11.22.1"
+version: "modules-2026.11.29.1"
 modules:
   - module_id: agni-ama-ajirna
     title: "Agni, Āma, Ajīrṇa and related assessment concepts"
@@ -104,3 +104,33 @@ modules:
       - {source_id: sarit-caraka, prefix: "Ca.3.1.", verses: [20, 23], name: "Caraka, Vimānasthāna 1 (Rasavimāna)", rationale: "Sātmya and the eight āhāravidhiviśeṣāyatanas (prakṛti, karaṇa, saṃyoga, rāśi, deśa, kāla, upayogasaṃsthā, upayoktā).", concepts: [ahara_ayatana]}
       - {source_id: sarit-caraka, prefix: "Ca.3.1.", verses: [24, 25], name: "Caraka, Vimānasthāna 1 (Rasavimāna)", rationale: "Āhāravidhividhāna: rules of eating (uṣṇa, snigdha, mātrāvat, jīrṇe …).", concepts: [aharavidhi_vidhana]}
       - {source_id: sarit-caraka, prefix: "Ca.1.30.", verses: [12, 12], name: "Caraka, Sūtrasthāna 30 (Arthedaśamahāmūlīya)", rationale: "Etymological definition: dhamanī from dhmāna, srotas from sravaṇa, sirā from saraṇa.", concepts: [srotas_vimana]}
+  - module_id: susruta
+    title: "Suśruta Saṃhitā: doṣa-dhātu-mala, Agni, prakṛti, srotas, regimen and food"
+    note: "Added 2026-11-29 at the clinical lead's request (questions reference all three Saṃhitās). Whole chapters chosen by name from the texts; review pending."
+    chapters:
+      - {source_id: sarit-susruta, prefix: "Su.1.6.", name: "Suśruta Saṃhitā, Sūtrasthāna 6 (Ṛtucaryā)", rationale: "Seasons and seasonal regimen.", concepts: [ritucharya]}
+      - {source_id: sarit-susruta, prefix: "Su.1.14.", name: "Suśruta Saṃhitā, Sūtrasthāna 14 (Śoṇitavarṇanīya)", rationale: "Rasa and the formation of the dhātus; rakta.", concepts: [saptadhatu]}
+      - {source_id: sarit-susruta, prefix: "Su.1.15.", name: "Suśruta Saṃhitā, Sūtrasthāna 15 (Doṣadhātumalakṣayavṛddhivijñānīya)", rationale: "Functions, increase and decrease of doṣa, dhātu and mala; definition of health (svastha).", concepts: [tridosha, saptadhatu, ahara_mala]}
+      - {source_id: sarit-susruta, prefix: "Su.1.21.", name: "Suśruta Saṃhitā, Sūtrasthāna 21 (Vraṇapraśna)", rationale: "Seats and functions of the doṣas; stages of disease (kriyākāla).", concepts: [tridosha]}
+      - {source_id: sarit-susruta, prefix: "Su.1.35.", name: "Suśruta Saṃhitā, Sūtrasthāna 35 (Āturopakramaṇīya)", rationale: "Examination of the patient; kinds of Agni.", concepts: [agni]}
+      - {source_id: sarit-susruta, prefix: "Su.1.41.", name: "Suśruta Saṃhitā, Sūtrasthāna 41 (Dravyaviśeṣavijñānīya)", rationale: "Pañcabhautika nature and properties of dravya.", concepts: [panchamahabhuta]}
+      - {source_id: sarit-susruta, prefix: "Su.1.46.", name: "Suśruta Saṃhitā, Sūtrasthāna 46 (Annapānavidhi)", rationale: "Food and drink: kinds, properties and rules.", concepts: [ahara_tattva]}
+      - {source_id: sarit-susruta, prefix: "Su.3.1.", name: "Suśruta Saṃhitā, Śārīrasthāna 1 (Sarvabhūtacintā)", rationale: "Origin of beings; the mahābhūtas.", concepts: [panchamahabhuta]}
+      - {source_id: sarit-susruta, prefix: "Su.3.4.", name: "Suśruta Saṃhitā, Śārīrasthāna 4 (Garbhavyākaraṇa)", rationale: "Development of the embryo; prakṛti; nidrā.", concepts: [prakriti, nidra]}
+      - {source_id: sarit-susruta, prefix: "Su.3.9.", name: "Suśruta Saṃhitā, Śārīrasthāna 9 (Dhamanīvyākaraṇa)", rationale: "Dhamanī and srotas: kinds, roots, injury.", concepts: [srotas_vimana]}
+      - {source_id: sarit-susruta, prefix: "Su.4.24.", name: "Suśruta Saṃhitā, Cikitsāsthāna 24 (Anāgatābādhapratiṣedha)", rationale: "Daily regimen for preventing disease, including vyāyāma.", concepts: [dinacharya, vyayama]}
+      - {source_id: sarit-susruta, prefix: "Su.6.64.", name: "Suśruta Saṃhitā, Uttaratantra 64 (Svasthavṛtta)", rationale: "Seasonal and healthy conduct.", concepts: [ritucharya]}
+  - module_id: astanga-sangraha
+    title: "Aṣṭāṅga Saṅgraha: doṣa, prakṛti, regimen and food"
+    note: "Added 2026-11-29 at the clinical lead's request (questions reference all three Saṃhitās). Whole chapters chosen by name from the texts; review pending."
+    chapters:
+      - {source_id: sarit-as, prefix: "As.1.1.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 1 (Āyuṣkāmīya)", rationale: "Doṣas, dhātus, malas; basics of Āyurveda.", concepts: [tridosha]}
+      - {source_id: sarit-as, prefix: "As.1.3.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 3 (Dinacaryā)", rationale: "Daily regimen, including vyāyāma.", concepts: [dinacharya, vyayama]}
+      - {source_id: sarit-as, prefix: "As.1.4.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 4 (Ṛtucaryā)", rationale: "Seasonal regimen.", concepts: [ritucharya]}
+      - {source_id: sarit-as, prefix: "As.1.9.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 9 (Viruddhānnavijñānīya)", rationale: "Incompatible food; nidrā (sleep).", concepts: [nidra]}
+      - {source_id: sarit-as, prefix: "As.1.10.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 10 (Annapānavidhi)", rationale: "Food and the rules of eating.", concepts: [ahara_tattva, aharavidhi_vidhana]}
+      - {source_id: sarit-as, prefix: "As.1.11.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 11 (Mātrāśitīya)", rationale: "Food quantity, Agni, ajīrṇa."}
+      - {source_id: sarit-as, prefix: "As.1.17.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 17 (Dravyādivijñānīya)", rationale: "Pañcabhautika dravya.", concepts: [panchamahabhuta]}
+      - {source_id: sarit-as, prefix: "As.1.19.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 19 (Doṣādivijñānīya)", rationale: "Functions, increase and decrease of doṣa, dhātu and mala.", concepts: [tridosha, saptadhatu, ahara_mala]}
+      - {source_id: sarit-as, prefix: "As.1.20.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 20 (Doṣabhedīya)", rationale: "Seats and subtypes of the doṣas.", concepts: [tridosha]}
+      - {source_id: sarit-as, prefix: "As.2.8.", name: "Aṣṭāṅga Saṅgraha, Śārīrasthāna 8 (Prakṛtibhedīya)", rationale: "Kinds of prakṛti and their features.", concepts: [prakriti]}

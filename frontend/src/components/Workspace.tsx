@@ -196,7 +196,7 @@ export function Workspace({ health, onOpenPassage, onRun }: { health: Health | n
   const [result, setResult] = useState<RunResult | null>(null);
   const [reviewing, setReviewing] = useState<Claim | null>(null);
   const [evOrder, setEvOrder] = useState<"relevance" | "text">("relevance");
-  const workRank = (w: string) => (w.startsWith("Caraka") ? 0 : 1);
+  const workRank = (w: string) => (w.startsWith("Caraka") ? 0 : w.startsWith("Suśruta") ? 1 : w.startsWith("Aṣṭāṅga Hṛdaya") ? 2 : 3);
   const orderedEvidence = !result ? [] : evOrder === "relevance" ? result.evidence
     : [...result.evidence].sort((a, b) => workRank(a.passage.work) - workRank(b.passage.work) || a.passage.position - b.passage.position);
   const readOnly = health?.deploy_mode === "public_demo";
@@ -365,7 +365,7 @@ export function Workspace({ health, onOpenPassage, onRun }: { health: Health | n
               <p className="text-[11px] text-muted">
                 {evOrder === "relevance"
                   ? "For a “what is” question the curated definition verse comes first; the rest are ordered by retrieval relevance (keyword + meaning match), not by importance or authority of the verse."
-                  : "Ordered as they appear in the texts (Caraka Saṃhitā first, then Aṣṭāṅga Hṛdaya; sthāna → chapter → verse)."}
+                  : "Ordered as they appear in the texts (Caraka, then Suśruta, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha; sthāna → chapter → verse)."}
                 {" "}Original text unchanged · Devanagari is a derived transliteration.
               </p>
             )}

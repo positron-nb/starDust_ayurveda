@@ -22,10 +22,17 @@ STHANA_NAMES = {
            5: "Indriyasthāna", 6: "Cikitsāsthāna", 7: "Kalpasthāna", 8: "Siddhisthāna"},
     "Ah": {1: "Sūtrasthāna", 2: "Śārīrasthāna", 3: "Nidānasthāna", 4: "Cikitsitasthāna",
            5: "Kalpasiddhisthāna", 6: "Uttarasthāna"},
+    "Su": {1: "Sūtrasthāna", 2: "Nidānasthāna", 3: "Śārīrasthāna", 4: "Cikitsāsthāna",
+           5: "Kalpasthāna", 6: "Uttaratantra"},
+    "As": {1: "Sūtrasthāna", 2: "Śārīrasthāna", 3: "Nidānasthāna", 4: "Cikitsitasthāna",
+           5: "Kalpasthāna", 6: "Uttarasthāna"},
 }
-WORK_NAMES = {"Ca": "Caraka Saṃhitā", "Ah": "Aṣṭāṅga Hṛdaya"}
+WORK_NAMES = {"Ca": "Caraka Saṃhitā", "Ah": "Aṣṭāṅga Hṛdaya", "Su": "Suśruta Saṃhitā", "As": "Aṣṭāṅga Saṅgraha"}
 
-ID_RE = re.compile(r"^(Ca|Ah)\.(\d+)\.(\d+)\.(.+)$")
+ID_RE = re.compile(r"^(Ca|Ah|Su)\.(\d+)\.(\d+)\.(.+)$")
+# Aṣṭāṅgasaṅgraha encodes the sthāna by name: AS.Sū.1.2, AS.Śā.8.3, AS.ni.4.1, AS.Utt.50.211
+AS_ID_RE = re.compile(r"^AS\.(Sū|Śā|ni|Ci|Ka|Utt)\.(\d+)\.(.+)$")
+AS_STHANA = {"Sū": 1, "Śā": 2, "ni": 3, "Ci": 4, "Ka": 5, "Utt": 6}
 
 
 def secure_parser() -> etree.XMLParser:
@@ -49,10 +56,14 @@ def verse_key(rest: str) -> str:
 
 def parse_xml_id(xml_id: str):
     m = ID_RE.match(xml_id)
-    if not m:
-        return None
-    work, sth, ch, rest = m.groups()
-    return work, int(sth), int(ch), verse_key(rest)
+    if m:
+        work, sth, ch, rest = m.groups()
+        return work, int(sth), int(ch), verse_key(rest)
+    m = AS_ID_RE.match(xml_id)
+    if m:
+        sth, ch, rest = m.groups()
+        return "As", AS_STHANA[sth], int(ch), verse_key(rest)
+    return None
 
 
 def _text_without(el, skip_tags: set[str]) -> str:
@@ -63,7 +74,7 @@ def _text_without(el, skip_tags: set[str]) -> str:
         if e.text:
             parts.append(e.text)
         for child in e:
-            if isinstance(child.tag, str) and etree.QName(child).localname in skip_tags:
+            if isinstance(child.tag, str) and (etree.QName(child).localname in skip_tags or _is_footnote_marker(child)):
                 pass
             else:
                 walk(child)
@@ -72,6 +83,11 @@ def _text_without(el, skip_tags: set[str]) -> str:
 
     walk(el)
     return "".join(parts)
+
+
+def _is_footnote_marker(el) -> bool:
+    """Suśruta e-text: <ref rend="superscript footnote marker">†</ref> marks a footnote, not base text."""
+    return etree.QName(el).localname == "ref" and "footnote" in (el.get("rend") or "")
 
 
 def _clean(s: str) -> str:
@@ -125,13 +141,19 @@ def parse_tei(path: Path) -> tuple[list[RawSegment], dict[str, str]]:
     tree = etree.parse(str(path), secure_parser())
     body = tree.getroot().find(f".//{T}body")
     segs: list[RawSegment] = []
-    for el in body.iter(T + "lg", T + "p", T + "l"):
+    for el in body.iter(T + "lg", T + "p", T + "l", T + "ab"):
         name = etree.QName(el).localname
         if name == "l" and etree.QName(el.getparent()).localname == "lg":
             continue
-        if name == "p" and el.get(XML_ID) is None:
+        if name in ("p", "ab") and el.get(XML_ID) is None:
+            # Aṣṭāṅgasaṅgraha puts the second half of a verse in an unnumbered <p> right after the
+            # numbered one: it belongs to that verse.
+            if name == "p" and segs and segs[-1].work_code == "As":
+                extra = _clean(_text_without(el, {"label", "note"}))
+                if extra:
+                    segs[-1].text = f"{segs[-1].text} {extra}".strip()
             continue
-        seg = _segment_from(el, "prose" if name == "p" else "verse")
+        seg = _segment_from(el, "prose" if name in ("p", "ab") else "verse")
         if seg is None:
             continue
         if segs and segs[-1].passage_id == seg.passage_id:

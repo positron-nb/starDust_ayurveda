@@ -52,7 +52,7 @@ def check_citation(store: CorpusStore, passage_id: str, expected_hash: str | Non
         checks["text_hash_matches_run"] = actual_hash == expected_hash
         if not checks["text_hash_matches_run"]:
             detail.append(f"{passage_id}: text changed since the run (hash mismatch)")
-    checks["locator_resolves"] = bool(p.xml_ids) and p.passage_id.split(".")[0] in ("Ca", "Ah")
+    checks["locator_resolves"] = bool(p.xml_ids) and p.passage_id.split(".")[0] in ("Ca", "Ah", "Su", "As")
     if spans:
         ok = all(p.text_iast[s.start:s.end] == s.text for s in spans if s.passage_id == passage_id)
         checks["quoted_spans_match"] = ok

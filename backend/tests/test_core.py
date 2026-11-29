@@ -414,3 +414,23 @@ def test_non_definition_question_is_not_pinned(store, terms, retriever, policy):
     r = Engine(store, terms, policy, ScriptedLLM("x"), retriever).run(
         QueryRequest(query="What are the causes of vitiation of annavaha srotas?", use_model=False))
     assert all("curated definition" not in c.retrieval.get("search", "") for c in r.evidence)
+
+
+def test_susruta_and_sangraha_are_parsed_and_indexed(store):
+    su = store.get("Su.1.15.44")
+    assert su and su.work == "Suśruta Saṃhitā" and "samadoṣaḥ samāgniśca" in su.text_iast
+    assert "†" not in store.get("Su.1.1.3").text_iast  # footnote markers are not base text
+    asg = store.get("As.1.1.4")
+    assert asg and asg.work == "Aṣṭāṅga Saṅgraha"
+    assert "dadau dakṣāya" in asg.text_iast  # second half-verse joined to the numbered half
+
+
+@pytest.mark.parametrize("q,pid", [
+    ("Sushruta Sutra 15.44", "Su.1.15.44"),
+    ("Ashtanga Sangraha Sutra 1.4", "As.1.1.4"),
+    ("Ashtanga Hridaya Sutra 1.6", "Ah.1.1.6"),
+    ("Su.1.15.44", "Su.1.15.44"),
+])
+def test_named_locators_cover_all_four_texts(store, terms, retriever, policy, q, pid):
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    assert (q, pid) in [(d, p) for d, p in eng.requested_locators(q)] or pid in [p for _, p in eng.requested_locators(q)]

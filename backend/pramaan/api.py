@@ -358,7 +358,7 @@ def chapters():
 @app.get("/api/chapters/{key}")
 def chapter(key: str):
     s = S()
-    work = "sarit-caraka" if key.startswith("Ca") else "sarit-ah"
+    work = {"Ca": "sarit-caraka", "Ah": "sarit-ah", "Su": "sarit-susruta", "As": "sarit-as"}.get(key.split(".")[0], "sarit-ah")
     ps = s["store"].chapter(work, key + ".")
     return [{"passage_id": p.passage_id, "verse_label": p.verse_label, "text_iast": p.text_iast, "concepts": p.concepts,
              "modules": p.modules} for p in ps]
