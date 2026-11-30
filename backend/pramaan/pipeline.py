@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 from .config import (AYURPARAM_MODEL_ID, AYURPARAM_REVISION, EMBED_MODEL_ID, PROMPT_VERSION, settings)
 from .corpus.store import CorpusStore
-from .ledger import build_claims
+from .ledger import build_claims, similar
 from .llm import (BudgetError, LLMAdapter, build_expand_prompt, build_passage_prompt, clean_output,
                   parse_expansion)
 from .retrieval import Hit, Retriever, answerability
@@ -399,6 +399,15 @@ class Engine:
                     c.shown_in_answer = False
                     c.withheld_reason = "incomplete sentence (generation reached the output token limit)"
                 r_ += t_s + t_r
+            kept = []
+            for c in s_:  # one generic sentence is often produced for every verse: show it once
+                if any(similar(c.text, x.text) for x in shown + kept):
+                    c.shown_in_answer = False
+                    c.withheld_reason = "repeats a sentence already shown in this answer"
+                    r_.append(c)
+                else:
+                    kept.append(c)
+            s_ = kept
             att["claims_shown"], att["claims_withheld"] = len(s_), len(r_)
             shown += s_
             rejected += r_

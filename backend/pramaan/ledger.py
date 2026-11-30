@@ -86,6 +86,95 @@ def assess_support(claim_concepts: list[str], passage_concepts: set[str]) -> tup
     return "no_overlap_auto", f"None of the claim's concepts ({', '.join(specific)}) are tagged in the cited passage(s)."
 
 
+# ---- deterministic checks added after the clinical lead's review (30 Nov 2026) ----------------------
+# Closed lists: when a sentence names 3+ members of one list, every member it names must appear in the
+# cited verse. Catches a list "borrowed" from elsewhere and cited to a verse that does not contain it.
+# Each item: (sentence-side pattern over English / Hindi / IAST, verse-side pattern over the IAST text).
+CLOSED_LISTS: dict[str, dict[str, tuple[str, str]]] = {
+    "dhātu": {
+        "rasa": (r"\brasa\b(?!\s*(?:dosha|guna|taste))|\bplasma\b|(?<![ऀ-ॿ])रस(?![ऀ-ॿ])", r"ras[aāo]"),
+        "rakta": (r"\brakta\b|\bblood\b|रक्त", r"rakt|[aā]sṛ[kgjṅ]|[aā]sṛ\b|śoṇit|rudhir|lohit"),  # sandhi: rasa + asṛk -> rasāsṛṅ
+        "māṃsa": (r"\bm[aā][mṃn]?[sś]a\b|\bmuscle|मांस", r"māṃs"),
+        "medas": (r"\bmed[aā]s?\b|\bfat\b|(?<![ऀ-ॿ])मेद", r"med[aoaā]"),
+        "asthi": (r"\basthi\b|\bbone\b|अस्थि", r"[aā'’]sth"),  # avagraha: medo-'sthi
+        "majjā": (r"\bmajj[aā]\b|\bmarrow\b|मज्जा", r"majj"),
+        "śukra": (r"\b[sś]h?ukra\b|\bsemen\b|\breproductive tissue|शुक्र", r"śukr"),
+    },
+    "ṛtu": {
+        "śiśira": (r"\b[sś]h?i[sś]h?ira\b|शिशिर", r"śiśir"),
+        "vasanta": (r"\bvasant[a]?\b|\bspring\b|वसन्त|वसंत", r"vasant"),
+        "grīṣma": (r"\bgr[iī]e?[sṣ]h?ma\b|\bsummer\b|ग्रीष्म", r"grīṣm"),
+        "varṣā": (r"\bvar[sṣ]h?a\b|\bmonsoon\b|\brainy\b|वर्षा", r"varṣ"),
+        "śarad": (r"\b[sś]h?ara[dt]a?\b|\bautumn\b|शरद", r"śarad"),
+        "hemanta": (r"\bhemant[a]?\b|\bearly winter\b|हेमन्त|हेमंत", r"hemant|him[aā]"),
+    },
+    "rasa (taste)": {
+        "madhura": (r"\bmadhura\b|\bsweet\b|मधुर", r"madhur|svādu"),
+        "amla": (r"\bamla\b|\bsour\b|अम्ल", r"aml"),
+        "lavaṇa": (r"\blava[nṇ]a\b|\bsalty?\b|लवण", r"lavaṇ"),
+        "kaṭu": (r"\bka[tṭ]u\b|\bpungent\b|कटु", r"kaṭu|ūṣaṇ"),
+        "tikta": (r"\btikta\b|\bbitter\b|तिक्त", r"tikt"),
+        "kaṣāya": (r"\bka[sṣ]h?[aā]ya\b|\bastringent\b|कषाय", r"kaṣāy"),
+    },
+    "mahābhūta": {
+        "ākāśa": (r"\b[aā]k[aā][sś]h?a\b|\bether\b|\bspace\b|आकाश", r"ākāś|(?<![a-zāīūṛṝḷṅñṭḍṇśṣṃḥ])kh[aaṃ]|nabh"),
+        "vāyu": (r"\bv[aā]yu\b|\bair\b|वायु", r"vāy|anil|mārut|pavan"),
+        "agni/tejas": (r"\btejas\b|\bfire\b|तेज|(?<![ऀ-ॿ])अग्नि(?![ऀ-ॿ])", r"agni|tej|āgney"),
+        "jala/āp": (r"\bjala\b|\bwater\b|(?<![ऀ-ॿ])जल(?![ऀ-ॿ])", r"āp[aoḥ]|ambu|jal|(?<![a-zāīūṛṝḷṅñṭḍṇśṣṃḥ])ap(?![a-zāīūṛṝḷṅñṭḍṇśṣṃḥ])"),
+        "pṛthvī": (r"\bpr[iṛ]thvi\b|\bearth\b|पृथ्वी", r"pṛthiv|pṛthv|kṣiti|kṣmā|bhūm|pārthiv"),
+    },
+}
+
+_DOSHA_SENT = {"vāta": r"\bv[aā]ta\b|\bv[aā]yu\b|(?<![ऀ-ॿ])वात(?![ऀ-ॿ])|वायु",
+               "pitta": r"\bpitta\b|पित्त",
+               "kapha": r"\bkapha\b|\bkafa\b|\bshleshma|कफ|श्लेष्म"}
+_DOSHA_VERSE = {"vāta": r"vāt|anil|mārut|vāy", "pitta": r"pitt", "kapha": r"kaph|śleṣm"}
+_CALM_SENT = r"pacif|calm|reduc|alleviat|balanc|decreas|subsid|shamana|शांत|शान्त|शमन|कम कर|घटा"
+_RAISE_SENT = r"aggravat|increas|vitiat|provok|excit|बढ़|बढा|प्रकुपित|प्रकोप|उत्तेजित"
+_CALM_VERSE = r"śam|hara|ghn|jit|praśām|nāśan|hṛt"
+_RAISE_VERSE = r"kar[aoaā]|kṛt|kṛd|prakop|kop[aāy]|vardh|vṛddh|janan|kṛc"
+
+
+def list_check(sentence: str, verse_iast: str) -> str | None:
+    s, v = sentence.lower(), verse_iast.lower()
+    for name, items in CLOSED_LISTS.items():
+        named = [k for k, (sp, _) in items.items() if re.search(sp, s, re.I)]
+        if len(named) >= 3:
+            missing = [k for k in named if not re.search(items[k][1], v)]
+            if missing:
+                return f"names a list of {name} items, but the cited verse does not mention: {', '.join(missing)}"
+    return None
+
+
+def polarity_check(sentence: str, verse_iast: str) -> str | None:
+    """A sentence saying a thing calms a doṣa must not cite a verse saying it aggravates that doṣa, and vice versa."""
+    s, v = sentence.lower(), verse_iast.lower()
+    calm, raise_ = re.search(_CALM_SENT, s, re.I), re.search(_RAISE_SENT, s, re.I)
+    if bool(calm) == bool(raise_):
+        return None
+    for d, sp in _DOSHA_SENT.items():
+        if not re.search(sp, s, re.I):
+            continue
+        near = [m.group(0) for m in re.finditer(rf"(?:{_DOSHA_VERSE[d]})[\w\-āīūṛṝḷṅñṭḍṇśṣṃḥ']{{0,24}}", v)]
+        says_raise = any(re.search(_RAISE_VERSE, w) for w in near)
+        says_calm = any(re.search(_CALM_VERSE, w) for w in near)
+        if calm and says_raise and not says_calm:
+            return f"says it calms {d}, but the cited verse says it aggravates {d}"
+        if raise_ and says_calm and not says_raise:
+            return f"says it aggravates {d}, but the cited verse says it calms {d}"
+    return None
+
+
+def _words(t: str) -> set[str]:
+    return {w for w in re.split(r"[\s,.;:()\[\]।॥\"'’‘“”—–\-/]+", t.lower()) if len(w) > 1}
+
+
+def similar(a: str, b: str, threshold: float = 0.6) -> bool:
+    """Near-duplicate sentences (word Jaccard): AyurParam often repeats one generic sentence per verse."""
+    wa, wb = _words(a), _words(b)
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= threshold
+
+
 def split_claims(text: str) -> list[str]:
     text = text.replace("\r", "")
     parts: list[str] = []
@@ -160,6 +249,11 @@ def build_claims(raw_output: str, cards: list[EvidenceCard], terms: Terminology,
             reasons.append("pregnancy/lactation safety assertion (product policy: never generated)")
         if withhold_positive and POSITIVE_USE_RE.search(clean):
             reasons.append("positive-use statement withheld by active safety rule")
+        verse_text = " ".join(c.passage.text_iast for c in cited_cards)
+        for check in (list_check, polarity_check):
+            why = check(clean, verse_text) if cited_cards else None
+            if why:
+                reasons.append("cited verse does not support this: " + why)
         if integrity.status != "pass":
             reasons.append("citation integrity failed: " + ("; ".join(detail) or "no valid evidence label"))
         elif support == "no_overlap_auto":

@@ -51,7 +51,7 @@ class Settings:
     enable_dense: bool = field(default_factory=lambda: _env("PRAMAAN_ENABLE_DENSE", "1") == "1")
     # AyurParam workload per answer (defaults = GPU behaviour; a CPU-only host lowers them).
     explain_passages: int = field(default_factory=lambda: int(_env("PRAMAAN_EXPLAIN_PASSAGES", "3")))
-    explain_tokens: int = field(default_factory=lambda: int(_env("PRAMAAN_EXPLAIN_TOKENS", "90")))
+    explain_tokens: int = field(default_factory=lambda: int(_env("PRAMAAN_EXPLAIN_TOKENS", "120")))
     ayurparam_expand: bool = field(default_factory=lambda: _env("PRAMAAN_AYURPARAM_EXPAND", "1") == "1")
 
     @property

@@ -434,3 +434,24 @@ def test_susruta_and_sangraha_are_parsed_and_indexed(store):
 def test_named_locators_cover_all_four_texts(store, terms, retriever, policy, q, pid):
     eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
     assert (q, pid) in [(d, p) for d, p in eng.requested_locators(q)] or pid in [p for _, p in eng.requested_locators(q)]
+
+
+def test_list_check_catches_a_list_borrowed_from_another_verse(store):
+    from pramaan.ledger import list_check
+    good = "The seven dhatus are rasa (plasma), rakta (blood), mamsa (muscle), meda (fat), asthi (bone), majja (marrow) and shukra."
+    assert list_check(good, store.get("Ah.1.1.13").text_iast) is None  # rasāsṛṅ-māṃsa-medo-'sthi-majja-śukrāṇi
+    assert "does not mention" in list_check(good, store.get("Ca.6.15.15").text_iast)
+
+
+def test_polarity_check_catches_reversed_dosha_effect(store):
+    from pramaan.ledger import polarity_check
+    v = store.get("Ah.1.7.57").text_iast  # divā-svapno … kapha-pitta-karo
+    assert "aggravates" in polarity_check("दिन में सोना कफ और पित्त को शांत करता है।", v)
+    assert polarity_check("Day sleep aggravates kapha and pitta.", v) is None
+
+
+def test_near_duplicate_sentences_are_detected():
+    from pramaan.ledger import similar
+    assert similar("Agni refers to the biological fire responsible for digestion and metabolism.",
+                   "Agni refers to the biological fire responsible for digestion and metabolic transformation.")
+    assert not similar("Agni digests food.", "Kapha gives stability to the joints.")
