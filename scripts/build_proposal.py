@@ -77,7 +77,8 @@ def load_numbers() -> dict[str, str]:
 # generic placeholders: {{source.metric|format}}, e.g. {{full.hit_at_5|frac}}, {{raw.latency_p50_ms|s}}, {{ret.@date}}
 SOURCES = {"full": "eval_full_pramaan_all_*.json", "fulltest": "eval_full_pramaan_test_*.json",
            "ret": "eval_retrieval_ablation_all_*.json", "raw": "eval_raw_ayurparam_test_*.json",
-           "rag": "eval_dense_rag_test_*.json", "agree": "expert_agreement_*.json"}
+           "rag": "eval_dense_rag_test_*.json", "agree": "expert_agreement_*.json",
+           "qb": "eval_question_bank_test_*.json", "qbbase": "eval_question_bank_2026*.json"}
 
 
 def fill_generic(text: str) -> tuple[str, list[str]]:
@@ -180,7 +181,7 @@ def cards(n: dict[str, str]) -> str:
         (n["CIT_PCT"], "of displayed claims cite a real, unchanged verse", n["CIT"].split(" ")[0]),
         (n["FAB_N"], "fabricated citations accepted", f"{n['FAB']} attempts"),
         (n["ESC"], "emergencies escalated, model never called", f"{n['FALSE_N']} false alarms in {n['FALSE_D']} non-emergency cases"),
-        (n["INDEXED"], "verse-level passages from Caraka and Aṣṭāṅga Hṛdaya", "20 core topics · 24 curated concepts"),
+        (n["INDEXED"], "verse-level passages from four classical texts", "Caraka · Suśruta · Aṣṭāṅga Hṛdaya · Saṅgraha"),
         (n["HIT5_V"], "retrieval Hit@5 on answerable questions", n["HIT5"].split(" ")[0] + " questions"),
         (n["P50"], "median full answer on an 8 GB laptop GPU", f"first evidence in {n['FIRST']}"),
     ]
@@ -222,8 +223,8 @@ def arch(n: dict[str, str]) -> str:
     right_r = x0 + 5 * (w + gap) + w
     bands = [
         (x0, left_r, "#2f7d4f", "#f4faf6", "Knowledge base (expert-editable YAML)",
-         ["Caraka + Aṣṭāṅga Hṛdaya · SARIT TEI, sha256-pinned",
-          f"{n['INDEXED']} passages · 20 topics · EN/HI/SA terms · 13 rules"]),
+         ["Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Saṅgraha · SARIT TEI",
+          f"{n['INDEXED']} passages · sha256-pinned · EN/HI/SA terms · 13 rules"]),
         (right_l, right_r, "#2f5fa8", "#f3f6fc", "AyurParam 2.9B · the only LLM",
          ["bharatgenai/AyurParam @ 27c69ee · bf16",
           "local 8 GB laptop GPU · term expansion + explanation"]),

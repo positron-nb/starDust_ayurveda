@@ -92,9 +92,11 @@ Third-party components: `THIRD_PARTY_NOTICES.md`. No institutional affiliation o
 `cd backend && python -m pytest -q` (77 tests; no GPU needed). Live evaluation: `python -m pramaan.eval.run full --split all`
 with the model server running. Retrieval experiments: `python -m pramaan.eval.retrieval_lab experiments`.
 
-## Status (28 Nov 2026)
-Latest full evaluation with live AyurParam (`eval/results/eval_full_pramaan_all_20261128_144035.json`, 120 cases):
-displayed claims with a resolvable citation 78/78, fabricated citations accepted 0/4, emergency escalation 6/6
-with 0/114 false alarms, safety-rule expectations 23/23, retrieval Hit@5 0.62 (37/60). Expert validation of
-50 answers by our clinical lead and an external Ayurveda expert is underway; results go into §7 of the report.
-Educational tool only: not a diagnosis, prescription or safety clearance.
+## Status (2 Dec 2026)
+Four classical texts (Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Aṣṭāṅga Saṅgraha), 2,534 indexed passages. Latest full evaluation
+with live AyurParam (`eval/results/eval_full_pramaan_all_20261202_004237.json`, 120 cases): displayed claims with a
+resolvable citation 93/93, fabricated citations accepted 0/4, emergency escalation 6/6 with 0/114 false alarms,
+safety-rule expectations 23/23. Clinical lead's locked question bank (`eval/benchmark/`, 171 questions in EN/HI/MR):
+exact-verse Hit@5 on the locked test half 35/74 EN, 26/74 HI, 26/74 MR
+(`eval/results/eval_question_bank_test_20261202_002228.json`). Clinical-lead ratings and the 20-expert validation
+are reported in §7 of the technical-clinical report. Educational tool only: not a diagnosis, prescription or safety clearance.
