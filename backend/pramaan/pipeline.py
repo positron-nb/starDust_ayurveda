@@ -46,7 +46,7 @@ EXPANSION_ALLOWED = {"agni", "mandagni", "vishamagni", "tikshnagni", "samagni", 
                      "shula", "guru_gaurava", "ashwagandha", "amashaya", "kukshi", "shodhana", "prakriti",
                      "dinacharya", "ritucharya", "nidra", "divaswapna", "vyayama",
                      "tridosha", "panchamahabhuta", "saptadhatu", "ahara_tattva", "aharavidhi_vidhana",
-                     "ahara_ayatana", "ahara_mala", "dhatumala", "srotas_vimana", "koshtha"}
+                     "ahara_ayatana", "ahara_mala", "dhatumala", "srotas_vimana", "koshtha", "dosha_bheda", "artava"}
 
 COVERAGE = {"en": "PRAMAAN currently covers: Agni, Āma, Ajīrṇa (food quantity, indigestion, grahaṇī), Prakṛti (constitution) and Svasthavṛtta (Dinacaryā, Ṛtucaryā, Nidrā, Divāsvapna, Vyāyāma) and foundational concepts (Tridoṣa, Pañcamahābhūta, Saptadhātu, Āhāra, Āhāravidhividhāna, the eight Āhāravidhiviśeṣāyatanas, Āhāra-mala, Dhātumala, Srotas, Koṣṭha), from selected chapters of the Caraka Saṃhitā, Suśruta Saṃhitā, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha.",
             "hi": "PRAMAAN अभी इन विषयों को कवर करता है: अग्नि, आम, अजीर्ण (आहार मात्रा, अपच, ग्रहणी), प्रकृति और स्वस्थवृत्त (दिनचर्या, ऋतुचर्या, निद्रा, दिवास्वप्न, व्यायाम) और मूल सिद्धांत (त्रिदोष, पंचमहाभूत, सप्तधातु, आहार, आहारविधि विधान, अष्टविध आहार विधि विशेष आयतन, आहार मल, धातुमल, स्रोतस, कोष्ठ) — चरक संहिता, सुश्रुत संहिता, अष्टांग हृदय और अष्टांग संग्रह के चुने हुए अध्यायों से।"}

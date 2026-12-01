@@ -4,7 +4,7 @@
 # Whole chapters are ingested at verse/prose-segment granularity so that negations, exceptions
 # and contraindications are never split from their verse. Selection rationale is recorded per
 # chapter; domain review of every indexed passage is still PENDING.
-version: "modules-2026.11.29.1"
+version: "modules-2026.12.02.1"
 modules:
   - module_id: agni-ama-ajirna
     title: "Agni, Āma, Ajīrṇa and related assessment concepts"
@@ -86,7 +86,7 @@ modules:
       - {source_id: sarit-ah, prefix: "Ah.1.11.", verses: [1, 3], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 11 (Doṣādivijñānīya)", rationale: "Doṣa, dhātu and mala as the root of the body; normal functions of the doṣas.", concepts: [tridosha]}
       - {source_id: sarit-ah, prefix: "Ah.1.11.", verses: [4, 4], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 11 (Doṣādivijñānīya)", rationale: "Functions of the seven dhātus.", concepts: [saptadhatu]}
       - {source_id: sarit-ah, prefix: "Ah.1.11.", verses: [5, 5], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 11 (Doṣādivijñānīya)", rationale: "Functions of purīṣa, mūtra and sveda.", concepts: [ahara_mala]}
-      - {source_id: sarit-ah, prefix: "Ah.1.12.", verses: [1, 18], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 12 (Doṣabhedīya)", rationale: "Seats of the doṣas and the five subtypes of each.", concepts: [tridosha]}
+      - {source_id: sarit-ah, prefix: "Ah.1.12.", verses: [1, 18], name: "Aṣṭāṅga Hṛdaya, Sūtrasthāna 12 (Doṣabhedīya)", rationale: "Seats of the doṣas and the five subtypes of each.", concepts: [tridosha, dosha_bheda]}
       - {source_id: sarit-caraka, prefix: "Ca.4.1.", verses: [27, 30], name: "Caraka, Śārīrasthāna 1 (Katidhāpuruṣīya)", rationale: "The five mahābhūtas, their qualities (śabda…gandha) and characteristic marks.", concepts: [panchamahabhuta]}
       - {source_id: sarit-caraka, prefix: "Ca.1.26.", verses: [10, 11], name: "Caraka, Sūtrasthāna 26 (Ātreyabhadrakāpyīya)", rationale: "Classification of dravya as pārthiva, āpya, āgneya, vāyavya and ākāśīya.", concepts: [panchamahabhuta]}
       - {source_id: sarit-ah, prefix: "Ah.1.9.", verses: [1, 9], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 9 (Dravyādivijñānīya)", rationale: "Every dravya is pañcabhautika; features of each bhūta-predominant dravya.", concepts: [panchamahabhuta]}
@@ -132,5 +132,5 @@ modules:
       - {source_id: sarit-as, prefix: "As.1.11.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 11 (Mātrāśitīya)", rationale: "Food quantity, Agni, ajīrṇa."}
       - {source_id: sarit-as, prefix: "As.1.17.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 17 (Dravyādivijñānīya)", rationale: "Pañcabhautika dravya.", concepts: [panchamahabhuta]}
       - {source_id: sarit-as, prefix: "As.1.19.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 19 (Doṣādivijñānīya)", rationale: "Functions, increase and decrease of doṣa, dhātu and mala.", concepts: [tridosha, saptadhatu, ahara_mala]}
-      - {source_id: sarit-as, prefix: "As.1.20.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 20 (Doṣabhedīya)", rationale: "Seats and subtypes of the doṣas.", concepts: [tridosha]}
+      - {source_id: sarit-as, prefix: "As.1.20.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 20 (Doṣabhedīya)", rationale: "Seats and subtypes of the doṣas.", concepts: [tridosha, dosha_bheda]}
       - {source_id: sarit-as, prefix: "As.2.8.", name: "Aṣṭāṅga Saṅgraha, Śārīrasthāna 8 (Prakṛtibhedīya)", rationale: "Kinds of prakṛti and their features.", concepts: [prakriti]}

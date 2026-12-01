@@ -7,7 +7,7 @@
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
 # that concept ("what is X"). Chosen by the build assistant from the texts; domain review pending.
-version: "terms-2026.11.22.1"
+version: "terms-2026.12.02.2"
 review_status: pending
 concepts:
   - id: agni
@@ -250,7 +250,7 @@ concepts:
   - id: dinacharya
     label: {iast: dinacaryā, deva: दिनचर्या, en: "Dinacaryā (daily regimen)", hi: "दिनचर्या"}
     query_aliases:
-      en: [dinacharya, dincharya, dinacarya, daily routine, daily regimen, morning routine, brahma muhurta]
+      en: [dinacharya, dincharya, dinacarya, daily routine, daily regimen, morning routine, brahma muhurta, snana, bathing, bath, abhyanga, oil massage, tooth brushing, danta dhavana, anjana, gandusha, nasya]
       hi: [दिनचर्या, दैनिक दिनचर्या, ब्रह्म मुहूर्त]
       sa: [dinacaryā]
     passage_patterns: ['brāhme muhūrt', 'danta-?dhāv', 'dantakāṣṭh', 'añjan', 'nasy[aā]', 'gaṇḍūṣ', 'abhyaṅg', 'udvartan', 'snān[aā]', 'sad-?vṛtt', 'ācār']
@@ -258,7 +258,7 @@ concepts:
   - id: ritucharya
     label: {iast: ṛtucaryā, deva: ऋतुचर्या, en: "Ṛtucaryā (seasonal regimen)", hi: "ऋतुचर्या"}
     query_aliases:
-      en: [ritucharya, rutucharya, rtucarya, seasonal regimen, seasonal routine, seasons, season, winter, summer, monsoon, spring, autumn]
+      en: [ritucharya, rutucharya, rtucarya, seasonal regimen, seasonal routine, seasons, season, winter, summer, monsoon, spring, autumn, ritu, grishma, varsha, sharad, hemanta, shishira, vasanta]
       hi: [ऋतुचर्या, ऋतु, मौसम, सर्दी, गर्मी, बरसात, वसंत]
       sa: [ṛtucaryā, ṛtu, hemanta, śiśira, vasanta, grīṣma, varṣā, śarad]
     passage_patterns: ['ṛtu', 'hemant', 'śiśir', 'vasant', 'grīṣm', 'varṣā', 'śarad', 'ādān', 'visarg']
@@ -292,7 +292,7 @@ concepts:
   - id: tridosha
     label: {iast: tridoṣa, deva: त्रिदोष, en: "Tridoṣa (vāta, pitta, kapha)", hi: "त्रिदोष"}
     query_aliases:
-      en: [tridosha, tridosh, tri dosha, three doshas, three dosha, vata pitta kapha, vata pitta and kapha, doshas, types of vata, types of pitta, types of kapha, qualities of vata, qualities of pitta, qualities of kapha, gunas of vata, gunas of pitta, gunas of kapha, properties of vata, properties of pitta, properties of kapha, seat of vata, seats of doshas, subtypes of vata, subtypes of pitta, subtypes of kapha]
+      en: [tridosha, tridosh, tri dosha, three doshas, three dosha, vata pitta kapha, vata pitta and kapha, dosha, doshas, bodily humours, humours, dosha samyavastha, types of vata, types of pitta, types of kapha, qualities of vata, qualities of pitta, qualities of kapha, gunas of vata, gunas of pitta, gunas of kapha, properties of vata, properties of pitta, properties of kapha, seat of vata, seats of doshas, subtypes of vata, subtypes of pitta, subtypes of kapha]
       hi: [त्रिदोष, तीन दोष, वात पित्त कफ]
       sa: [tridoṣa, doṣatraya]
     passage_patterns: ['trayo doṣ', 'doṣa-?saṃgrah', 'doṣa-?dhātu-?mal']
@@ -369,6 +369,21 @@ concepts:
       sa: [koṣṭha, krūrakoṣṭha, mṛdukoṣṭha]
     passage_patterns: ['(?:krūr|mṛdu|madhy)[aā]?-?koṣṭh', 'krūrakroṣṭh', 'koṣṭhaḥ krūr', 'mṛduḥ koṣṭh', 'a-?parijñāta-?koṣṭh']
     definition_verses: [Ah.1.1.9, Ca.1.13.68, Ca.1.13.69]
+  # ---- added 2026-12-02 from the clinical lead's question bank (dev half only)
+  - id: dosha_bheda
+    label: {iast: doṣabheda, deva: दोषभेद, en: "Subtypes of the doṣas (prāṇa … śleṣaka)", hi: "दोषों के भेद"}
+    query_aliases:
+      en: [prana vayu, prana vata, udana, udana vayu, vyana, vyana vayu, samana, samana vayu, apana, apana vayu, pachaka, pachaka pitta, ranjaka, ranjaka pitta, sadhaka, sadhaka pitta, alochaka, alochaka pitta, bhrajaka, bhrajaka pitta, avalambaka, avalambaka kapha, kledaka, kledaka kapha, bodhaka, bodhaka kapha, tarpaka, tarpaka kapha, shleshaka, shleshaka kapha, types of vata, types of pitta, types of kapha, subtypes of doshas]
+      hi: [प्राण वायु, उदान, व्यान, समान वायु, अपान, पाचक पित्त, रंजक पित्त, साधक पित्त, आलोचक पित्त, भ्राजक पित्त, अवलम्बक, क्लेदक, बोधक, तर्पक, श्लेषक]
+      sa: [doṣabheda, prāṇa, udāna, vyāna, samāna, apāna, pācaka, rañjaka, sādhaka, ālocaka, bhrājaka, avalambaka, kledaka, bodhaka, tarpaka, śleṣaka]
+    passage_patterns: ['udān', 'vyān', '(?<![a-zāīūṛṝḷṅñṭḍṇśṣṃḥ])samān[oaā]', '(?<![a-zāīūṛṝḷṅñṭḍṇśṣṃḥ])apān', 'pācak', 'rañjak', 'sādhak', 'ālocak', 'bhrājak', 'avalambak', 'kledak', 'bodhak', 'tarpak', 'śleṣak', 'pañcātmā vāyuḥ', 'pañca-?dh']
+  - id: artava
+    label: {iast: ārtava, deva: आर्तव, en: "Ārtava (menstrual blood / ovum)", hi: "आर्तव"}
+    query_aliases:
+      en: [artava, aartava, arttava, menstrual blood, menstruation, menses, ovum]
+      hi: [आर्तव, मासिक धर्म, रजस्राव]
+      sa: [ārtava, raja]
+    passage_patterns: ['ārtav', 'rajaḥ-?sr', 'raktaṃ māsāt']
   # ---- question-intent markers (META): help ranking only; never used for answerability or
   # for the claim-support heuristic.
   - id: intent_definition
@@ -378,7 +393,7 @@ concepts:
       en: [what is, what are, define, definition, meaning of, is called, known as, how is it formed, how is ama formed, explain, concept of, tell me about]
       hi: [क्या है, क्या हैं, परिभाषा, किसे कहते]
       sa: [kya hai]
-    passage_patterns: ['pracakṣ', 'ucyate', 'smṛt[aāo]', 'kathyat', 'nāma(?![a-zāīū])', 'mat[aā](?![a-zāīū])', 'vidyāt', 'sañjñ', 'saṃjñ', 'vadanti']
+    passage_patterns: ['pracakṣ', 'ucyate', 'smṛt[aāo]', 'kathyat', 'nāma(?![a-zāīū])', 'vidyāt', 'sañjñ', 'saṃjñ', 'vadanti']
   - id: intent_signs
     meta: true
     label: {iast: "", deva: "", en: "Signs/symptoms intent", hi: "लक्षण"}

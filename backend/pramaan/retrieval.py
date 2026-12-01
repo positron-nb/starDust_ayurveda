@@ -42,6 +42,7 @@ class RetrievalConfig:
     rerank_model: str = "models/bge-reranker-v2-m3"   # BAAI/bge-reranker-v2-m3 @ 953dc6f (Apache-2.0)
     inherit_prev_concepts: int = 0     # >0: a verse with NO domain concept inherits the previous verse's concepts (×weight)
     topic_query_boost: int = 2         # query-side multiplier for curated chapter-topic concepts (modules.yaml `concepts`), added 2026-11-21
+    chapter_cap: int = 2               # at most N passages per chapter before other chapters get a turn (0 = off); added 2 Dec 2026
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
@@ -247,6 +248,15 @@ class Retriever:
                 continue
             seen.add(h.passage.text_hash)
             dedup.append(h)
+        if cfg.chapter_cap:
+            # one long chapter (e.g. a 400-verse food chapter that names vāta, pitta and kapha everywhere)
+            # must not fill the whole list: later passages of an over-represented chapter move down, not out.
+            per, head, tail = {}, [], []
+            for h in dedup:
+                ch = h.passage.passage_id.rsplit(".", 1)[0]
+                per[ch] = per.get(ch, 0) + 1
+                (head if per[ch] <= cfg.chapter_cap else tail).append(h)
+            dedup = head + tail
         if cfg.rerank and dedup:
             t_r = time.perf_counter()
             rr = Reranker.get(cfg.rerank_model)
