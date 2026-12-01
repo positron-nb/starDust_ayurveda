@@ -139,7 +139,7 @@ def build() -> None:
     data = json.loads(files[-1].read_text(encoding="utf-8"))
     DELIVER.mkdir(parents=True, exist_ok=True)
     common = [
-        "PRAMAAN shows original verses from the Caraka (Charaka) Saṃhitā and Aṣṭāṅga Hṛdaya and lets AyurParam explain them.",
+        "PRAMAAN shows original verses from the Caraka (Charaka) Saṃhitā, Suśruta Saṃhitā, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha and lets AyurParam explain them.",
         "Each answer below is exactly what the app showed for that question (live AyurParam, "
         f"{data['meta']['created_at'][:10]}, corpus {data['meta']['corpus_version']}). The verse id after each sentence is the verse it cites.",
         "",
@@ -205,7 +205,7 @@ def build_sets(n_sets: int = 5) -> list[Path]:
         wb = Workbook()
         _readme(wb, f"PRAMAAN answer review — external Ayurveda expert, set {letter} ({len(subset['answers'])} answers)", [
             "Thank you for helping validate PRAMAAN for the AyushTech Innovate challenge (Techfest, IIT Bombay).",
-            "PRAMAAN shows original verses from the Caraka (Charaka) Saṃhitā and Aṣṭāṅga Hṛdaya and lets AyurParam explain them.",
+            "PRAMAAN shows original verses from the Caraka (Charaka) Saṃhitā, Suśruta Saṃhitā, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha and lets AyurParam explain them.",
             "Each row is exactly what the app showed for that question; the verse id after each sentence is the verse it cites.",
             "",
             "Please fill the 'Rater' tab first, then rate each answer in '1 Answers':",
