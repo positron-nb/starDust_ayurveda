@@ -1,7 +1,7 @@
 """Clinical-lead question bank → locked retrieval benchmark ("patch test").
 
     python scripts/question_bank_benchmark.py import <BAMS_Question_Bank_Praman_CHECKED.xlsx>
-    python scripts/question_bank_benchmark.py run          # retrieval only, no GPU; EN / HI / MR
+    python scripts/question_bank_benchmark.py run [dev|test|all]   # retrieval only, no GPU; EN / HI / MR
 
 `import` turns the 'Question Bank' tab (questions authored and checked by our clinical lead) into
 eval/benchmark/question_bank_v1.jsonl and records its sha256 in eval/benchmark/QUESTION_BANK_SHA256, so later
@@ -64,12 +64,17 @@ def do_import(xlsx: str) -> None:
     print(f"{len(out)} questions, {sum(1 for x in out if x['gold'])} with mappable gold verses -> {BENCH}")
 
 
+def split_of(qid: str) -> str:
+    """Fixed by a hash of the id, decided before any tuning: half the bank is for tuning (dev), half is locked (test)."""
+    return "dev" if int(hashlib.sha256(qid.encode("utf-8")).hexdigest(), 16) % 2 == 0 else "test"
+
+
 def is_hit(evidence: list[str], gold: list[str]) -> bool:
     top = evidence[:5]
     return any(e == g or e.startswith(g + "-") or e.startswith(g + "+") for e in top for g in gold)
 
 
-def do_run() -> Path:
+def do_run(split: str = "all") -> Path:
     from pramaan.config import settings
     from pramaan.corpus.store import CorpusStore
     from pramaan.llm import LLMAdapter
@@ -82,6 +87,7 @@ def do_run() -> Path:
     text = BENCH.read_text(encoding="utf-8")
     locked = hashlib.sha256(text.encode("utf-8")).hexdigest() == LOCK.read_text().strip()
     qs = [json.loads(line) for line in text.splitlines() if line.strip()]
+    qs = [x for x in qs if split == "all" or split_of(x["qid"]) == split]
     store = CorpusStore(settings.corpus_db)
     terms, policy = load_terminology(), load_policy()
     eng = Engine(store, terms, policy, LLMAdapter(), Retriever(store, terms))
@@ -107,9 +113,9 @@ def do_run() -> Path:
                                     "numerator": hits[lang], "denominator": n[lang]} for lang in ("en", "hi", "mr")}
     allh, alln = sum(hits.values()), sum(n.values())
     metrics["hit_at_5_all"] = {"value": round(allh / alln, 4) if alln else None, "numerator": allh, "denominator": alln}
-    out = ROOT / "eval" / "results" / f"eval_question_bank_{dt.datetime.now():%Y%m%d_%H%M%S}.json"
+    out = ROOT / "eval" / "results" / f"eval_question_bank_{split}_{dt.datetime.now():%Y%m%d_%H%M%S}.json"
     out.write_text(json.dumps({"created_at": dt.datetime.now(dt.timezone.utc).isoformat(), "benchmark": BENCH.name,
-                               "benchmark_locked": locked, "corpus_version": store.corpus_version(),
+                               "benchmark_locked": locked, "split": split, "corpus_version": store.corpus_version(),
                                "n_questions": len(per), "config": "full pipeline, use_model=False (no AyurParam)",
                                "metrics": metrics, "per_question": per}, ensure_ascii=False, indent=1), encoding="utf-8")
     for k, v in metrics.items():
@@ -121,7 +127,7 @@ def do_run() -> Path:
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "import":
         do_import(sys.argv[2])
-    elif len(sys.argv) == 2 and sys.argv[1] == "run":
-        do_run()
+    elif len(sys.argv) in (2, 3) and sys.argv[1] == "run":
+        do_run(sys.argv[2] if len(sys.argv) == 3 else "all")
     else:
         raise SystemExit(__doc__)
