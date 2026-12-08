@@ -7,7 +7,7 @@ export interface Passage {
   passage_id: string; source_id: string; work: string; sthana: string; sthana_no: number; chapter_no: number;
   chapter_name: string; verse_label: string; xml_ids: string[]; segment_type: string; text_iast: string; text_deva: string;
   text_hash: string; variants: Variant[]; modules: string[]; concepts: string[]; position: number; review_status: string;
-  gloss?: Gloss | null; text_etext?: string; corrections?: string[];
+  gloss?: Gloss | null; text_etext?: string; corrections?: string[]; edition_numbers?: string[];
 }
 export interface SupportSpan { passage_id: string; start: number; end: number; text: string; concept: string }
 export interface CitationIntegrity { status: "pass" | "fail"; checks: Record<string, boolean>; detail: string[] }

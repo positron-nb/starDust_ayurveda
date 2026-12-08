@@ -7,7 +7,7 @@
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
 # that concept ("what is X"). Chosen from the texts and corrected by the clinical lead (review of 6 Dec 2026).
-version: "terms-2026.12.09.1"
+version: "terms-2026.12.09.2"
 review_status: pending
 concepts:
   - id: agni
@@ -399,7 +399,7 @@ concepts:
     label: {iast: "", deva: "", en: "Definition intent", hi: "परिभाषा"}
     query_aliases:
       en: [what is, what are, define, definition, meaning of, is called, known as, how is it formed, how is ama formed, explain, concept of, tell me about]
-      hi: [क्या है, क्या हैं, परिभाषा, किसे कहते]
+      hi: [क्या है, क्या हैं, परिभाषा, किसे कहते, म्हणजे काय, कशाला म्हणतात, व्याख्या]  # Hindi + Marathi
       sa: [kya hai]
     passage_patterns: ['pracakṣ', 'ucyate', 'smṛt[aāo]', 'kathyat', 'nāma(?![a-zāīū])', 'vidyāt', 'sañjñ', 'saṃjñ', 'vadanti']
   - id: intent_signs
@@ -407,7 +407,7 @@ concepts:
     label: {iast: "", deva: "", en: "Signs/symptoms intent", hi: "लक्षण"}
     query_aliases:
       en: [signs, sign, symptoms, symptom, features, indicate, indicates, characteristics, how to recognise, how to recognize]
-      hi: [लक्षण, संकेत]
+      hi: [लक्षण, संकेत, लक्षणे]
       sa: [lakṣaṇa, liṅga, rūpa]
     passage_patterns: ['liṅg', 'lakṣaṇ', 'rūpa', 'vijñey']
   - id: intent_causes
@@ -415,7 +415,7 @@ concepts:
     label: {iast: "", deva: "", en: "Causes intent", hi: "कारण"}
     query_aliases:
       en: [cause, causes, caused, why does, what leads to, reasons, etiology, aetiology]
-      hi: [कारण, क्यों होता]
+      hi: [कारण, क्यों होता, कारणे]
       sa: [hetu, nidāna, kāraṇa]
     passage_patterns: ['hetu', 'nidān', 'kāraṇ', 'sevin', 'śīlin']
   - id: intent_treatment

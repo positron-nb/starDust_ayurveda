@@ -1,0 +1,13 @@
+# Verse numbers in printed editions that differ from the SARIT e-text numbering PRAMAAN uses.
+# Only numbers the clinical lead confirmed against the printed edition are listed (her 2nd cross-verification
+# round, review workbook of 6 Dec 2026, tab 7). The difference is not a fixed offset, so nothing is inferred.
+# The build fails if a passage below does not exist.
+version: numbering-2026.12.09.1
+source: "Clinical lead's 2nd cross-verification round (6 Dec 2026), checked on the I-AIM edition (vedotpatti.in)"
+entries:
+  - passage: As.1.11.30
+    edition: I-AIM
+    number: "A.S. Sū. 11.46"
+  - passage: As.1.1.39
+    edition: I-AIM
+    number: "A.S. Sū. 1.29"

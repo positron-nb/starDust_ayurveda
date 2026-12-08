@@ -547,3 +547,17 @@ def test_text_report_and_chapter_reader():
     assert r.status_code == 200
     assert c.post("/api/text-reports", json={"passage_id": "Ca.9.9.9", "note": "x"}).status_code == 404
     assert c.post("/api/text-reports", json={"passage_id": rows[0]["passage_id"], "note": " "}).status_code == 422
+
+
+def test_edition_numbers_on_as_verses(store):
+    """Confirmed I-AIM numbers are attached to the SARIT verses they belong to, and nowhere else."""
+    assert store.get("As.1.11.30").edition_numbers[0].startswith("A.S. Sū. 11.46 in the I-AIM edition")
+    assert store.get("As.1.1.39").edition_numbers[0].startswith("A.S. Sū. 1.29 in the I-AIM edition")
+    assert store.get("As.1.11.31").edition_numbers == []
+
+
+def test_marathi_definition_question_pins_definition(store, terms, retriever, policy):
+    """'X म्हणजे काय?' (Marathi 'what is X?') is a definition question: the curated definition verse comes first."""
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    r = eng.run(QueryRequest(query="स्रोतस म्हणजे काय?", lang="hi", use_model=False))
+    assert r.evidence[0].passage.passage_id == "Ca.3.5.3"

@@ -61,6 +61,11 @@ def build(out: Path, do_fetch: bool = False) -> dict:
     for e in errata["entries"]:
         errata_by_pid.setdefault(e["passage"], []).append(e)
     errata_used = 0
+    numbering = yaml.safe_load((settings.data_dir / "curated" / "numbering.yaml").read_text(encoding="utf-8"))
+    numbers_by_pid: dict[str, list[str]] = {}
+    for e in numbering["entries"]:
+        numbers_by_pid.setdefault(e["passage"], []).append(f"{e['number']} in the {e['edition']} edition ({numbering['source']})")
+    numbering_used: set[str] = set()
 
     if out.exists():
         out.unlink()
@@ -70,6 +75,7 @@ def build(out: Path, do_fetch: bool = False) -> dict:
     store.put_meta("terms_version", terms.version)
     store.put_meta("modules_version", modules["version"])
     store.put_meta("errata_version", errata["version"])
+    store.put_meta("numbering_version", numbering["version"])
     store.put_meta("topic_concepts", json.dumps(sorted({c for m in modules["modules"] for ch in m.get("chapters", []) for c in ch.get("concepts", [])})))
 
     chapter_prefixes: dict[str, list[tuple[str, str, tuple | None]]] = {}
@@ -141,11 +147,14 @@ def build(out: Path, do_fetch: bool = False) -> dict:
                 text_hash=sha256_text(shown),
                 text_etext=s.text if shown != s.text else "",
                 corrections=fixes,
+                edition_numbers=numbers_by_pid.get(s.passage_id, []),
                 variants=[Variant(locator=a, text=b) for a, b in s.variants],
                 modules=mods,
                 concepts=sorted(set(tags.keys()) | set(topic_tags)),
                 position=pos,
             )
+            if s.passage_id in numbers_by_pid:
+                numbering_used.add(s.passage_id)
             # editorial connectives ("bhavati cātra", "tatra ślokāḥ") carry no content but, being
             # very short, would win BM25 length normalisation; kept in the store, never retrieved.
             indexed = bool(mods) and not FILLER_RE.match(s.text.strip())
@@ -156,6 +165,10 @@ def build(out: Path, do_fetch: bool = False) -> dict:
     if errata_used != len(errata["entries"]):
         raise SystemExit(f"{len(errata['entries']) - errata_used} errata entries matched no passage")
     stats["errata_applied"] = errata_used
+    missing = set(numbers_by_pid) - numbering_used
+    if missing:
+        raise SystemExit(f"numbering entries for passages not in the corpus: {sorted(missing)}")
+    stats["edition_numbers"] = len(numbering_used)
     for pid, text in (gl.get("glosses") or {}).items():
         store.put_gloss(pid, Gloss(lang="en", text=text, author=gl["author"], method=gl["method"],
                                    review_status=gl["review_status"]))

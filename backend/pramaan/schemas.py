@@ -44,6 +44,7 @@ class Passage(BaseModel):
     text_hash: str  # sha256 of text_iast
     text_etext: str = ""  # the SARIT e-text exactly as encoded, when it differs from text_iast
     corrections: list[str] = []  # every change from text_etext to text_iast, in words
+    edition_numbers: list[str] = []  # the same verse's number in a printed edition, where confirmed (data/curated/numbering.yaml)
     variants: list[Variant] = []
     modules: list[str] = []
     concepts: list[str] = []

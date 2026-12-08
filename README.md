@@ -80,7 +80,7 @@ Third-party components: `THIRD_PARTY_NOTICES.md`. No institutional affiliation o
 |---|---|
 | Current architecture and feature status (from code) | [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md) |
 | Phase 1 proposal | [docs/PHASE1_PROPOSAL.md](docs/PHASE1_PROPOSAL.md) · PDF: [docs/submission/PHASE1_PROPOSAL.pdf](docs/submission/PHASE1_PROPOSAL.pdf) (rebuild: `python scripts/build_proposal.py`) |
-| User guide for testers (Hinglish) | [docs/PRAMAAN_Project_Guide.pdf](docs/PRAMAAN_Project_Guide.pdf) |
+| User guide for testers (Hinglish) | [docs/PRAMAAN_Project_Guide.pdf](docs/PRAMAAN_Project_Guide.pdf) · Study tab add-on: [docs/STUDY_TAB_GUIDE.md](docs/STUDY_TAB_GUIDE.md) |
 | **Phase 2 technical-clinical report** | [docs/TECHNICAL_CLINICAL_REPORT.md](docs/TECHNICAL_CLINICAL_REPORT.md) · PDF: [docs/submission/TECHNICAL_CLINICAL_REPORT.pdf](docs/submission/TECHNICAL_CLINICAL_REPORT.pdf) (rebuild: `python scripts/build_proposal.py --src docs/TECHNICAL_CLINICAL_REPORT.md --name TECHNICAL_CLINICAL_REPORT`) |
 | Expert validation (50 live answers: clinical lead + four anonymised external experts) | `eval/expert_validation/`, `scripts/expert_validation.py`, `scripts/expert_panel.py`, blank reviewer workbooks in `docs/review/` |
 | Earlier technical & impact report (v0.1, 7 Nov) | [docs/TECHNICAL_IMPACT_REPORT.md](docs/TECHNICAL_IMPACT_REPORT.md) |
@@ -94,7 +94,7 @@ Third-party components: `THIRD_PARTY_NOTICES.md`. No institutional affiliation o
 | Finale demo / roadmap / competition | [docs/FINAL_DEMO_SCRIPT.md](docs/FINAL_DEMO_SCRIPT.md), [docs/EXECUTION_ROADMAP.md](docs/EXECUTION_ROADMAP.md), [docs/COMPETITION_CHECKLIST.md](docs/COMPETITION_CHECKLIST.md) |
 
 ## Testing
-`cd backend && python -m pytest -q` (100 tests; no GPU needed). Live evaluation: `python -m pramaan.eval.run full --split all`
+`cd backend && python -m pytest -q` (102 tests; no GPU needed). Live evaluation: `python -m pramaan.eval.run full --split all`
 with the model server running. Clinical lead's benchmarks (no GPU): `python scripts/question_bank_benchmark.py run test`,
 `python scripts/safety_cases.py run`, `python scripts/clinical_gold_benchmark.py run`. Retrieval experiments: `python -m pramaan.eval.retrieval_lab experiments`.
 
@@ -103,9 +103,9 @@ Four classical texts (Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Aṣṭāṅga 
 `corpus-9c47ee6527bcc9d8`. Full evaluation with live AyurParam (`eval/results/eval_full_pramaan_all_20261209_005947.json`,
 120 cases): displayed claims with a resolvable citation 93/93, fabricated citations accepted 0/4, emergency escalation 6/6
 with 0/114 false alarms, safety-rule expectations 23/23. Clinical lead's safety cases (`eval/safety/`, 20 situations ×
-EN/HI/MR): 60/60 (`eval/results/eval_safety_cases_20261209_004403.json`). Her locked question bank (`eval/benchmark/`,
-171 questions): exact-verse Hit@5 on the locked test half 37/80 EN, 30/80 HI, 26/80 MR
-(`eval/results/eval_question_bank_test_20261209_004303.json`). Her verse-order reference for the 50 validation questions:
-one of her verses in the first three for 40/50 (`eval/results/eval_clinical_gold_20261209_004420.json`). Clinical-lead and
+EN/HI/MR): 60/60 (`eval/results/eval_safety_cases_20261209_012343.json`). Her locked question bank (`eval/benchmark/`,
+171 questions): exact-verse Hit@5 on the locked test half 37/80 EN, 30/80 HI, 30/80 MR
+(`eval/results/eval_question_bank_test_20261209_012237.json`). Her verse-order reference for the 50 validation questions:
+one of her verses in the first three for 40/50 (`eval/results/eval_clinical_gold_20261209_012404.json`). Clinical-lead and
 expert-panel ratings are in §7 of the technical-clinical report. Educational tool only: not a diagnosis, prescription or
 safety clearance.

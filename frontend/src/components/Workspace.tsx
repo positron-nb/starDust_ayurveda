@@ -93,7 +93,7 @@ function ClaimRow({ c, onOpen, onReview, readOnly }: { c: Claim; onOpen: (pid: s
   );
 }
 
-export function TextProvenance({ p }: { p: { source_id: string; text_etext?: string; corrections?: string[] } }) {
+export function TextProvenance({ p }: { p: { source_id: string; text_etext?: string; corrections?: string[]; edition_numbers?: string[] } }) {
   const n = p.corrections?.length ?? 0;
   return (
     <>
@@ -104,8 +104,11 @@ export function TextProvenance({ p }: { p: { source_id: string; text_etext?: str
           {p.text_etext && <div className="mt-1"><span className="label">SARIT e-text as typed</span> <span className="iast">{p.text_etext}</span></div>}
         </details>
       )}
+      {(p.edition_numbers?.length ?? 0) > 0 && (
+        <p className="mt-1 text-[11px] text-forest-700">Printed edition number: {p.edition_numbers!.join("; ")}</p>
+      )}
       {p.source_id === "sarit-as" && (
-        <p className="mt-1 text-[11px] text-muted">Verse numbers follow the SARIT e-text of Aṣṭāṅga Saṅgraha; printed editions (e.g. I-AIM) number some verses differently.</p>
+        <p className="mt-1 text-[11px] text-muted">Verse numbers follow the SARIT e-text of Aṣṭāṅga Saṅgraha; printed editions (e.g. I-AIM) number some verses differently, by a varying amount.</p>
       )}
     </>
   );

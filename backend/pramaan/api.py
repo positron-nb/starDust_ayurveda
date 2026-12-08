@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import platform
 import threading
 import time
@@ -417,6 +418,8 @@ class TextReport(BaseModel):
 @app.post("/api/text-reports")
 def text_report(r: TextReport):
     """A reader reports an error in the shown text of a passage. Allowed on the passcode-protected demo (rate-limited)."""
+    if os.environ.get("VERCEL"):  # serverless storage is temporary: a report saved there would be lost
+        raise HTTPException(503, "Text reports are saved on the team's live AyurParam demo only; please send this one from there.")
     s = S()
     note = r.note.strip()
     if not note or len(note) > 1000:
