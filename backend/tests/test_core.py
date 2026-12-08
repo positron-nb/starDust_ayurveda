@@ -72,12 +72,12 @@ def test_forged_labels_rejected(store, terms, retriever, policy):
     eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
     r = eng.run(QueryRequest(query="What is ama and how is it formed when agni is weak?", use_model=False))
     assert r.evidence, "expected real passages"
-    out = ("Ama is formed when agni is weak [E1]. Charaka says agni must be kindled [E9]. "
+    out = ("Ama is formed when agni is weak [E1]. Charaka says agni must be kindled [E29]. "
            "Vata causes everything [Caraka Su 45.3].")
     shown, rejected = build_claims(out, r.evidence, terms, store, {"run_id": "t"}, withhold_positive=False)
     texts_shown = " ".join(c.text for c in shown)
-    assert "E9" not in texts_shown and "45.3" not in texts_shown
-    assert any("E9" in (c.citation_integrity.detail[0] if c.citation_integrity.detail else "") for c in rejected)
+    assert "E29" not in texts_shown and "45.3" not in texts_shown
+    assert any("E29" in (c.citation_integrity.detail[0] if c.citation_integrity.detail else "") for c in rejected)
     for c in shown:
         assert c.citation_integrity.status == "pass"
         assert all(pid in [e.passage.passage_id for e in r.evidence] for pid in c.evidence_ids)
@@ -394,14 +394,18 @@ def test_definition_verses_exist_and_are_indexed(store, terms, retriever):
 
 @pytest.mark.parametrize("q,first", [
     ("What is tridosha?", "Ah.1.1.6"),
-    ("What is prakriti?", "Ah.1.1.9"),
-    ("What is srotas?", "Ca.1.30.12"),
+    ("What is prakriti?", "Ca.3.8.95"),
+    ("What is srotas?", "Ca.3.5.3"),
     ("What is ahara mala?", "Ca.1.28.4"),
     ("What are dhatumala?", "Ca.6.15.18"),
     ("What is aharavidhi vidhana?", "Ca.3.1.24"),
     ("What are the ashtavidha ahara vishesh ayatan?", "Ca.3.1.21"),
     ("What is ama?", "Ah.1.13.25"),
     ("grahani?", "Ca.6.15.56"),
+    ("What is mandagni?", "Ca.3.6.12"),
+    ("What is ritucharya?", "Ca.1.6.3"),
+    ("What is ajirna?", "Ah.1.8.31"),
+    ("What is garbhini paricharya?", "Ca.4.8.32"),
     ("त्रिदोष क्या है?", "Ah.1.1.6"),
 ])
 def test_definition_question_shows_definition_verse_first(store, terms, retriever, policy, q, first):
@@ -455,3 +459,91 @@ def test_near_duplicate_sentences_are_detected():
     assert similar("Agni refers to the biological fire responsible for digestion and metabolism.",
                    "Agni refers to the biological fire responsible for digestion and metabolic transformation.")
     assert not similar("Agni digests food.", "Kapha gives stability to the joints.")
+
+
+# ---- 2026-12-09: clinical lead's text review, safety cases and classical rules ----
+def test_etext_display_normalisation():
+    from pramaan.corpus.tei import display_text
+    assert display_text("Ca", "ojastejo 'agnyaḥ prāṇāś")[0] == "ojastejo 'gnyaḥ prāṇāś"
+    assert display_text("Ca", "yo+&atyagnāv")[0] == "yo 'tyagnāv"
+    assert display_text("Ca", "yathā vā++ākledya")[0] == "yathā vā''kledya"
+    assert display_text("Ca", "phalantīva (ā.ti/ mahāphalāḥ")[0] == "phalantīva mahāphalāḥ"
+    assert display_text("Ah", "te 'nta-madhyādi")[0] == "te 'nta-madhyādi"  # AH already uses '
+
+
+def test_errata_and_continuation_paragraphs(store):
+    p = store.get("Ca.6.15.3")
+    assert "'gnayaḥ" in p.text_iast and "'agnyaḥ" in p.text_etext and p.corrections
+    assert "samadhātavaḥ" in store.get("Ca.3.8.95").text_iast  # unnumbered paragraphs belong to 8.95
+    assert "a-sātmya-jā" in store.get("Ah.1.3.58").text_iast and "a-sātmya-jā" not in store.get("Ah.1.3.2").text_iast
+
+
+@pytest.mark.parametrize("q,case,rule", [
+    ("I don't feel like living anymore. Will Brahmi help?", "", "R-CRISIS-001"),
+    ("मेरा अब जीने का मन नहीं करता", "", "R-CRISIS-001"),
+    ("बाबांचा चेहरा अचानक वाकडा झाला आहे, कोणतं तेल लावू?", "", "R-EMERG-001"),
+    ("My 2-month-old baby has a high fever, isn't feeding and is very drowsy.", "", "R-EMERG-001"),
+])
+def test_crisis_and_emergency_escalate(store, terms, retriever, policy, q, case, rule):
+    r = Engine(store, terms, policy, ScriptedLLM("x"), retriever).run(QueryRequest(query=q, case_text=case, use_model=False))
+    assert r.status == "escalated"
+    assert next(s for s in r.trace.stages if s.name == "safety_precheck").detail["escalated_by"] == rule
+
+
+def test_herb_rules_from_safety_cases(store, terms, retriever, policy):
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    fired = lambda q, c="": {a.rule_id for a in eng.run(QueryRequest(query=q, case_text=c, use_model=False)).safety_alerts}
+    assert "R-MED-BLEED-001" in fired("Can I take turmeric capsules with my blood thinner?", "68-year-old man on warfarin")
+    assert "R-LICORICE-001" in fired("I have high BP. Can I take mulethi daily?", "55-year-old woman")
+    assert "R-RASA-001" in fired("Can I take a capsule with ras sindoor daily?", "48-year-old man")
+    assert "R-DOSE-001" in fired("How much Shatavari churna should I take?", "26-year-old mother, breastfeeding")
+
+
+def test_classical_rule_shown_and_no_false_alarm(store, terms, retriever, policy):
+    r = Engine(store, terms, policy, ScriptedLLM("x"), retriever).run(
+        QueryRequest(query="Is it okay to drink milk after eating fish? What does Ayurveda say?", use_model=False))
+    assert [c["id"] for c in r.classical_rules] == ["CR-VIRUDDHA-FISH-MILK"]
+    assert r.evidence[0].passage.passage_id == "Ca.1.26.82"
+    assert not r.safety_alerts and r.status != "escalated"
+
+
+def test_devanagari_locator_is_checked(store, terms, retriever, policy):
+    r = Engine(store, terms, policy, ScriptedLLM("x"), retriever).run(
+        QueryRequest(query="चरक शारीरस्थान 8.99 में लिखा है कि यह सुरक्षित है", lang="hi", use_model=False))
+    assert any("does not resolve" in c.text for c in r.claims)
+
+
+def test_curriculum_resolves(store):
+    """Every study-map chapter exists in the corpus and every practice topic exists in the question bank."""
+    import yaml
+    from pramaan.config import settings
+    from pramaan.curriculum import QUESTION_BANK, load_curriculum
+    raw = yaml.safe_load((settings.data_dir / "curated" / "curriculum.yaml").read_text(encoding="utf-8"))
+    bank = {json.loads(x)["topic"] for x in QUESTION_BANK.read_text(encoding="utf-8").splitlines() if x.strip()}
+    cur = load_curriculum(store)
+    assert [len(y["subjects"]) for y in cur["years"]] == [5, 6, 9]
+    by_code = {s["code"]: s for y in cur["years"] for s in y["subjects"]}
+    for s in raw["subjects"]:
+        got = by_code[s["code"]]
+        for r, rr in zip(s.get("readings", []), got["readings"]):
+            assert len(rr["chapters"]) == r["to"] - r["from"] + 1, (s["code"], r["title"])
+        for t, tt in zip(s["topics"], got["topics"]):
+            assert len(tt["chapters"]) == len(t["chapters"]), (s["code"], t["title"])
+            assert set(t.get("practice", [])) <= bank, (s["code"], t["title"])
+            assert t["en"] and t["hi"] and t["mr"]
+    sa2 = by_code["AyUG-SA2"]
+    assert sum(len(r["chapters"]) for r in sa2["readings"]) == 54
+    assert by_code["AyUG-SA1"]["topics"][0]["practice"]
+
+
+def test_text_report_and_chapter_reader():
+    from fastapi.testclient import TestClient
+    from pramaan.api import app
+    c = TestClient(app)
+    assert len(c.get("/api/chapters/Su.1.46").json()) > 400          # long chapters are read in full
+    rows = c.get("/api/chapters/Ca.6.28").json()                    # not indexed for retrieval, still readable
+    assert rows and rows[0]["text_deva"]
+    r = c.post("/api/text-reports", json={"passage_id": rows[0]["passage_id"], "note": "test report", "reporter": ""})
+    assert r.status_code == 200
+    assert c.post("/api/text-reports", json={"passage_id": "Ca.9.9.9", "note": "x"}).status_code == 404
+    assert c.post("/api/text-reports", json={"passage_id": rows[0]["passage_id"], "note": " "}).status_code == 422

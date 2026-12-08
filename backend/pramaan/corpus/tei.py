@@ -105,6 +105,7 @@ class RawSegment:
     segment_type: str
     text: str
     variants: list[tuple[str, str]] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
 
 
 def _segment_from(el, kind: str) -> RawSegment | None:
@@ -141,14 +142,17 @@ def parse_tei(path: Path) -> tuple[list[RawSegment], dict[str, str]]:
     tree = etree.parse(str(path), secure_parser())
     body = tree.getroot().find(f".//{T}body")
     segs: list[RawSegment] = []
+    seen: dict[str, RawSegment] = {}
+    prose_open = False  # last segment is a numbered prose paragraph that later unnumbered <p> continue
     for el in body.iter(T + "lg", T + "p", T + "l", T + "ab"):
         name = etree.QName(el).localname
         if name == "l" and etree.QName(el.getparent()).localname == "lg":
             continue
         if name in ("p", "ab") and el.get(XML_ID) is None:
             # Aṣṭāṅgasaṅgraha puts the second half of a verse in an unnumbered <p> right after the
-            # numbered one: it belongs to that verse.
-            if name == "p" and segs and segs[-1].work_code == "As":
+            # numbered one; Caraka continues a numbered prose paragraph in unnumbered <p> (e.g. the
+            # prakṛti definition Ca.3.8.95). Both belong to the numbered segment before them.
+            if name == "p" and segs and (segs[-1].work_code == "As" or (segs[-1].work_code == "Ca" and prose_open)):
                 extra = _clean(_text_without(el, {"label", "note"}))
                 if extra:
                     segs[-1].text = f"{segs[-1].text} {extra}".strip()
@@ -156,6 +160,16 @@ def parse_tei(path: Path) -> tuple[list[RawSegment], dict[str, str]]:
         seg = _segment_from(el, "prose" if name in ("p", "ab") else "verse")
         if seg is None:
             continue
+        prose_open = seg.segment_type == "prose"
+        if seg.passage_id in seen and segs[-1].passage_id != seg.passage_id:
+            # id clash in the e-text (Ah.1.3.002 is reused for the second half of 3.58): the line
+            # belongs to the verse it follows, not to the earlier verse with the same id.
+            prev = segs[-1]
+            prev.text = f"{prev.text} {seg.text}".strip()
+            prev.xml_ids += seg.xml_ids
+            prev.notes.append(f"e-text id clash: line {seg.xml_ids[0]} belongs to this verse")
+            continue
+        seen[seg.passage_id] = seg
         if segs and segs[-1].passage_id == seg.passage_id:
             prev = segs[-1]
             prev.xml_ids += seg.xml_ids
@@ -180,3 +194,35 @@ def parse_tei(path: Path) -> tuple[list[RawSegment], dict[str, str]]:
             if m:
                 chapter_names[key] = m.group(1)
     return segs, chapter_names
+
+
+# ---------------------------------------------------------------------------------------------
+# Display form of the e-text. The SARIT files carry encoding conventions and editorial marks that
+# are not part of the verse a reader expects (clinical lead's text review, 6 Dec 2026). The e-text
+# is kept unchanged in Passage.text_etext; every rule applied is listed in Passage.corrections.
+
+_RULES: list[tuple[str, re.Pattern, str, str]] = [
+    # (works, pattern, replacement, note)
+    ("Ca Su", re.compile(r"\{[^{}]*\}"), "", "editorial note in braces removed"),
+    ("Ca", re.compile(r"\(ā\.[^\s)]*\)?\s?"), "", "editorial marker '(ā.' removed"),
+    ("Su", re.compile(r"\[[^\[\]]*(?:pā\+|pāṭh)[^\[\]]*\]"), "", "variant reading in brackets removed"),
+    ("Ca Su As", re.compile(r"([oe])\+"), r"\1 +", ""),
+    ("Ca Su As", re.compile(r"(\+\+?)&?[aā]"), None, "e-text avagraha mark '+' shown as '"),
+    ("Ca", re.compile(r"(?<=[\s(-])'a(?=[^\W\d_])"), "'", "avagraha written 'a in the e-text shown as '"),
+    ("Ca", re.compile(r"[&*]"), "", "footnote (&) and variant (*) markers removed"),
+]
+
+
+def display_text(work: str, text: str) -> tuple[str, list[str]]:
+    notes: list[str] = []
+    for works, pat, repl, note in _RULES:
+        if work not in works.split():
+            continue
+        if repl is None:
+            new = pat.sub(lambda m: "'" * len(m.group(1)), text)
+        else:
+            new = pat.sub(repl, text)
+        if new != text and note and note not in notes:
+            notes.append(note)
+        text = new
+    return _clean(text), notes

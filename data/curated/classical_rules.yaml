@@ -1,0 +1,104 @@
+# Classical restrictions and advice (niṣedha / vidhi) on Anupāna, Ṛtucaryā, Dadhi and Viruddha āhāra.
+# Written by the clinical lead (tab 4 of her review workbook, references checked against the Sanskrit
+# text, 6 Dec 2026). Each verse id below was checked against the SARIT e-text used by PRAMAAN.
+# These are CLASSICAL statements shown as study material with their verses; they are not personal
+# advice and never replace a safety rule. `match` lists regular expressions tried on the question
+# (English, Hindi/Marathi Devanagari, IAST); every listed regex group must match (AND), any regex
+# inside a group may match (OR).
+version: classical-rules-2026.12.09.1
+source: "Clinical lead's Anupāna & Ṛtu table, 6 Dec 2026"
+rules:
+  - id: CR-VIRUDDHA-FISH-MILK
+    title: {en: "Milk with fish (viruddha āhāra)", hi: "मछली के साथ दूध (विरुद्ध आहार)"}
+    advice: {en: "Avoid milk with fish: both are sweet, but fish is hot and milk is cold in potency (vīrya-viruddha); the combination blocks the channels.", hi: "मछली के साथ दूध न लें: दोनों मधुर हैं, पर मछली उष्ण और दूध शीत वीर्य है (वीर्य-विरुद्ध); यह संयोग स्रोतों में अवरोध करता है।"}
+    verses: [Ca.1.26.82, Ah.1.7.31]
+    match:
+      - ['\bfish\b', 'machhl|machli|matsya', 'मछली|मासे|मत्स्य', 'matsy']
+      - ['\bmilk\b', 'doodh|dudh|ksheera|kshira', 'दूध|क्षीर', 'kṣīr|payas']
+  - id: CR-VIRUDDHA-MADHU-GHRITA
+    title: {en: "Honey and ghee in equal quantity", hi: "समान मात्रा में मधु और घी"}
+    advice: {en: "Honey and ghee taken in equal quantity are incompatible (mātrā-viruddha).", hi: "समान मात्रा में मधु और घी विरुद्ध हैं (मात्रा-विरुद्ध)।"}
+    verses: [Ca.1.26.90, Ah.1.7.39]
+    match:
+      - ['\bhoney\b', 'madhu', 'शहद|मधु|मध\b']
+      - ['\bghee\b', 'ghrita|ghruta|ghrta', 'घी|घृत|तूप']
+  - id: CR-VIRUDDHA-HOT-MADHU
+    title: {en: "Heated honey", hi: "गरम किया हुआ मधु"}
+    advice: {en: "Do not take honey heated, or give it to a person suffering from heat: the text says it can kill.", hi: "मधु को गरम करके न लें, न गर्मी से पीड़ित व्यक्ति को दें: ग्रंथ के अनुसार यह प्राणघातक हो सकता है।"}
+    verses: [Ca.1.27.246]
+    match:
+      - ['\bhoney\b', 'madhu', 'शहद|मधु|मध\b']
+      - ['\bhot\b|\bheat|\bwarm|\bboil|\bcook', 'गरम|गर्म|उबाल|तापव|गरम पाण']
+  - id: CR-DADHI
+    title: {en: "Rules for curd (dadhi)", hi: "दही के नियम"}
+    advice: {en: "Do not eat curd at night, nor without ghee and sugar, mudga soup, honey or āmalaka, nor heated. Ignoring this leads to jvara, raktapitta, visarpa, kuṣṭha, pāṇḍu, bhrama and kāmalā.", hi: "रात में दही न खाएँ, न बिना घी-शक्कर, मूँग के यूष, मधु या आँवले के, न गरम करके। इसका पालन न करने से ज्वर, रक्तपित्त, विसर्प, कुष्ठ, पाण्डु, भ्रम और कामला होते हैं।"}
+    verses: [Ca.1.7.61, Ca.1.7.62]
+    match:
+      - ['\bcurds?\b|\byogh?urt\b|\bdahi\b|\bdadhi\b', 'दही|दधि', 'dadh']
+  - id: CR-ANUPANA-GENERAL
+    title: {en: "Anupāna: general rule", hi: "अनुपान: सामान्य नियम"}
+    advice: {en: "The drink taken with or after food should be opposite in qualities to the food but not harmful (avirodhi).", hi: "भोजन के साथ या बाद लिया पेय गुणों में भोजन के विपरीत हो, पर हानिकारक (विरोधी) न हो।"}
+    verses: [Ca.1.27.319, Ah.1.8.51, Ah.1.8.52]
+    match:
+      - ['anupa+n|anu-pān|anupān', 'अनुपान', '\bdrink (?:after|with) (?:food|meals?)\b']
+  - id: CR-ANUPANA-DOSHA
+    title: {en: "Anupāna by doṣa", hi: "दोष के अनुसार अनुपान"}
+    advice: {en: "Vāta: unctuous and hot; pitta: sweet and cold; kapha: dry and hot; in wasting (kṣaya): meat soup.", hi: "वात में स्निग्ध-उष्ण, पित्त में मधुर-शीत, कफ में रूक्ष-उष्ण, क्षय में मांसरस।"}
+    verses: [Ca.1.27.321]
+    match:
+      - ['anupa+n|anu-pān|anupān', 'अनुपान']
+      - ['vata|vāta|pitta|kapha|dosha|doṣa', 'वात|पित्त|कफ|दोष']
+  - id: CR-ANUPANA-AVOID
+    title: {en: "When anupāna is not advised", hi: "जब अनुपान नहीं लेना चाहिए"}
+    advice: {en: "Avoid anupāna in diseases above the clavicle, śvāsa, kāsa, chest injury, pīnasa, after singing or long speaking, and in hoarseness.", hi: "गले के ऊपर के रोग, श्वास, कास, उरःक्षत, पीनस, गाने या ज़्यादा बोलने के बाद, और स्वरभेद में अनुपान न लें।"}
+    verses: [Ah.1.8.53]
+    match:
+      - ['anupa+n|anu-pān|anupān', 'अनुपान']
+  - id: CR-USHNODAKA
+    title: {en: "Hot water (uṣṇodaka)", hi: "गरम पानी (उष्णोदक)"}
+    advice: {en: "Hot water is dīpana, pācana, good for the throat, light and cleanses the bladder; advised in hiccup, bloating, vāta-kapha, right after purification, new fever, cough, āma, pīnasa, śvāsa and flank pain.", hi: "गरम पानी दीपन, पाचन, कंठ्य, लघु और बस्ति-शोधक है; हिचकी, आध्मान, वात-कफ, शोधन के तुरंत बाद, नए ज्वर, कास, आम, पीनस, श्वास और पार्श्वशूल में हितकर।"}
+    verses: [Ah.1.5.16, Ah.1.5.17]
+    match:
+      - ['\bhot water\b|\bwarm water\b|ushnodak|uṣṇodak|ushna jal', 'गरम पानी|गर्म पानी|उष्णोदक|उष्ण जल|गरम पाणी']
+  - id: CR-RITU-HEMANTA
+    title: {en: "Hemanta (early winter) regimen", hi: "हेमन्त ऋतुचर्या"}
+    advice: {en: "Agni is strong: take unctuous, sour and salty food, fatty meat, milk products, sugarcane products, new rice and warm water; oil massage, sudation, sun and warm rooms. Avoid vāta-increasing light food, strong wind, too little food and udamantha.", hi: "अग्नि प्रबल होती है: स्निग्ध, अम्ल, लवण भोजन, मांस, गोरस, इक्षु के पदार्थ, नया चावल और गरम पानी लें; अभ्यंग, स्वेद, धूप और गरम कमरे। वात बढ़ाने वाले लघु भोजन, तेज़ हवा, कम भोजन और उदमन्थ से बचें।"}
+    verses: [Ca.1.6.9, Ca.1.6.18, Ah.1.3.7]
+    match:
+      - ['hemant|early winter', 'हेमन्त|हेमंत']
+  - id: CR-RITU-SHISHIRA
+    title: {en: "Śiśira (late winter) regimen", hi: "शिशिर ऋतुचर्या"}
+    advice: {en: "Follow the whole hemanta regimen (it is colder and drier); avoid pungent, bitter, astringent, vāta-increasing and light food.", hi: "पूरी हेमन्त चर्या अपनाएँ (ठंड और रूक्षता अधिक); कटु, तिक्त, कषाय, वात बढ़ाने वाले और लघु भोजन से बचें।"}
+    verses: [Ca.1.6.19, Ca.1.6.20, Ca.1.6.21, Ah.1.3.17]
+    match:
+      - ['shishir|śiśir|sisir|late winter', 'शिशिर']
+  - id: CR-RITU-VASANTA
+    title: {en: "Vasanta (spring) regimen", hi: "वसन्त ऋतुचर्या"}
+    advice: {en: "Kapha is liquefied: avoid heavy, sour, unctuous and sweet food and day sleep; śodhana of kapha (vamana, nasya) is advised.", hi: "कफ पिघलता है: गुरु, अम्ल, स्निग्ध, मधुर भोजन और दिन में सोने से बचें; कफ का शोधन (वमन, नस्य) हितकर।"}
+    verses: [Ca.1.6.22, Ca.1.6.23, Ah.1.3.18, Ah.1.3.19]
+    match:
+      - ['vasant|spring', 'वसन्त|वसंत']
+  - id: CR-RITU-GRISHMA
+    title: {en: "Grīṣma (summer) regimen", hi: "ग्रीष्म ऋतुचर्या"}
+    advice: {en: "Avoid salty, pungent, sour and hot food, exercise and sun; take cold, sweet, unctuous and liquid food, mantha with sugar, ghee and milk. Alcohol: avoid, or very little, or well diluted.", hi: "लवण, कटु, अम्ल, उष्ण भोजन, व्यायाम और धूप से बचें; शीत, मधुर, स्निग्ध, द्रव भोजन, शक्कर वाला मन्थ, घी और दूध लें। मद्य न लें, या बहुत कम, या खूब पानी मिलाकर।"}
+    verses: [Ca.1.6.27, Ca.1.6.28, Ca.1.6.29, Ah.1.3.27]
+    match:
+      - ['grishm|grīṣm|summer', 'ग्रीष्म|गर्मी के मौसम|उन्हाळ']
+  - id: CR-RITU-VARSHA
+    title: {en: "Varṣā (monsoon) regimen", hi: "वर्षा ऋतुचर्या"}
+    advice: {en: "Agni is weakest: avoid udamantha, day sleep, dew, river water, exercise, sun and sexual activity; take food with honey and with clear sour, salty and unctuous qualities to protect agni and pacify vāta.", hi: "अग्नि सबसे दुर्बल: उदमन्थ, दिवास्वप्न, ओस, नदी का जल, व्यायाम, धूप और मैथुन से बचें; अग्नि की रक्षा और वात शमन के लिए मधु मिला और अम्ल-लवण-स्नेह युक्त भोजन लें।"}
+    verses: [Ca.1.6.35, Ca.1.6.36, Ca.1.6.37, Ah.1.3.48]
+    match:
+      - ['varsha|varṣā|monsoon|rainy season', 'वर्षा ऋतु|बरसात|पावसाळ']
+  - id: CR-RITU-SHARAD
+    title: {en: "Śarad (autumn) regimen", hi: "शरद ऋतुचर्या"}
+    advice: {en: "Pitta is aggravated: sweet, light, cold and bitter food, tikta ghṛta, virecana and raktamokṣaṇa; avoid sun, fats, dew, meat of aquatic and marshy animals, alkalis, curd, day sleep and east wind. Haṃsodaka is advised for drinking and bathing.", hi: "पित्त बढ़ा रहता है: मधुर, लघु, शीत, तिक्त भोजन, तिक्त घृत, विरेचन और रक्तमोक्षण; धूप, वसा, ओस, जलीय-आनूप मांस, क्षार, दही, दिवास्वप्न और पूर्वी हवा से बचें। पीने और नहाने के लिए हंसोदक।"}
+    verses: [Ca.1.6.41, Ca.1.6.44, Ca.1.6.45, Ca.1.6.46, Ah.1.3.50, Ah.1.3.52]
+    match:
+      - ['sharad|śarad|autumn', 'शरद']
+  - id: CR-RITU-SANDHI
+    title: {en: "Ṛtu-sandhi (change of season)", hi: "ऋतु-सन्धि"}
+    advice: {en: "In the last week of the old season and the first week of the new one, give up the old regimen and take up the new one gradually; a sudden change causes diseases of unsuitability (asātmyaja roga).", hi: "पुरानी ऋतु के अंतिम और नई ऋतु के पहले सप्ताह में पुरानी चर्या धीरे-धीरे छोड़ें और नई अपनाएँ; अचानक बदलाव से असात्म्यज रोग होते हैं।"}
+    verses: [Ah.1.3.58]
+    match:
+      - ['ritu ?sandhi|ṛtu-?sandhi|change of season|season(?:al)? change|between seasons', 'ऋतु ?सन्धि|ऋतुसंधि|मौसम बदल']

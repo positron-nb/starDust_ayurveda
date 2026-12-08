@@ -39,9 +39,11 @@ class Passage(BaseModel):
     verse_label: str  # human locator, e.g. "Vimānasthāna 2.7"
     xml_ids: list[str]
     segment_type: Literal["verse", "prose"]
-    text_iast: str  # original base text, unchanged except whitespace collapsing
+    text_iast: str  # base text as shown: e-text with encoding marks normalised and listed errata applied
     text_deva: str  # derived transliteration (display/search only)
     text_hash: str  # sha256 of text_iast
+    text_etext: str = ""  # the SARIT e-text exactly as encoded, when it differs from text_iast
+    corrections: list[str] = []  # every change from text_etext to text_iast, in words
     variants: list[Variant] = []
     modules: list[str] = []
     concepts: list[str] = []
@@ -172,6 +174,7 @@ class RunResult(BaseModel):
     answer_notice: str
     escalation_message: Optional[str] = None
     unresolved_questions: list[str] = []
+    classical_rules: list[dict] = []  # curated classical restrictions matched by the question (study material)
     trace: RunTrace
     revalidated_at: Optional[str] = None
     stale: bool = False

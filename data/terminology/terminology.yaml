@@ -6,8 +6,8 @@
 # passage_patterns are Python regexes applied to the lower-cased original IAST text
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
-# that concept ("what is X"). Chosen by the build assistant from the texts; domain review pending.
-version: "terms-2026.12.02.2"
+# that concept ("what is X"). Chosen from the texts and corrected by the clinical lead (review of 6 Dec 2026).
+version: "terms-2026.12.09.1"
 review_status: pending
 concepts:
   - id: agni
@@ -17,7 +17,7 @@ concepts:
       hi: [अग्नि, जठराग्नि, पाचक अग्नि, पाचन, पाचन शक्ति, भूख, हाजमा]
       sa: [agni, jāṭharāgni, jatharagni, anala, vahni, pāvaka, ūṣmā]
     passage_patterns: ['[aā]gn[iaeyo]', 'anal[aoeāā]', 'vahn[iea]', 'ūṣm[aā]', 'j[āa]ṭhar', 'pāvak']
-    definition_verses: [Ca.6.15.3, Ca.6.15.4, Ah.1.1.8]
+    definition_verses: [Ca.6.15.3, Ca.6.15.4, Ca.6.15.39]
     note: "ūṣman ('heat') is tagged as agni-related because AH Sū 13.25 uses it for digestive heat; reviewer should confirm."
   - id: mandagni
     label: {iast: mandāgni, deva: मन्दाग्नि, en: "Mandāgni (weak/sluggish Agni)", hi: "मन्दाग्नि"}
@@ -26,7 +26,7 @@ concepts:
       hi: [मन्दाग्नि, मंदाग्नि, कमजोर पाचन, भूख न लगना, भूख कम, मंद अग्नि, मंद होने, दुर्बल होने, कमजोर होने, अग्नि मंद, अग्नि दुर्बल]
       sa: [mandāgni, mandagni, agnisāda, alpāgni]
     passage_patterns: ['mand[aā]-?[aā]gn', 'mand[aā]-?nal', '[aā]gni-?sād', 'alp[aā]-?(?:agn|vahn|anal)', 'alpāgn', 'mandānal', 'ūṣm\S*\s+[''’]?[aā]?-?lpa', 'dur-?bal[aā]-?(?:agn|vahn|anal|sy[aā]-?lp[aā]-?vahn)', 'durbalāgn', '[aā]gni-?māndy']
-    definition_verses: [Ah.1.1.8]
+    definition_verses: [Ca.3.6.12, Ah.1.1.8]
   - id: vishamagni
     label: {iast: viṣamāgni, deva: विषमाग्नि, en: "Viṣamāgni (irregular Agni)", hi: "विषमाग्नि"}
     query_aliases:
@@ -34,7 +34,7 @@ concepts:
       hi: [विषमाग्नि, अनियमित पाचन, अनियमित भूख]
       sa: [viṣamāgni, vishamagni]
     passage_patterns: ['viṣam[aā]-?[aā]?gn', 'viṣamo-?['']?gn']
-    definition_verses: [Ah.1.1.8]
+    definition_verses: [Ca.3.6.12, Ah.1.1.8]
   - id: tikshnagni
     label: {iast: tīkṣṇāgni, deva: तीक्ष्णाग्नि, en: "Tīkṣṇāgni (intense Agni)", hi: "तीक्ष्णाग्नि"}
     query_aliases:
@@ -42,7 +42,7 @@ concepts:
       hi: [तीक्ष्णाग्नि, अत्यधिक भूख, तीव्र अग्नि]
       sa: [tīkṣṇāgni, tikshnagni, atyagni]
     passage_patterns: ['tīkṣṇ[aā]-?[aā]?gn', 'aty-?[aā]gn', 'bhasmak']
-    definition_verses: [Ah.1.1.8]
+    definition_verses: [Ca.3.6.12, Ah.1.1.8]
   - id: samagni
     label: {iast: samāgni, deva: समाग्नि, en: "Samāgni (balanced Agni)", hi: "समाग्नि"}
     query_aliases:
@@ -50,7 +50,7 @@ concepts:
       hi: [समाग्नि, संतुलित पाचन, सम अग्नि]
       sa: [samāgni, samagni]
     passage_patterns: ['sam[aā]-?[aā]gn', 'samo-?['']?gn']
-    definition_verses: [Ah.1.1.8]
+    definition_verses: [Ca.3.6.12, Ah.1.1.8]
   - id: ama
     label: {iast: āma, deva: आम, en: "Āma (incompletely processed/undigested material)", hi: "आम"}
     query_aliases:
@@ -67,7 +67,7 @@ concepts:
       hi: [अजीर्ण, अपच, बदहजमी]
       sa: [ajīrṇa, ajirna, ajīrṇin]
     passage_patterns: ['[aā]-?jīrṇ', 'adhyaśan']
-    definition_verses: [Ah.1.8.25, Ah.1.8.26]
+    definition_verses: [Ah.1.8.31, Ah.1.8.25, Ah.1.8.26]
     note: "Pattern can over-match compounds such as anna-jīrṇa; reviewer should confirm hits."
   - id: ajirna_types
     label: {iast: "āmājīrṇa / vidagdha / viṣṭabdha / rasaśeṣa", deva: "आमाजीर्ण / विदग्ध / विष्टब्ध / रसशेष", en: "Types of Ajīrṇa", hi: "अजीर्ण के प्रकार"}
@@ -99,7 +99,7 @@ concepts:
       hi: [ग्रहणी]
       sa: [grahaṇī, grahani]
     passage_patterns: ['grahaṇ']
-    definition_verses: [Ca.6.15.56, Ca.6.15.51, Ca.6.15.52]
+    definition_verses: [Ca.6.15.56, Ca.6.15.57]
     note: "Both an anatomical seat and a disease name in the texts; no one-to-one modern mapping asserted."
   - id: langhana
     label: {iast: laṅghana, deva: लङ्घन, en: "Laṅghana (lightening measures, incl. fasting)", hi: "लंघन"}
@@ -244,7 +244,7 @@ concepts:
       hi: [प्रकृति, देह प्रकृति, शरीर प्रकृति, प्रकृति परीक्षा]
       sa: [prakṛti, dehaprakṛti]
     passage_patterns: ['prakṛtay', 'prakṛtīr', 'prakṛtiḥ', 'prakṛtikā', 'śukr[aā]-?rtava-?sth', '(?:śleṣm|kaph|pitt|vāt)[aā]?-?prakṛt', 'sama-?dhātav', 'sama-?dhātuḥ']
-    definition_verses: [Ah.1.1.9, Ah.1.1.10]
+    definition_verses: [Ca.3.8.95, Ah.1.1.9, Ah.1.1.10]
     note: "Bare 'prakṛti' also means 'natural state' (e.g. Ca Sū 5.8 prakṛtiṃ) or 'the factors beginning with prakṛti' (Ca Vi 2.4); those forms are deliberately not matched. Review pending."
   # ---- added 2026-11-21 (Svasthavṛtta module)
   - id: dinacharya
@@ -262,7 +262,7 @@ concepts:
       hi: [ऋतुचर्या, ऋतु, मौसम, सर्दी, गर्मी, बरसात, वसंत]
       sa: [ṛtucaryā, ṛtu, hemanta, śiśira, vasanta, grīṣma, varṣā, śarad]
     passage_patterns: ['ṛtu', 'hemant', 'śiśir', 'vasant', 'grīṣm', 'varṣā', 'śarad', 'ādān', 'visarg']
-    definition_verses: [Ah.1.3.1]
+    definition_verses: [Ca.1.6.3, Ah.1.3.1]
   - id: nidra
     label: {iast: nidrā, deva: निद्रा, en: "Nidrā (sleep)", hi: "निद्रा (नींद)"}
     query_aliases:
@@ -278,7 +278,7 @@ concepts:
       hi: [दिवास्वप्न, दिन में सोना, दोपहर की नींद, दिवा स्वप्न]
       sa: [divāsvapna, divāsvāpa]
     passage_patterns: ['divā-?svap', 'divāsvap', 'svapanaṃ divā', 'divā-?śay']
-    definition_verses: [Ca.1.21.41, Ca.1.21.44]
+    definition_verses: [Ca.1.21.39, Ca.1.21.40, Ca.1.21.41, Ca.1.21.43, Ca.1.21.44]
   - id: vyayama
     label: {iast: vyāyāma, deva: व्यायाम, en: "Vyāyāma (physical exercise)", hi: "व्यायाम"}
     query_aliases:
@@ -296,7 +296,7 @@ concepts:
       hi: [त्रिदोष, तीन दोष, वात पित्त कफ]
       sa: [tridoṣa, doṣatraya]
     passage_patterns: ['trayo doṣ', 'doṣa-?saṃgrah', 'doṣa-?dhātu-?mal']
-    definition_verses: [Ah.1.1.6, Ah.1.1.7, Ca.1.1.57]
+    definition_verses: [Ah.1.1.6, Ah.1.1.7, Ca.1.1.57, Ah.1.1.11, Ah.1.1.12]
   - id: panchamahabhuta
     label: {iast: pañcamahābhūta, deva: पञ्चमहाभूत, en: "Pañcamahābhūta (five elements)", hi: "पंचमहाभूत"}
     query_aliases:
@@ -360,7 +360,7 @@ concepts:
       hi: [स्रोतस, स्रोतस्, स्त्रोतस, स्रोत, स्रोतोविमान]
       sa: [srotas, srotāṃsi, srotovimāna]
     passage_patterns: ['vahīni duṣyanti', 'vahānāṃ srotas', 'srotasāṃ (?:duṣṭ|mūl|vimān)', 'srotovimān']
-    definition_verses: [Ca.1.30.12, Ca.3.5.3, Ca.3.5.25]
+    definition_verses: [Ca.3.5.3, Ca.3.5.7, Ca.3.5.8]
   - id: koshtha
     label: {iast: koṣṭha, deva: कोष्ठ, en: "Koṣṭha (bowel nature: krūra, mṛdu, madhya)", hi: "कोष्ठ"}
     query_aliases:
@@ -384,6 +384,14 @@ concepts:
       hi: [आर्तव, मासिक धर्म, रजस्राव]
       sa: [ārtava, raja]
     passage_patterns: ['ārtav', 'rajaḥ-?sr', 'raktaṃ māsāt']
+  - id: garbhini_paricharya
+    label: {iast: garbhiṇī paricaryā, deva: गर्भिणी परिचर्या, en: "Garbhiṇī paricaryā (care of the pregnant woman)", hi: "गर्भिणी परिचर्या"}
+    query_aliases:
+      en: [garbhini paricharya, garbhini paricharya, garbhini charya, antenatal regimen, month-by-month regimen, monthly regimen in pregnancy, masanumasika]
+      hi: [गर्भिणी परिचर्या, गर्भिणी परिचर्ये, गर्भिणी चर्या, मासानुमासिक, मासानुमासिक परिचर्या]
+      sa: [garbhiṇī, māsānumāsika]
+    passage_patterns: ['garbhiṇ', 'māse māse', 'prathame māse', 'dvitīye māse']
+    definition_verses: [Ca.4.8.32]
   # ---- question-intent markers (META): help ranking only; never used for answerability or
   # for the claim-support heuristic.
   - id: intent_definition

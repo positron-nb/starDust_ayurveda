@@ -52,7 +52,7 @@ DEFAULT_CONFIG = RetrievalConfig()
 
 
 def passage_doc_tokens(p: Passage, concept_weight: int = 2) -> list[str]:
-    toks = tokenize_for_bm25(p.text_iast)
+    toks = tokenize_for_bm25(p.text_etext or p.text_iast)  # e-text form: avagraha keeps the full word
     toks += [f"c:{c}" for c in p.concepts for _ in range(concept_weight)]  # concept tags (curated patterns)
     return toks
 

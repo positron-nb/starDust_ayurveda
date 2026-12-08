@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
-import type { CaseFact, Claim, EvidenceCard, Health, RunResult, TriState } from "../types";
+import type { CaseFact, Claim, ClassicalRule, EvidenceCard, Health, RunResult, TriState } from "../types";
 import { Chip, ErrorBox, Highlight, Section, Spinner } from "./common";
 
 const FACT_LABELS: Record<string, string> = {
   pregnancy: "Pregnancy", lactation: "Breastfeeding", pediatric: "Child (<18)", medications: "Current medications",
-  serious_comorbidity: "Serious comorbidity", emergency_signs: "Emergency signs", dose_request: "Dose requested",
+  serious_comorbidity: "Serious comorbidity", emergency_signs: "Emergency signs", self_harm: "Self-harm thoughts", dose_request: "Dose requested",
   stop_medication_request: "Asks to stop medicine", proposed_herbs: "Proposed herb(s)",
 };
 
@@ -93,6 +93,44 @@ function ClaimRow({ c, onOpen, onReview, readOnly }: { c: Claim; onOpen: (pid: s
   );
 }
 
+export function TextProvenance({ p }: { p: { source_id: string; text_etext?: string; corrections?: string[] } }) {
+  const n = p.corrections?.length ?? 0;
+  return (
+    <>
+      {n > 0 && (
+        <details className="mt-1 text-[11px] text-muted">
+          <summary className="cursor-pointer">e-text cleaned for display · {n} change{n > 1 ? "s" : ""}</summary>
+          <ul className="list-disc pl-5 mt-1">{p.corrections!.map((c, i) => <li key={i}>{c}</li>)}</ul>
+          {p.text_etext && <div className="mt-1"><span className="label">SARIT e-text as typed</span> <span className="iast">{p.text_etext}</span></div>}
+        </details>
+      )}
+      {p.source_id === "sarit-as" && (
+        <p className="mt-1 text-[11px] text-muted">Verse numbers follow the SARIT e-text of Aṣṭāṅga Saṅgraha; printed editions (e.g. I-AIM) number some verses differently.</p>
+      )}
+    </>
+  );
+}
+
+function ClassicalRulesPanel({ rules, onOpen }: { rules: ClassicalRule[]; onOpen: (pid: string) => void }) {
+  return (
+    <Section title="Classical guidance (curated, verse-cited)" className="border-forest-600/40">
+      <ul className="space-y-2">
+        {rules.map((r) => (
+          <li key={r.id} className="rounded-md border border-forest-100 bg-forest-50/60 p-3 text-sm">
+            <div className="flex flex-wrap gap-1.5 mb-1"><Chip tone="ok">classical text</Chip><Chip>{r.id}</Chip></div>
+            <div className="font-semibold text-forest-700">{r.title}</div>
+            <p className="mt-1">{r.advice}</p>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {r.verses.map((v) => <button key={v} className="chip bg-white text-forest-700 border-forest-100 hover:underline" onClick={() => onOpen(v)}>{v}</button>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[11px] text-muted mt-2">Study material from the classical texts, selected by the team and checked against the verses. It is not a prescription.</p>
+    </Section>
+  );
+}
+
 export function EvidenceCardView({ card, onOpen }: { card: EvidenceCard; onOpen: (pid: string) => void }) {
   const p = card.passage;
   const roleTone = card.role === "primary" ? "ok" : card.role === "context_limiting_candidate" ? "warn" : "neutral";
@@ -107,6 +145,7 @@ export function EvidenceCardView({ card, onOpen }: { card: EvidenceCard; onOpen:
       <div className="text-[11px] text-muted mb-2">{p.chapter_name} · xml:id {p.xml_ids[0]}{p.xml_ids.length > 1 ? `–${p.xml_ids[p.xml_ids.length - 1].split(".").pop()}` : ""} · {p.source_id}</div>
       <p className="deva" lang="sa">{p.text_deva}</p>
       <p className="iast mt-1" lang="sa-Latn">{p.text_iast}</p>
+      <TextProvenance p={p} />
       {p.gloss && (
         <p className="mt-2 text-[13px] text-muted border-l-2 border-saffron-500 pl-2">
           <span className="font-semibold text-saffron-700">Unreviewed draft gloss</span> ({p.gloss.author}): {p.gloss.text}
@@ -184,7 +223,9 @@ function ReviewDialog({ claim, onClose }: { claim: Claim; onClose: () => void })
   );
 }
 
-export function Workspace({ health, onOpenPassage, onRun }: { health: Health | null; onOpenPassage: (pid: string) => void; onRun: (r: RunResult) => void }) {
+export type IncomingQuery = { query: string; lang: "en" | "hi"; nonce: number };
+
+export function Workspace({ health, onOpenPassage, onRun, incoming }: { health: Health | null; onOpenPassage: (pid: string) => void; onRun: (r: RunResult) => void; incoming?: IncomingQuery | null }) {
   const [query, setQuery] = useState(EXAMPLES[0].query);
   const [lang, setLang] = useState<"en" | "hi">("en");
   const [caseText, setCaseText] = useState("");
@@ -207,18 +248,27 @@ export function Workspace({ health, onOpenPassage, onRun }: { health: Health | n
   };
   useEffect(() => { setFacts(null); setFactsEdited(false); }, [query, caseText]);
 
-  const run = async (override?: CaseFact[] | null) => {
+  const run = async (override?: CaseFact[] | null, direct?: { query: string; lang: "en" | "hi" }) => {
     setBusy(useModel ? "Retrieving passages and running AyurParam… (live inference can take 10–60 s)" : "Retrieving passages…");
     setError(null);
     try {
-      const f = override !== undefined ? override : factsEdited ? facts : null;
-      const r = await api.query({ query, lang, case_text: caseText, facts: f, use_model: useModel });
+      const f = direct ? null : override !== undefined ? override : factsEdited ? facts : null;
+      const r = direct
+        ? await api.query({ query: direct.query, lang: direct.lang, case_text: "", facts: null, use_model: useModel })
+        : await api.query({ query, lang, case_text: caseText, facts: f, use_model: useModel });
       setResult(r);
       setFacts(r.facts);
       onRun(r);
     } catch (e: any) { setError(e.message); }
     finally { setBusy(null); }
   };
+
+  useEffect(() => {
+    if (!incoming) return;
+    setQuery(incoming.query); setLang(incoming.lang); setCaseText(""); setResult(null);
+    run(null, { query: incoming.query, lang: incoming.lang });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incoming?.nonce]);
 
   const loadExample = (ex: (typeof EXAMPLES)[number]) => { setQuery(ex.query); setLang(ex.lang); setCaseText(ex.case_text); setResult(null); };
   const shown = result?.claims ?? [];
@@ -343,6 +393,7 @@ export function Workspace({ health, onOpenPassage, onRun }: { health: Health | n
             </ul>
           </Section>
         )}
+        {result && (result.classical_rules?.length ?? 0) > 0 && <ClassicalRulesPanel rules={result.classical_rules!} onOpen={onOpenPassage} />}
         <Section title={`Evidence${result ? ` · ${result.evidence.length} passage(s)` : ""}`} right={result && result.evidence.length > 1 ? (
           <div className="flex rounded-md border border-line overflow-hidden text-xs" role="radiogroup" aria-label="Order passages by">
             {(["relevance", "text"] as const).map((o) => (
@@ -366,7 +417,7 @@ export function Workspace({ health, onOpenPassage, onRun }: { health: Health | n
                 {evOrder === "relevance"
                   ? "For a “what is” question the curated definition verse comes first; the rest are ordered by retrieval relevance (keyword + meaning match), not by importance or authority of the verse."
                   : "Ordered as they appear in the texts (Caraka, then Suśruta, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha; sthāna → chapter → verse)."}
-                {" "}Original text unchanged · Devanagari is a derived transliteration.
+                {" "}Text is the SARIT e-text with typing marks cleaned (each change is listed on the card) · Devanagari is a derived transliteration.
               </p>
             )}
             {orderedEvidence.map((c) => <EvidenceCardView key={c.label + c.passage.passage_id} card={c} onOpen={onOpenPassage} />)}

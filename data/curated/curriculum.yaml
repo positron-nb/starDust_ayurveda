@@ -1,0 +1,397 @@
+# NCISM BAMS (Ayurvedacharya, UG) study map for PRAMAAN's Study tab.
+# Source: the NCISM UG syllabus documents (AyUG-*), shared with the team by the clinical lead on 9 Dec 2026,
+# and her list of subjects per professional year (each professional year is 1.5 years).
+# - outcomes: the course learning outcomes (CO) of each syllabus, Table 1, lightly cleaned of PDF layout breaks.
+# - readings: chapters a student reads in full in the source reader (Samhita Adhyayan subjects read whole chapters).
+# - topics: syllabus topics that the classical corpus covers. `syllabus_term` must occur in that syllabus
+#   (checked by tests); `chapters` are SARIT chapter keys (sthana numbering: Ca 1 Sū 2 Ni 3 Vi 4 Śā 5 In 6 Ci 7 Ka
+#   8 Si; Su 1 Sū 2 Ni 3 Śā 4 Ci 5 Ka 6 Utt; Ah 1 Sū 2 Śā 3 Ni 4 Ci 5 Ka 6 Utt).
+#   `practice` lists topic names of the clinical lead's question bank (eval/benchmark/question_bank_v1.jsonl).
+# Topics are a starting map for the classical-text parts of each subject, not the full syllabus.
+version: curriculum-2026.12.09.1
+years:
+  - id: 1
+    name: First Professional BAMS
+    duration: 1.5 years
+  - id: 2
+    name: Second Professional BAMS
+    duration: 1.5 years
+  - id: 3
+    name: Third Professional BAMS
+    duration: 1.5 years
+
+subjects:
+  # ---------------------------------------------------------------- I professional
+  - code: AyUG-SA1
+    year: 1
+    name: Samhita Adhyayan-1
+    syllabus: Ay_UG-SA1-1_SAMHITA_ADHYAYAN-1
+    outcomes:
+      - Distinguish the different Samhitas, their importance and methodology and familiarize with the tools of Samhita Adhyayan (eg tantrayukti).
+      - Interpret and apply the sutras from the Samhitas.
+      - Apply and evaluate the Tridosha, Saptadhatu and Mala principles (theory).
+      - Practice and prescribe Dincharya (daily regimen), Ritucharya (seasonal regimen) and dietary principles for preservation of health.
+      - Explore and distinguish different types of food, food groups and medicinal dravyas mentioned in Samhitas.
+      - Identify various etiopathological factors and predict different treatment principles.
+      - Recognize and explain the fundamentals behind various therapeutics (Shodhan and allied) and parasurgical therapies.
+      - Develop a code of behavior and show mature behaviour in particular to the scientific deliberations.
+    readings:
+      - {title: "Aṣṭāṅgahṛdaya Sūtrasthāna 1–15", prefix: Ah.1, from: 1, to: 15}
+      - {title: "Caraka Sūtrasthāna 1–12", prefix: Ca.1, from: 1, to: 12}
+    topics:
+      - {title: Tridosha, syllabus_term: Tridosha, en: "What are the three doshas and their functions?", hi: "त्रिदोष क्या हैं और उनके कर्म क्या हैं?", mr: "त्रिदोष म्हणजे काय आणि त्यांची कर्मे कोणती?", chapters: [Ah.1.1, Ah.1.11, Ah.1.12, Ca.1.12], practice: [Tridosha, "Dosha and Dosha Karma (functions of Doshas)"]}
+      - {title: Dinacharya, syllabus_term: Dincharya, en: "What is dinacharya, the daily regimen?", hi: "दिनचर्या क्या है?", mr: "दिनचर्या म्हणजे काय?", chapters: [Ah.1.2, Ca.1.5], practice: [Dinacharya, "Swasthavritta and Dinacharya (healthy living and daily regimen)"]}
+      - {title: Ritucharya, syllabus_term: Rutucharya, en: "What is ritucharya, the seasonal regimen?", hi: "ऋतुचर्या क्या है?", mr: "ऋतुचर्या म्हणजे काय?", chapters: [Ah.1.3, Ca.1.6], practice: [Ritucharya]}
+      - {title: Vega (natural urges), syllabus_term: vega, en: "Which natural urges should not be suppressed?", hi: "किन वेगों को नहीं रोकना चाहिए?", mr: "कोणते वेग धारण करू नयेत?", chapters: [Ah.1.4, Ca.1.7]}
+      - {title: Ahara and matra, syllabus_term: Matrashitiya, en: "What is the right quantity of food (āhāra mātrā)?", hi: "आहार मात्रा क्या है?", mr: "आहार मात्रा म्हणजे काय?", chapters: [Ah.1.8, Ca.1.5], practice: [Ahara, "Ahara and rules of diet"]}
+      - {title: Viruddha ahara, syllabus_term: Annaraksha, en: "What is viruddha āhāra (incompatible food)?", hi: "विरुद्ध आहार क्या है?", mr: "विरुद्ध आहार म्हणजे काय?", chapters: [Ah.1.7]}
+      - {title: Agni and koshtha, syllabus_term: koshtha, en: "What is agni and what are its types?", hi: "अग्नि क्या है और उसके प्रकार क्या हैं?", mr: "अग्नी म्हणजे काय आणि त्याचे प्रकार कोणते?", chapters: [Ah.1.1], practice: [Agni, Koshtha]}
+
+  - code: AyUG-PV
+    year: 1
+    name: Padartha Vigyan
+    syllabus: AyUG-PV-1_padarth_vigyan
+    outcomes:
+      - Illustrate the scope and utility of Ayurveda.
+      - Explain Philosophical foundation of Ayurveda, Principles (Siddhantha) of Darshana along with their similarities and relevance in Ayurveda and contemporary sciences.
+      - Analyse and interpret Padartha (Prameya) in Darshana and Ayurveda. Recognize their applications in Ayurveda.
+      - Distinguish, analyse and apply concept of Pramana shastra (Epistemology) in Darshana and Ayurveda. Demonstrate their applications in Ayurveda.
+      - Analyse and apply concept of Karya Karana Bhava in Ayurveda.
+    topics:
+      - {title: Panchamahabhuta, syllabus_term: Panchamahabhut, en: "What are the pañcamahābhūta?", hi: "पंचमहाभूत क्या हैं?", mr: "पंचमहाभूत म्हणजे काय?", chapters: [Ca.1.26, Ca.4.1], practice: [Panchamahabhuta]}
+      - {title: Dravya, Guna, Karma, Samanya, Vishesha, Samavaya, syllabus_term: Samanya, en: "What are the six kāraṇa (dravya, guṇa, karma, sāmānya, viśeṣa, samavāya)?", hi: "षट् कारण (द्रव्य, गुण, कर्म, सामान्य, विशेष, समवाय) क्या हैं?", mr: "षट् कारण म्हणजे काय?", chapters: [Ca.1.1]}
+      - {title: Pramana (means of knowledge), syllabus_term: Pramana, en: "What are the pramāṇa, the means of valid knowledge?", hi: "प्रमाण क्या हैं?", mr: "प्रमाण म्हणजे काय?", chapters: [Ca.1.11, Ca.3.4, Ca.3.8]}
+      - {title: Karya-Karana (cause and effect), syllabus_term: Karya, en: "What does Caraka say about kārya and kāraṇa (effect and cause)?", hi: "कार्य और कारण क्या हैं?", mr: "कार्य आणि कारण म्हणजे काय?", chapters: [Ca.3.8]}
+
+  - code: AyUG-KS
+    year: 1
+    name: Kriya Sharira
+    syllabus: AyUG-KS-1_KRIYA_SHARIRA
+    outcomes:
+      - Explain all basic principles & concepts of Kriya Sharir along with essentials of contemporary human physiology and biochemistry related to all organ systems.
+      - Demonstrate and communicate normal and abnormal variables pertaining to Kriya Sharir such as Sara, Agni, Koshtha, Srotas etc.
+      - Differentiate between Prakriti and Vikriti in the individuals after carrying out relevant clinical examinations.
+      - Carry out clinical examination and experiments using equipments with interpretation of their results.
+      - Differentiate the strengths & limitations of Ayurved and contemporary sciences.
+      - Present a short project work / research activity covering the role of Kriya Sharir in preventive and promotive healthcare.
+      - Show a sense of curiosity and questioning attitude towards the life processes and to display compassion and ethical behaviour.
+      - Effectively communicate verbally and in writing preferably using Ayurvedic terminology along with contemporary terminology among peers, teachers and community.
+    topics:
+      - {title: Dosha and their subtypes, syllabus_term: Pachaka, en: "What are the five types each of vāta, pitta and kapha?", hi: "वात, पित्त और कफ के पाँच-पाँच भेद क्या हैं?", mr: "वात, पित्त आणि कफ यांचे पाच प्रकार कोणते?", chapters: [Ah.1.12, Ca.1.12], practice: [Tridosha, "Prana Vayu", "Samana Vayu", "Pachaka Pitta", "Ranjaka Pitta", "Sadhaka Pitta", "Alochaka Pitta", "Bhrajaka Pitta", "Avalambaka Kapha", "Bodhaka Kapha", "Tarpaka Kapha", "Shleshaka Kapha"]}
+      - {title: Agni, syllabus_term: Agni, en: "What is agni and what are its types?", hi: "अग्नि क्या है और उसके प्रकार क्या हैं?", mr: "अग्नी म्हणजे काय आणि त्याचे प्रकार कोणते?", chapters: [Ca.6.15, Ca.3.6], practice: [Agni, Ama]}
+      - {title: Koshtha, syllabus_term: Koshtha, en: "What is koṣṭha and what are its types?", hi: "कोष्ठ क्या है और उसके प्रकार क्या हैं?", mr: "कोष्ठ म्हणजे काय?", chapters: [Ah.1.1], practice: [Koshtha]}
+      - {title: Prakriti, syllabus_term: Prakriti, en: "What is prakṛti and how is it formed?", hi: "प्रकृति क्या है?", mr: "प्रकृती म्हणजे काय?", chapters: [Ca.3.8, Ah.1.1], practice: [Prakriti]}
+      - {title: Dhatu and mala, syllabus_term: Dhatu, en: "What are the seven dhātu and their mala?", hi: "सप्त धातु और उनके मल क्या हैं?", mr: "सप्त धातू आणि त्यांचे मल कोणते?", chapters: [Ca.6.15, Su.1.14, Su.1.15, Ca.1.28], practice: [Saptadhatu, Dhatumala, Ahara-mala, "Dhatu and Sharira (tissues and body structure)"]}
+      - {title: Srotas, syllabus_term: Srotas, en: "What are srotas and how many are there?", hi: "स्रोतस् क्या हैं?", mr: "स्रोतस म्हणजे काय?", chapters: [Ca.3.5], practice: [Srotas]}
+      - {title: Ojas, syllabus_term: Ojas, en: "What is ojas?", hi: "ओज क्या है?", mr: "ओज म्हणजे काय?", chapters: [Ca.1.30, Ca.1.17]}
+      - {title: Nidra, syllabus_term: Nidra, en: "What is nidrā (sleep) according to the classical texts?", hi: "निद्रा क्या है?", mr: "निद्रा म्हणजे काय?", chapters: [Ca.1.21], practice: [Nidra]}
+
+  - code: AyUG-RS
+    year: 1
+    name: Rachana Sharira
+    syllabus: AyUG_RS-1_RACHANA_SHARIRA
+    outcomes:
+      - Describe the fundamentals of Rachana Sharir, interpret and analyze it in relevant context and recognize its significance in Ayurveda.
+      - Explain Garbha Sharir and Embryology in Ayurveda and modern science respectively with clinical significance.
+      - Describe and demonstrate all the bones and joints with attachments of associated structures and its clinical application.
+      - Explain the concept of Sira-Dhamani-Strotas, their organization in the human body and its applied aspect.
+      - Identify the Marmas and understand its classification along with its importance in preventive and therapeutic aspect.
+      - Explain and demonstrate the gross anatomy of the organs of various systems and their applied anatomy in perspective of Ayurveda and Modern science.
+      - Explain the Indriya Sharir and Sensory organs with its application in preventive and therapeutic domain.
+      - Identify and locate all the structures of body and mark the topography of the living Sharir.
+      - Respect the cadaver and perform dissection with commitment to reiterate the theoretical aspect of Ayurved Rachana Sharir and contemporary sciences.
+      - Describe the basic principles of imaging technologies and identify the anatomical structures in the radiograph.
+    topics:
+      - {title: Garbha Sharira, syllabus_term: Garbha, en: "How is the garbha (embryo) formed according to the classical texts?", hi: "गर्भ की उत्पत्ति कैसे होती है?", mr: "गर्भाची उत्पत्ती कशी होते?", chapters: [Ca.4.4, Su.3.3, Ah.2.1]}
+      - {title: Sharira Sankhya (counting the body), syllabus_term: Asthi, en: "How many bones (asthi) does the body have according to Caraka and Suśruta?", hi: "शरीर में कितनी अस्थियाँ हैं?", mr: "शरीरात किती अस्थी आहेत?", chapters: [Ca.4.7, Su.3.5]}
+      - {title: Marma, syllabus_term: Marma, en: "What are marma and how are they classified?", hi: "मर्म क्या हैं?", mr: "मर्म म्हणजे काय?", chapters: [Su.3.6]}
+
+  - code: AyUG-SN&AI
+    year: 1
+    name: Samskritam evam Ayurved Itihas
+    syllabus: AyUG-SN_AI-1_SAMSKRITAM_EVAM_AYURVED_ITHIHAS
+    outcomes:
+      - Read and recite prose and poem with the appropriate accent.
+      - Apply various technical terms in Ayurveda, nouns and pronouns, verbs, suffixes, grammatical terms, syntax and compounds from Sanskrit grammar for enhanced interpretation of Ayurveda texts.
+      - Discriminate and interpret the cases and meanings used in various verses of Ayurveda texts.
+      - Formulate the prose order of slokas/sutras in Ayurveda textbooks to derive the meaning, to determine the scientific meaning and to translate (regional or other language).
+      - Interpret the synonyms and derivations of Ayurveda terms using samskrita dictionaries.
+      - Speak, write, summarize and express in Samskrit.
+      - Develop the ethical responsibility towards the profession, society and human being.
+      - Analyse and explain the important milestones in the history of Ayurveda.
+      - Appreciate the status of Ayurveda in different time periods and contributions made by different Acharyas to Ayurveda.
+    topics:
+      - {title: Ayurvedavatarana (descent of Ayurveda), syllabus_term: Charaka, en: "How did Āyurveda come down from Brahmā to Bharadvāja and Ātreya?", hi: "आयुर्वेद का अवतरण कैसे हुआ?", mr: "आयुर्वेदाचे अवतरण कसे झाले?", chapters: [Ca.1.1, Su.1.1, Ah.1.1]}
+
+  # ---------------------------------------------------------------- II professional
+  - code: AyUG-RB
+    year: 2
+    name: Rasashastra evam Bhaishajyakalpana
+    syllabus: null   # syllabus document not yet shared; subject listed by the clinical lead
+    outcomes: []
+    topics: []
+
+  - code: AyUG-AT
+    year: 2
+    name: Agad Tantra evam Vidhi Vaidyaka
+    syllabus: NCISM_II_BAMS_AyUG-AT_Agad_Tantra_evam_Vidhi_Vaidyaka
+    outcomes:
+      - Demonstrate application of fundamental concepts of Agada Tantra, Vyavahara Ayurveda and Vidhi vaidyaka in real life situations.
+      - Diagnose and manage acute and chronic poisoning due to Sthavara, Jangama and Kritrima visha along with their contemporary relevance.
+      - Demonstrate application of concepts of Dushivisha, Garavisha and Viruddha ahara in prevention, diagnosis and management of diseases.
+      - Demonstrate application of principles of Agada Tantra and therapeutic administration of common Agada yoga and Visha dravya in Clinical practice.
+      - Appreciate research updates in relevance to Agada Tantra and apply for healthcare promotion and social awareness.
+      - Demonstrate application of professional skills of Forensic Medicine in handling medico legal issues.
+      - Demonstrate professional and ethical behavior in discharging the medico-legal duties and responsibilities in abidance to the law.
+    topics:
+      - {title: Viruddha ahara, syllabus_term: Viruddha, en: "What is viruddha āhāra and which food combinations are incompatible?", hi: "विरुद्ध आहार क्या है?", mr: "विरुद्ध आहार म्हणजे काय?", chapters: [Ca.1.26, Ah.1.7]}
+      - {title: Visha (poison) and its treatment, syllabus_term: Garavisha, en: "What are the qualities of viṣa (poison) and the principles of its treatment?", hi: "विष के गुण और उसकी चिकित्सा के सिद्धांत क्या हैं?", mr: "विषाचे गुण आणि चिकित्सा सिद्धांत कोणते?", chapters: [Ca.6.23]}
+
+  - code: AyUG-SA2
+    year: 2
+    name: Samhita Adhyayan-2
+    syllabus: NCISM_II_BAMS_AyUG-SA2_Samhita_Adhyayan-2
+    outcomes:
+      - Justify the methodology of structuring samhitas and appraise the importance of tools of decoding Charakasamhita (Tantrayukti and vyakhyana).
+      - Relate and interpret various references of concepts in Charakasamhita.
+      - Explain and interpret biological factors and their measurements in the manifestation of diseases.
+      - Explain and utilize various siddhantas in different dimensions of clinical practice.
+      - Demonstrate the knowledge of dravya and adravya based therapeutics.
+      - Apply diagnostic guidelines regarding diseases including arishta lakshana based on the principles mentioned in Charakasamhita.
+      - Explore the determinants of health in the background of Charakasamhita.
+      - Develop ethical professional and moral codes and conducts as a physician.
+    readings:
+      - {title: "Caraka Sūtrasthāna 13–30", prefix: Ca.1, from: 13, to: 30}
+      - {title: "Caraka Nidānasthāna 1–8", prefix: Ca.2, from: 1, to: 8}
+      - {title: "Caraka Vimānasthāna 1–8", prefix: Ca.3, from: 1, to: 8}
+      - {title: "Caraka Śārīrasthāna 1–8", prefix: Ca.4, from: 1, to: 8}
+      - {title: "Caraka Indriyasthāna 1–12", prefix: Ca.5, from: 1, to: 12}
+    topics:
+      - {title: Ashta Aharavidhi Visheshayatana, syllabus_term: ahara, en: "What are the eight factors of the rules of eating (aṣṭa āhāravidhiviśeṣāyatana)?", hi: "अष्ट आहारविधि विशेषायतन क्या हैं?", mr: "अष्ट आहारविधी विशेषायतन कोणते?", chapters: [Ca.3.1], practice: ["Ashta Aharavidhi Visheshayatana", Aharavidhividhana]}
+      - {title: Srotovimana, syllabus_term: srotas, en: "What are the srotas and the causes of their vitiation?", hi: "स्रोतस् और उनकी दुष्टि के कारण क्या हैं?", mr: "स्रोतस आणि त्यांच्या दुष्टीची कारणे कोणती?", chapters: [Ca.3.5], practice: [Srotas]}
+      - {title: Rogabhishagjitiya (examination), syllabus_term: pariksha, en: "What is the tenfold examination of the patient (daśavidha parīkṣā)?", hi: "दशविध परीक्षा क्या है?", mr: "दशविध परीक्षा म्हणजे काय?", chapters: [Ca.3.8], practice: [Pariksha, Prakriti]}
+      - {title: Nidra and divaswapna, syllabus_term: Nidra, en: "When is day sleep (divāsvapna) allowed and when is it harmful?", hi: "दिवास्वप्न कब हितकर और कब अहितकर है?", mr: "दिवास्वप्न केव्हा हितकर आणि केव्हा अहितकर?", chapters: [Ca.1.21], practice: [Divasvapna, Nidra]}
+      - {title: Jvara nidana, syllabus_term: Jvara, en: "What are the causes and types of jvara (fever)?", hi: "ज्वर के कारण और प्रकार क्या हैं?", mr: "ज्वराची कारणे आणि प्रकार कोणते?", chapters: [Ca.2.1]}
+      - {title: Garbhini paricharya, syllabus_term: Shareerasthana, en: "What is the month-wise regimen for a pregnant woman (garbhiṇī paricaryā)?", hi: "गर्भिणी परिचर्या क्या है?", mr: "गर्भिणी परिचर्या म्हणजे काय?", chapters: [Ca.4.8]}
+
+  - code: AyUG-DG
+    year: 2
+    name: Dravyaguna Vigyan
+    syllabus: NCISM_II_BAMS_AyUG-DG_Dravyaguna_Vigyan
+    outcomes:
+      - Demonstrate the application of principles of Dravyaguna in clinical practice.
+      - Analyze and justify the fundamental principles of Dravyaguna in relevance to contemporary sciences.
+      - Analyze and interpret Rasa Panchaka of Dravya with their application in clinical practice.
+      - Interrelate the knowledge on Karma (pharmacological actions) with Rasa panchaka and basic contemporary clinical pharmacology.
+      - Demonstrate and justify the ability to select the specific Dravyas, Prashata Bheshaja with different dosage forms in different clinical conditions.
+      - Demonstrate knowledge of quality control methods of drug.
+      - Demonstrate knowledge and skills about Apamishrana (adulterants), Abhava pratinidhi dravya (substitutes), Prashastabheshaja (ideal drug) and plant extracts.
+      - Identify the medicinal plants and orient about conservation, cultivation, sustainable utilization & Pharmacovigilance.
+      - Demonstrate fundamental principles of applied Pharmacology.
+    topics:
+      - {title: Rasa (six tastes), syllabus_term: Rasa, en: "What are the six rasa and their actions?", hi: "छह रस और उनके कर्म क्या हैं?", mr: "सहा रस आणि त्यांची कर्मे कोणती?", chapters: [Ca.1.26, Ah.1.10]}
+      - {title: Virya, vipaka and prabhava, syllabus_term: Prabhava, en: "What are vīrya, vipāka and prabhāva?", hi: "वीर्य, विपाक और प्रभाव क्या हैं?", mr: "वीर्य, विपाक आणि प्रभाव म्हणजे काय?", chapters: [Ca.1.26, Ah.1.9]}
+
+  - code: AyUG-RN
+    year: 2
+    name: Roga Nidan evam Vikriti Vigyan
+    syllabus: NCISM_II_BAMS_AyUG-RN_Roga_Nidan_evam_Vikriti_Vigyan
+    outcomes:
+      - Identify the morbidities in accordance with principles of Ayurveda pathology (vikriti vigyan siddhanta).
+      - Describe the basic, general, and systemic pathological process thereby applying it in reaching a diagnosis.
+      - Perform appropriate clinical examination (pareeksha) utilizing Ayurveda and contemporary principles (samakalina siddhanta).
+      - Order and interpret various diagnostic laboratory investigations and imaging.
+      - Diagnose and present the case with clinical reasoning (naidanika tarka).
+      - Follow and advise advancements in diagnosis (vyadhi vinischaya) and prognosis (sadhya asadhyata) in clinical practice (naidanika adhyayana).
+      - Communicate effectively with the patient (rugna), relatives (bandhujan) and other stakeholders (anya hita dhaaraka).
+      - Demonstrate ethics (sadvritta), compassion (karuna) and possess qualities of a clinician (vaidya guna).
+    topics:
+      - {title: Ama, syllabus_term: Ama, en: "What is āma and how is it formed?", hi: "आम क्या है और कैसे बनता है?", mr: "आम म्हणजे काय आणि तो कसा तयार होतो?", chapters: [Ca.6.15, Ah.1.13], practice: [Ama]}
+      - {title: Srotodushti, syllabus_term: Srotodushti, en: "What are the four kinds of srotoduṣṭi?", hi: "स्रोतोदुष्टि के चार प्रकार क्या हैं?", mr: "स्रोतोदुष्टीचे चार प्रकार कोणते?", chapters: [Ca.3.5], practice: [Srotas]}
+      - {title: Grahani, syllabus_term: Grahani, en: "What is grahaṇī and how is it related to agni?", hi: "ग्रहणी क्या है और अग्नि से उसका क्या संबंध है?", mr: "ग्रहणी म्हणजे काय?", chapters: [Ca.6.15], practice: [Grahani]}
+      - {title: Pandu, syllabus_term: Pandu, en: "What are the causes and types of pāṇḍu?", hi: "पाण्डु रोग के कारण और प्रकार क्या हैं?", mr: "पांडू रोगाची कारणे कोणती?", chapters: [Ca.6.16], practice: ["Pandu (anaemia)"]}
+      - {title: Atisara, syllabus_term: Atisara, en: "What are the types of atisāra?", hi: "अतिसार के प्रकार क्या हैं?", mr: "अतिसाराचे प्रकार कोणते?", chapters: [Ca.6.19], practice: ["Atisara (diarrhoea)"]}
+      - {title: Pariksha (examination), syllabus_term: Pareeksha, en: "What is the tenfold examination of the patient (daśavidha parīkṣā)?", hi: "दशविध परीक्षा क्या है?", mr: "दशविध परीक्षा म्हणजे काय?", chapters: [Ca.3.8], practice: [Pariksha]}
+
+  - code: AyUG-SW
+    year: 2
+    name: Swasthavritta evam Yoga
+    syllabus: NCISM_II_BAMS_AyUG-SW_Swasthavritta_evam_Yoga
+    outcomes:
+      - Demonstrate application of principles of Swasthavritta in lifestyle modifications.
+      - Assess the health status and advise preventive & promotive measures according to Ayurveda principles.
+      - Demonstrate and advise Yoga and Naturopathy as health promotive and disease preventive regimen.
+      - Understand and apply the principles and components of primary health care and health policies to achieve the goal of health for all.
+      - Advocate and propagate preventive principles of Ayurveda and contemporary sciences through Information, Education and Communication (IEC).
+      - Conduct community surveys and apply epidemiological principles for the assessment of health & morbidity as a community physician.
+      - Understand and apply the principles of environmental health and its effects on public health with control measures.
+      - Demonstrate skills and research aptitude for the promotion of health and prevention of diseases.
+    topics:
+      - {title: Dinacharya, syllabus_term: Dinacharya, en: "What is dinacharya, the daily regimen?", hi: "दिनचर्या क्या है?", mr: "दिनचर्या म्हणजे काय?", chapters: [Ca.1.5, Ah.1.2], practice: [Dinacharya, "Swasthavritta and Dinacharya (healthy living and daily regimen)"]}
+      - {title: Ritucharya, syllabus_term: Ritucharya, en: "What is ritucharya, the seasonal regimen?", hi: "ऋतुचर्या क्या है?", mr: "ऋतुचर्या म्हणजे काय?", chapters: [Ca.1.6, Ah.1.3], practice: [Ritucharya]}
+      - {title: Vega (natural urges), syllabus_term: Vega, en: "Which natural urges should not be suppressed?", hi: "किन वेगों को नहीं रोकना चाहिए?", mr: "कोणते वेग धारण करू नयेत?", chapters: [Ca.1.7, Ah.1.4]}
+      - {title: Sadvritta, syllabus_term: Sadvritta, en: "What is sadvṛtta (code of right conduct)?", hi: "सद्वृत्त क्या है?", mr: "सद्वृत्त म्हणजे काय?", chapters: [Ca.1.8, Ah.1.2]}
+      - {title: Ahara, syllabus_term: Ahara, en: "What are the rules of eating according to the classical texts?", hi: "आहार के नियम क्या हैं?", mr: "आहाराचे नियम कोणते?", chapters: [Ca.3.1, Ca.1.27, Ah.1.8], practice: [Ahara, Aharavidhividhana, "Ahara and rules of diet"]}
+      - {title: Nidra and divaswapna, syllabus_term: Nidra, en: "What is nidrā and when is day sleep harmful?", hi: "निद्रा क्या है और दिन में सोना कब हानिकारक है?", mr: "निद्रा म्हणजे काय आणि दिवसा झोपणे केव्हा अहितकर?", chapters: [Ca.1.21], practice: [Nidra, Divasvapna]}
+      - {title: Vyayama, syllabus_term: Vyayama, en: "What is vyāyāma (exercise) and how much should one do?", hi: "व्यायाम क्या है और कितना करना चाहिए?", mr: "व्यायाम म्हणजे काय?", chapters: [Ca.1.7, Ah.1.2], practice: [Vyayama]}
+
+  # ---------------------------------------------------------------- III professional
+  - code: AyUG-KC
+    year: 3
+    name: Kayachikitsa (including Manasa Roga, Rasayana and Vajikarana)
+    syllabus: 1._NCISM_IIIBAMS_AyUG-KC_Kayachikitsa_including_Manasa_Roga__Rasayana_and_Vajikaran
+    outcomes:
+      - Appraise the knowledge of health and diseases along with principles and practices of kayachikitsa in various ailments of adult population in alignment with Trisutra concept.
+      - Integrate the application of multidisciplinary sciences, tools and techniques for a biopsychosocial approach towards diagnosis, prognosis & management of diseases including anukta roga to restore dhatusamya.
+      - Construct treatment plans/protocols applying yukti in accordance with the Chikitsa sutra including pathya apathya with appropriate documentation adhering to legal, safety and regulatory standards.
+      - Demonstrate the application of Rasayana and Vajikarana as prophylactic, therapeutic, restorative and palliative medicine.
+      - Perform various skills (Karma kaushalya) in dealing with atyayika avastha including first aid and primary management.
+      - Demonstrate self directedness in pursuit of new advancements in the field of biomedical research and government health care policies.
+      - Demonstrate agility, virtuous, ethical behaviour, compassion and communicate effectively with patients, relatives, and stakeholders about the prognosis and treatment including informed consent.
+    topics:
+      - {title: Jvara chikitsa, syllabus_term: Jvara, en: "What are the principles of treatment of jvara?", hi: "ज्वर चिकित्सा के सिद्धांत क्या हैं?", mr: "ज्वर चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.3]}
+      - {title: Grahani chikitsa, syllabus_term: Grahani, en: "What are the principles of treatment of grahaṇī?", hi: "ग्रहणी चिकित्सा के सिद्धांत क्या हैं?", mr: "ग्रहणी चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.15], practice: [Grahani, "Ajirna (indigestion)"]}
+      - {title: Pandu chikitsa, syllabus_term: Pandu, en: "What are the principles of treatment of pāṇḍu?", hi: "पाण्डु चिकित्सा के सिद्धांत क्या हैं?", mr: "पांडू चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.16], practice: ["Pandu (anaemia)"]}
+      - {title: Atisara chikitsa, syllabus_term: Atisara, en: "What are the principles of treatment of atisāra?", hi: "अतिसार चिकित्सा के सिद्धांत क्या हैं?", mr: "अतिसार चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.19], practice: ["Atisara (diarrhoea)"]}
+      - {title: Rasayana, syllabus_term: Rasayana, en: "What is rasāyana and what are its benefits?", hi: "रसायन क्या है और उसके लाभ क्या हैं?", mr: "रसायन म्हणजे काय?", chapters: [Ca.6.1]}
+      - {title: Vajikarana, syllabus_term: Vajikarana, en: "What is vājīkaraṇa?", hi: "वाजीकरण क्या है?", mr: "वाजीकरण म्हणजे काय?", chapters: [Ca.6.2]}
+
+  - code: AyUG-PK
+    year: 3
+    name: Panchakarma & Upakarma
+    syllabus: 2._NCISM_IIIBAMS_AyUG-PK_Panchakarma___Upakarma
+    outcomes:
+      - Describe the fundamental concepts of Panchakarma.
+      - Identify and describe drugs, dose, instruments and their method of application in Panchakarma procedures.
+      - Analyze the clinical applications of each procedure based on fundamental principles.
+      - Illustrate comprehensive knowledge of Panchakarma procedures with appropriate and sequential Purva Karma, Pradhana Karma and Paschat Karma.
+      - Demonstrate skills in performing procedures in various situations.
+      - Assess the therapeutic efficiency and manage complications.
+      - Utilize technological advancements and allied therapeutic interventions.
+      - Possess qualities of a good Communicator and ethical Clinician & Researcher.
+    topics:
+      - {title: Snehana, syllabus_term: Snehana, en: "What are the types of sneha and the signs of proper oleation (snehana)?", hi: "स्नेहन क्या है और सम्यक स्निग्ध के लक्षण क्या हैं?", mr: "स्नेहन म्हणजे काय?", chapters: [Ca.1.13, Ah.1.16]}
+      - {title: Swedana, syllabus_term: Swedana, en: "What are the types of svedana (sudation)?", hi: "स्वेदन के प्रकार क्या हैं?", mr: "स्वेदनाचे प्रकार कोणते?", chapters: [Ca.1.14, Ah.1.17]}
+      - {title: Vamana and Virechana, syllabus_term: Virechana, en: "What are the signs of proper vamana and virecana?", hi: "सम्यक वमन और विरेचन के लक्षण क्या हैं?", mr: "सम्यक वमन आणि विरेचनाची लक्षणे कोणती?", chapters: [Ca.1.15, Ca.1.16, Ah.1.18, Ca.7.1]}
+      - {title: Basti, syllabus_term: Basti, en: "What is basti and what are its types?", hi: "बस्ति क्या है और उसके प्रकार क्या हैं?", mr: "बस्ती म्हणजे काय?", chapters: [Ah.1.19, Ca.8.1, Ca.8.3]}
+      - {title: Nasya, syllabus_term: Nasya, en: "What is nasya and what are its types?", hi: "नस्य क्या है?", mr: "नस्य म्हणजे काय?", chapters: [Ah.1.20]}
+
+  - code: AyUG-ST
+    year: 3
+    name: Shalya Tantra
+    syllabus: 3._NCISM_IIIBAMS_AyUG-ST_Shalya_Tantra
+    outcomes:
+      - Apply knowledge, critical thinking, and analytical skills for diagnosis and management of Shalya Tantra conditions with relevant contemporary science.
+      - Demonstrate the common surgical and parasurgical procedures competently.
+      - Demonstrate adequacy of patient care through effective communication and interpersonal skills.
+      - Promote awareness of Ayurvedic surgical practices within the community, advocating for healthcare policies that integrate traditional and modern surgical practices.
+      - Select, and apply appropriate methods/procedures and resources in patient management related to computing technical tools with an understanding of the limitations of Ayurveda and modern medicine.
+      - Recognize surgical emergencies and trauma cases, coordinate resuscitative measures and manage accordingly or by referral for expert care at the optimum time.
+      - Demonstrate professionalism with high ethical standards, imbibing the leadership quality, and be committed to continuous improvement of skills and knowledge in the field of Shalya Tantra research.
+    topics:
+      - {title: Yantra and Shastra (instruments), syllabus_term: Yantra, en: "What are the yantra and śastra (blunt and sharp instruments) in Suśruta?", hi: "यन्त्र और शस्त्र क्या हैं?", mr: "यंत्र आणि शस्त्र म्हणजे काय?", chapters: [Su.1.7, Su.1.8, Ah.1.25, Ah.1.26]}
+      - {title: Kshara karma, syllabus_term: Kshara, en: "What is kṣāra and how is it prepared and used?", hi: "क्षार क्या है?", mr: "क्षार म्हणजे काय?", chapters: [Su.1.11, Ah.1.30]}
+      - {title: Agnikarma, syllabus_term: Agnikarma, en: "What is agnikarma and where is it used?", hi: "अग्निकर्म क्या है?", mr: "अग्निकर्म म्हणजे काय?", chapters: [Su.1.12, Ah.1.30]}
+      - {title: Jalaukavacharana (leech therapy), syllabus_term: Leech, en: "How are leeches (jalaukā) used for bloodletting?", hi: "जलौका से रक्तमोक्षण कैसे किया जाता है?", mr: "जलौकेने रक्तमोक्षण कसे करतात?", chapters: [Su.1.13]}
+      - {title: Vrana, syllabus_term: Vrana, en: "What does Suśruta teach about vraṇa (wounds)?", hi: "व्रण क्या है?", mr: "व्रण म्हणजे काय?", chapters: [Su.1.21]}
+
+  - code: AyUG-SL
+    year: 3
+    name: Shalakya Tantra
+    syllabus: 4._NCISM_IIIBAMS_AyUG-SL_Shalakya_Tantra
+    outcomes:
+      - Demonstrate clinical application of anatomy and physiology of the Netra, Karna, Nasa, Mukha, Shiras.
+      - Identify and understand Nidana-panchaka of diseases in Shalakyatantra according to Ayurveda and contemporary medical science (Rogapareeksha).
+      - Conduct appropriate clinical examinations using various diagnostic and imaging techniques, along with appropriate instrument usage and interpretation, as per Ayurveda and contemporary medical sciences.
+      - Present the cases related to Shalakyatantra with clinical reasoning (Naidanika Tarka) along with prognosis (Sadhya-asadhyata) in clinical practice.
+      - Acquire a knowledge of principles of treatment and various therapeutic measures related to Shalakyatantra, according to Samhitas and contemporary medical science.
+      - Perform appropriate therapeutic measures related to Shalakyatantra and seek or refer for expert opinion whenever needed.
+      - Communicate effectively with the patient, relatives and other stakeholders.
+      - Demonstrate ethics (Sadvritta), compassion (Karuna) and possess qualities of a clinician (Vaidyaguna).
+    topics:
+      - {title: Nasya, syllabus_term: Nasya, en: "What is nasya and what are its types?", hi: "नस्य क्या है?", mr: "नस्य म्हणजे काय?", chapters: [Ah.1.20]}
+      - {title: Gandusha and kavala, syllabus_term: Gandusha, en: "What are gaṇḍūṣa and kavala?", hi: "गण्डूष और कवल क्या हैं?", mr: "गंडूष आणि कवल म्हणजे काय?", chapters: [Ah.1.22]}
+      - {title: Netra kriyakalpa, syllabus_term: Kriyakalpa, en: "What are tarpaṇa, puṭapāka, āścyotana and añjana for the eyes?", hi: "नेत्र क्रियाकल्प (तर्पण, पुटपाक, आश्च्योतन, अंजन) क्या हैं?", mr: "नेत्र क्रियाकल्प म्हणजे काय?", chapters: [Ah.1.23, Ah.1.24]}
+
+  - code: AyUG-PS
+    year: 3
+    name: Prasuti Tantra evam Stree Roga
+    syllabus: 5._NCISM_IIIBAMS_AyUG-PS_Prasuti_Tantra_evam_Stree_Roga
+    outcomes:
+      - Explain anatomy, physiology, neuro-endocrinology of reproduction and implement Garbhini Paricharya (Antenatal care), Garbha Samskara to achieve Shreyasi Praja (healthy progeny) and minimize maternal morbidity and mortality.
+      - Explain Youvanavastha (Puberty), Kishoravastha (Adolescence) and Rajonivrutti (Menopause). Diagnose Yonivyapad (Gynecological disorders), Artava vyapad (Menstrual disorders), Vandhyatva (Infertility), Stana Roga with integration of Ayurveda principles and Scientific advances for holistic management.
+      - Perform Sthanika upakrama (in-situ treatment), Panchakarma and Surgical procedures and implement drug interventions ethically ensuring patient safety.
+      - Perform Normal labor, anticipate Obstetric emergencies and ensure timely referral. Manage Sutika (normal puerperium) and Sutika Vyapad (abnormal puerperium). Postpartum counseling on contraceptives.
+      - Participate in National maternal health programs and comprehend the medicolegal aspects related to Prasuti tantra and Stree Roga including the MTP ACT and PC-PNDT ACT.
+      - Demonstrate professional ethics, communication skills with compassionate attitude, engage in clinical research embracing the principles of lifelong learning and professional development.
+    topics:
+      - {title: Garbhini paricharya (masanumasika), syllabus_term: Masanumasika, en: "What is the month-wise regimen for a pregnant woman (garbhiṇī paricaryā)?", hi: "गर्भिणी परिचर्या (मासानुमासिक) क्या है?", mr: "गर्भिणी परिचर्या म्हणजे काय?", chapters: [Ca.4.8, Su.3.10]}
+      - {title: Garbha (conception), syllabus_term: Garbha, en: "How is the garbha formed according to the classical texts?", hi: "गर्भ की उत्पत्ति कैसे होती है?", mr: "गर्भाची उत्पत्ती कशी होते?", chapters: [Ca.4.4, Ah.2.1]}
+      - {title: Yonivyapad, syllabus_term: Yonivyapad, en: "What are the twenty yonivyāpad?", hi: "बीस योनिव्यापद क्या हैं?", mr: "वीस योनिव्यापद कोणते?", chapters: [Ca.6.30]}
+
+  - code: AyUG-KB
+    year: 3
+    name: Kaumarabhritya
+    syllabus: 6._NCISM_IIIBAMS_AyUG-KB_Kaumarabhritya
+    outcomes:
+      - Evaluate normal growth and development and its deviation in children.
+      - Diagnose and manage Bala Roga (Paediatric diseases) using both Ayurveda principles and contemporary medical science.
+      - Demonstrate knowledge and skills in assessing and intervening child health through Ayurveda with research updates.
+      - Demonstrate effective communication skills to build a good rapport with child/care taker that encourage participation in the shared decision making for the child health care.
+      - Formulate Ayurveda methods of building good health and immunity for a child.
+      - Construct the ability to customize the Ahara and Vihara with respect to Vaya, Ahara Prakarana, Prakruti and Roga Avasta of the child.
+      - Demonstrate the skill of handling the child and perform the Panchakarma in Balaroga.
+      - Advocate the child rights, respect the diversity and abide to the ethical and legal code of conduct in the child health care.
+    topics:
+      - {title: Navajata shishu paricharya (newborn care), syllabus_term: Stanya, en: "How should a newborn be cared for and fed according to the classical texts?", hi: "नवजात शिशु की परिचर्या कैसे करें?", mr: "नवजात बालकाची परिचर्या कशी करावी?", chapters: [Ah.6.1, Ca.4.8]}
+      - {title: Bala roga (diseases of children), syllabus_term: Bala Roga, en: "What are the three kinds of children by diet (kṣīrapa, kṣīrānnāda, annāda)?", hi: "क्षीरप, क्षीरान्नाद और अन्नाद बालक क्या हैं?", mr: "क्षीरप, क्षीरान्नाद आणि अन्नाद म्हणजे काय?", chapters: [Ah.6.2]}
+
+  - code: AyUG-SA3
+    year: 3
+    name: Samhita Adhyayan-3
+    syllabus: 7._NCISM_IIIBAMS_AyUG-SA3_Samhita_Adhyayan-3
+    outcomes:
+      - Justify the methodology of structuring Samhitas and assess the importance of decoding Samhitas using Tantrayukti and Vyakhya.
+      - Apply Samhita Sutras for clinical decision-making in patient care.
+      - Interpret stage-wise treatment plans based on the principles outlined in Samhitas.
+      - Appraise Rasayana and Vajikarana, its significance in health promotion and management of diseases.
+      - Evaluate therapeutic procedures and identify potential complications along with their management.
+      - Analyze the principles for appropriate selection of formulations and their application in Chikitsa.
+      - Recognize the importance of Samhita-based practices in achieving positive therapeutic outcomes, supported by research evidence and clinical studies that validate traditional methodologies and their efficacy in contemporary healthcare.
+      - Develop and implement ethical principles, moral values, and effective communication skills as healthcare professionals.
+    readings:
+      - {title: "Caraka Cikitsāsthāna 1–30", prefix: Ca.6, from: 1, to: 30}
+      - {title: "Caraka Kalpasthāna 1–12", prefix: Ca.7, from: 1, to: 12}
+      - {title: "Caraka Siddhisthāna 1–12", prefix: Ca.8, from: 1, to: 12}
+    topics:
+      - {title: Grahani chikitsa, syllabus_term: Grahani, en: "What are the principles of treatment of grahaṇī?", hi: "ग्रहणी चिकित्सा के सिद्धांत क्या हैं?", mr: "ग्रहणी चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.15], practice: [Grahani]}
+      - {title: Rasayana, syllabus_term: Rasayana, en: "What is rasāyana and what are its benefits?", hi: "रसायन क्या है?", mr: "रसायन म्हणजे काय?", chapters: [Ca.6.1]}
+      - {title: Vatavyadhi, syllabus_term: Vata, en: "What are the signs of vāta lodged in different sites (sthānagata vāta)?", hi: "स्थानगत वात के लक्षण क्या हैं?", mr: "स्थानगत वाताची लक्षणे कोणती?", chapters: [Ca.6.28]}
+
+  - code: AyUG-RM
+    year: 3
+    name: Research Methodology and Medical Statistics
+    syllabus: 8._NCISM_IIIBAMS_AyUG-RM_Research_Methodology_and_Medical-statistics
+    outcomes:
+      - Explain and utilize research methods and statistical concepts.
+      - Distinguish, analyse and apply research types. Recognize their application in ayurveda.
+      - Explore and utilize various databases and guidelines.
+      - Distinguish, analyse and apply statistical tests. Recognize their application in ayurveda.
+      - Apply ethical aspect in conducting quality research.
+    topics: []   # no classical-text topic in this syllabus
+
+  - code: AyUG-EM
+    year: 3
+    name: Atyaikachikitsa
+    syllabus: 9.NCISM_IIIBAMS_AyUG-EM_Atyaikachikitsa
+    outcomes:
+      - Apply the principles and practices of Kayachikitsa to effectively manage various adult ailments, aligning with the Trisutra framework.
+      - Integrate the application of multidisciplinary sciences, tools and techniques for a biopsychosocial approach towards diagnosis, prognosis & management of diseases including anukta roga to restore dhatusamya.
+      - Construct treatment plans/protocols applying yukti in accordance with the Chikitsa sutra including pathya apathya with appropriate documentation adhering to legal, safety and regulatory standards.
+      - Demonstrate the application of Rasayana and Vajikarana as prophylactic, therapeutic, restorative and palliative medicine.
+      - Perform various skills (Karma kaushalya) in dealing with atyayika avastha including first aid and primary management.
+      - Demonstrate self directedness in pursuit of new advancements in the field of biomedical research and government health care policies.
+      - Demonstrate agility, virtuous, ethical behaviour, compassion and communicate effectively with patients, relatives, and stakeholders about the prognosis and treatment including informed consent.
+    topics:
+      - {title: Raktapitta, syllabus_term: Raktapitta, en: "What are the principles of treatment of raktapitta?", hi: "रक्तपित्त चिकित्सा के सिद्धांत क्या हैं?", mr: "रक्तपित्त चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.4]}
+      - {title: Hikka and Shwasa, syllabus_term: Shwasa, en: "What are the types of hikkā and śvāsa?", hi: "हिक्का और श्वास के प्रकार क्या हैं?", mr: "हिक्का आणि श्वासाचे प्रकार कोणते?", chapters: [Ca.6.17]}

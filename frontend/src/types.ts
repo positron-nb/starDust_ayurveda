@@ -7,7 +7,7 @@ export interface Passage {
   passage_id: string; source_id: string; work: string; sthana: string; sthana_no: number; chapter_no: number;
   chapter_name: string; verse_label: string; xml_ids: string[]; segment_type: string; text_iast: string; text_deva: string;
   text_hash: string; variants: Variant[]; modules: string[]; concepts: string[]; position: number; review_status: string;
-  gloss?: Gloss | null;
+  gloss?: Gloss | null; text_etext?: string; corrections?: string[];
 }
 export interface SupportSpan { passage_id: string; start: number; end: number; text: string; concept: string }
 export interface CitationIntegrity { status: "pass" | "fail"; checks: Record<string, boolean>; detail: string[] }
@@ -35,10 +35,16 @@ export interface RunResult {
   facts: CaseFact[]; safety_alerts: SafetyAlert[]; missing_information: string[]; evidence: EvidenceCard[];
   claims: Claim[]; rejected_claims: Claim[]; answer_notice: string; escalation_message?: string | null;
   unresolved_questions: string[]; trace: RunTrace; revalidated_at?: string | null; stale: boolean; stale_reasons: string[];
-  cached?: boolean;
+  cached?: boolean; classical_rules?: ClassicalRule[];
 }
 export interface Health {
   api: string; version: string; deploy_mode: string; llm: Record<string, any>; llm_mode_configured: string;
   model: { id: string; revision: string; context_limit: number }; prompt_version: string; corpus_version: string;
   rules_version: string; terms_version: string; indexed_passages: number; dense: { enabled: boolean; model: string; error?: string | null };
 }
+export interface ClassicalRule { id: string; title: string; advice: string; verses: string[]; source: string }
+export interface PracticeQuestion { qid: string; q: Record<string, string>; reference: string; reference_ids: string[]; bank_topic: string }
+export interface ChapterRef { key: string; name: string; first: string }
+export interface StudyTopic { title: string; query: Record<string, string>; chapters: ChapterRef[]; practice: PracticeQuestion[] }
+export interface StudySubject { code: string; name: string; syllabus: string | null; outcomes: string[]; readings: { title: string; chapters: ChapterRef[] }[]; topics: StudyTopic[] }
+export interface Curriculum { version: string; years: { id: number; name: string; duration: string; subjects: StudySubject[] }[] }

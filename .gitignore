@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 models/
 data/build/
+data/build_staging/
 data/runtime/
 frontend/node_modules/
 frontend/dist/

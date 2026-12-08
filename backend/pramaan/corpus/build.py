@@ -22,7 +22,7 @@ from ..config import REPO_ROOT, settings
 from ..schemas import Gloss, Passage, Variant
 from ..terms import iast_to_deva, load_terminology
 from .store import CorpusStore, sha256_file, sha256_text
-from .tei import STHANA_NAMES, WORK_NAMES, parse_tei
+from .tei import STHANA_NAMES, WORK_NAMES, display_text, parse_tei
 
 ALLOWED_HOSTS = {"raw.githubusercontent.com"}
 FILLER_RE = re.compile(r"^(?:bhavat[iy] cātra|bhavanti cātra|tatra ślok\S*|\(absence\?\)|iti ha smāha bhagavān\S*)\W*$")
@@ -56,6 +56,11 @@ def build(out: Path, do_fetch: bool = False) -> dict:
     terms = load_terminology()
     modules = yaml.safe_load((settings.data_dir / "curated" / "modules.yaml").read_text(encoding="utf-8"))
     gl = yaml.safe_load((settings.data_dir / "curated" / "glosses_draft.yaml").read_text(encoding="utf-8"))
+    errata = yaml.safe_load((settings.data_dir / "curated" / "errata.yaml").read_text(encoding="utf-8"))
+    errata_by_pid: dict[str, list[dict]] = {}
+    for e in errata["entries"]:
+        errata_by_pid.setdefault(e["passage"], []).append(e)
+    errata_used = 0
 
     if out.exists():
         out.unlink()
@@ -64,6 +69,7 @@ def build(out: Path, do_fetch: bool = False) -> dict:
     store.put_meta("manifest_version", manifest["manifest_version"])
     store.put_meta("terms_version", terms.version)
     store.put_meta("modules_version", modules["version"])
+    store.put_meta("errata_version", errata["version"])
     store.put_meta("topic_concepts", json.dumps(sorted({c for m in modules["modules"] for ch in m.get("chapters", []) for c in ch.get("concepts", [])})))
 
     chapter_prefixes: dict[str, list[tuple[str, str, tuple | None]]] = {}
@@ -110,6 +116,14 @@ def build(out: Path, do_fetch: bool = False) -> dict:
                 if concept in tags and mid not in mods:
                     mods.append(mid)
             ch_key = f"{s.work_code}.{s.sthana_no}.{s.chapter_no}"
+            shown, fixes = display_text(s.work_code, s.text)
+            fixes = list(s.notes) + fixes
+            for e in errata_by_pid.get(s.passage_id, []):
+                if e["find"] not in shown:
+                    raise SystemExit(f"errata entry not found in {s.passage_id}: {e['find']!r}")
+                shown = shown.replace(e["find"], e["replace"])
+                fixes.append(f"{e['type']}: {e['find']} → {e['replace']} ({errata['source']})")
+                errata_used += 1
             sthana = STHANA_NAMES[s.work_code].get(s.sthana_no, f"Sthāna {s.sthana_no}")
             p = Passage(
                 passage_id=s.passage_id,
@@ -122,9 +136,11 @@ def build(out: Path, do_fetch: bool = False) -> dict:
                 verse_label=f"{sthana} {s.chapter_no}.{s.verse}",
                 xml_ids=s.xml_ids,
                 segment_type=s.segment_type,
-                text_iast=s.text,
-                text_deva=iast_to_deva(s.text),
-                text_hash=sha256_text(s.text),
+                text_iast=shown,
+                text_deva=iast_to_deva(shown),
+                text_hash=sha256_text(shown),
+                text_etext=s.text if shown != s.text else "",
+                corrections=fixes,
                 variants=[Variant(locator=a, text=b) for a, b in s.variants],
                 modules=mods,
                 concepts=sorted(set(tags.keys()) | set(topic_tags)),
@@ -137,6 +153,9 @@ def build(out: Path, do_fetch: bool = False) -> dict:
             store.put_passage(p, indexed)
         stats[src["source_id"]] = {"segments": len(segs), "indexed": n_idx}
 
+    if errata_used != len(errata["entries"]):
+        raise SystemExit(f"{len(errata['entries']) - errata_used} errata entries matched no passage")
+    stats["errata_applied"] = errata_used
     for pid, text in (gl.get("glosses") or {}).items():
         store.put_gloss(pid, Gloss(lang="en", text=text, author=gl["author"], method=gl["method"],
                                    review_status=gl["review_status"]))

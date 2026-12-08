@@ -23,7 +23,7 @@
    "known_limitations": [
     "Verse numbers are those encoded in SARIT xml:id attributes (Ca.<sthāna>.<adhyāya>.<verse><pāda>); they may differ from other printed editions.",
     "Chakrapāṇidatta's commentary is NOT included in this e-text; only mūla text.",
-    "Editorial symbols (&, +, *, ---) from the Kyoto e-text are preserved unchanged in the original text field.",
+    "Editorial marks of the Kyoto e-text (footnote &, variant *, avagraha written + or 'a, (ā. markers, {notes}) are cleaned for display by pramaan.corpus.tei.display_text; every change is listed per passage and the e-text as typed is kept in text_etext. Typing errors confirmed by the clinical lead are corrected via data/curated/errata.yaml (also listed per passage).",
     "No page numbers are available; none are shown."
    ]
   },

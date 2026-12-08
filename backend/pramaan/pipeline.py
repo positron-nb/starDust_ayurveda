@@ -13,6 +13,9 @@ import re
 import time
 import uuid
 from datetime import datetime, timezone
+from functools import lru_cache
+
+import yaml
 
 from .config import (AYURPARAM_MODEL_ID, AYURPARAM_REVISION, EMBED_MODEL_ID, PROMPT_VERSION, settings)
 from .corpus.store import CorpusStore
@@ -32,6 +35,12 @@ NAMED_LOCATOR_RE = re.compile(
     r"\b(charaka|caraka|sushruta|suśruta|susruta|ashtanga\s*sangraha|aṣṭāṅga\s*saṅgraha|astanga\s*sangraha|ashtanga\s*hridaya|aṣṭāṅga\s*hṛdaya|astanga\s*hrdaya|ah)\b[\s,]*"
     r"(sutra|sūtra|su|sū|nidana|nidāna|vimana|vimāna|sharira|śārīra|sarira|indriya|chikitsa|cikitsā|cikitsa|chikitsita|kalpa|siddhi|uttara)\w*"
     r"[\s,]*(\d{1,3})\s*[.:/]\s*(\d{1,4})", re.I)
+# the same references written in Devanagari (Hindi / Marathi questions): "चरक शारीरस्थान 8.99"
+DEVA_LOCATOR_RE = re.compile(
+    r"(चरक|सुश्रुत|अष्टांग\s*संग्रह|अष्टाङ्ग\s*सङ्ग्रह|अष्टांग\s*हृदय|अष्टाङ्ग\s*हृदय)\s*(?:संहिता\S*)?[\s,]*"
+    r"(सूत्र|निदान|विमान|शारीर|इन्द्रिय|इंद्रिय|चिकित्सा|कल्प|सिद्धि|उत्तर)\S*[\s,]*(\d{1,3})\s*[.:/]\s*(\d{1,4})")
+DEVA_STHANA = {"सूत्र": "su", "निदान": "nid", "विमान": "vim", "शारीर": "sha", "इन्द्रिय": "ind", "इंद्रिय": "ind",
+               "चिकित्सा": "chi", "कल्प": "kal", "सिद्धि": "sid", "उत्तर": "utt"}
 STHANA_NUM = {
     "Ca": {"su": 1, "nid": 2, "vim": 3, "sha": 4, "sar": 4, "śār": 4, "ind": 5, "chi": 6, "cik": 6, "kal": 7, "sid": 8},
     "Ah": {"su": 1, "sū": 1, "sha": 2, "sar": 2, "śār": 2, "nid": 3, "chi": 4, "cik": 4, "kal": 5, "utt": 6},
@@ -69,6 +78,26 @@ NOTICES = {
         "herb_withheld": "सुरक्षा नियम सक्रिय होने या जानकारी अधूरी होने के कारण इस जड़ी-बूटी के उपयोग-समर्थक व्याख्या रोकी गई है। शास्त्रीय उल्लेख केवल स्रोत पाठ के रूप में दिखाए गए हैं।",
     },
 }
+
+
+@lru_cache(maxsize=1)
+def load_classical_rules() -> list[dict]:
+    d = yaml.safe_load((settings.data_dir / "curated" / "classical_rules.yaml").read_text(encoding="utf-8"))
+    for r in d["rules"]:
+        r["_groups"] = [[re.compile(x, re.I) for x in g] for g in r["match"]]
+    return d["rules"]
+
+
+def match_classical_rules(text: str, lang: str = "en") -> list[dict]:
+    """Curated classical restrictions whose every match group hits the question (study material)."""
+    t = nfc(text)
+    out = []
+    for r in load_classical_rules():
+        if all(any(x.search(t) for x in g) for g in r["_groups"]):
+            out.append({"id": r["id"], "title": r["title"].get(lang) or r["title"]["en"],
+                        "advice": r["advice"].get(lang) or r["advice"]["en"], "verses": list(r["verses"]),
+                        "source": "Clinical lead's Anupāna & Ṛtu table (6 Dec 2026)"})
+    return out[:3]
 
 
 def now_iso() -> str:
@@ -135,9 +164,14 @@ class Engine:
                 out.append((m.group(0), f"{work}.{sth}.{int(m.group(3))}.{int(m.group(4))}"))
             else:
                 out.append((m.group(0), None))
+        for m in DEVA_LOCATOR_RE.finditer(text):
+            w = m.group(1)
+            work = "Ca" if w.startswith("चरक") else "Su" if w.startswith("सुश्रुत") else "As" if ("संग्रह" in w or "सङ्ग्रह" in w) else "Ah"
+            sth = STHANA_NUM[work].get(DEVA_STHANA[m.group(2)])
+            out.append((m.group(0), f"{work}.{sth}.{int(m.group(3))}.{int(m.group(4))}" if sth else None))
         return out
 
-    def definition_pins(self, direct: dict[str, list[str]], raw: str, max_pins: int = 3) -> list[tuple]:
+    def definition_pins(self, direct: dict[str, list[str]], raw: str, max_pins: int = 5) -> list[tuple]:
         """Curated definition verses (terminology `definition_verses`) for a definition-type question.
 
         Applies when the question asks what something is (definition intent), or is a bare term
@@ -151,7 +185,7 @@ class Engine:
         for cid, aliases in direct.items():
             c = self.terms.by_id(cid)
             if c and not c.meta and c.definition_verses:
-                cands.append((max((len(a) for a in aliases), default=0), cid))
+                cands.append((max((len(a) for a in aliases if not a.startswith("(via")), default=0), cid))  # implied parents never win
         if not cands:
             return []
         best = max(n for n, _ in cands)
@@ -207,6 +241,8 @@ class Engine:
                          rules_version=self.policy.version, terms_version=self.terms.version,
                          embed_model=EMBED_MODEL_ID if self.retriever.dense else "(dense unavailable)")
 
+        classical_out: list[dict] = []
+
         def finish(status: str, evidence, claims, rejected, alerts, missing, notice, esc=None, unresolved=None) -> RunResult:
             timings["total_ms"] = (time.perf_counter() - T0) * 1000
             trace.stages = stages
@@ -214,14 +250,14 @@ class Engine:
             return RunResult(run_id=run_id, status=status, query=raw, lang=lang, normalized_query=normalized, facts=facts,
                              safety_alerts=alerts, missing_information=missing, evidence=evidence, claims=claims,
                              rejected_claims=rejected, answer_notice=notice, escalation_message=esc,
-                             unresolved_questions=unresolved or [], trace=trace)
+                             unresolved_questions=unresolved or [], classical_rules=list(classical_out), trace=trace)
 
         # 3. safety precheck: escalation stops ordinary content
         esc = escalation(facts, self.policy, lang)
         if esc:
             rule_id, text = esc
             stages.append(StageTrace(name="safety_precheck", ran=True, mode="deterministic", detail={"escalated_by": rule_id}))
-            b = _boundary(run_id, 1, text, meta_base, [f"policy rule {rule_id} / template T-URGENT-001 (review pending)"])
+            b = _boundary(run_id, 1, text, meta_base, [f"policy rule {rule_id} (escalation template)"])
             return finish("escalated", [], [b], [], [], [], NOTICES[lang]["escalated"], esc=text)
         stages.append(StageTrace(name="safety_precheck", ran=True, mode="deterministic", detail={"escalated_by": None}))
 
@@ -283,6 +319,10 @@ class Engine:
                                  detail={**rinfo, "answerable": ok, "answerability_reason": why}))
 
         # 7. evidence cards (+ adjacent context, + context-limiting candidate)
+        matched_classical = match_classical_rules(raw, lang) if not requested_cards else []
+        classical_out[:] = matched_classical
+        if matched_classical and not ok:
+            ok, why = True, "classical rule matched: " + ", ".join(c["id"] for c in matched_classical)
         cards: list[EvidenceCard] = []
         seen = set()
         for c in requested_cards:
@@ -295,7 +335,15 @@ class Engine:
             label = self.terms.by_id(cid).label.get("en", cid)
             cards.append(EvidenceCard(label="", passage=p, retrieval={"search": f"curated definition verse: {cid}"}, role="primary",
                                       matched_concepts=[c for c in direct if c in p.concepts] or [cid],
-                                      role_note=f"Definition verse for {label}, shown first for a definition question. Curated selection, review pending."))
+                                      role_note=f"Definition verse for {label}, shown first for a definition question. Selection reviewed by the clinical lead (6 Dec 2026)."))
+        for cr in matched_classical:
+            for pid in cr["verses"]:
+                p = self.store.get(pid)
+                if p is None or pid in seen:
+                    continue
+                seen.add(pid)
+                cards.append(EvidenceCard(label="", passage=p, retrieval={"search": f"classical rule: {cr['id']}"}, role="primary",
+                                          role_note=f"Verse for the classical rule '{cr['title']}' (clinical lead's Anupāna & Ṛtu table). Study material, not personal advice."))
         for h in hits:
             if h.passage.passage_id in seen:
                 continue

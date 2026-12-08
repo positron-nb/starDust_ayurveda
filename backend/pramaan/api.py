@@ -23,6 +23,7 @@ from .appdb import AppDB
 from .config import (AYURPARAM_CONTEXT_LIMIT, AYURPARAM_MODEL_ID, AYURPARAM_REVISION, EMBED_MODEL_ID, PROMPT_VERSION,
                      REPO_ROOT, settings)
 from .corpus.store import CorpusStore
+from .curriculum import load_curriculum
 from .export import packet_html, packet_json
 from .lab import EXPERIMENTS, Lab
 from .ledger import revalidate_claims
@@ -359,9 +360,21 @@ def chapters():
 def chapter(key: str):
     s = S()
     work = {"Ca": "sarit-caraka", "Ah": "sarit-ah", "Su": "sarit-susruta", "As": "sarit-as"}.get(key.split(".")[0], "sarit-ah")
-    ps = s["store"].chapter(work, key + ".")
-    return [{"passage_id": p.passage_id, "verse_label": p.verse_label, "text_iast": p.text_iast, "concepts": p.concepts,
-             "modules": p.modules} for p in ps]
+    ps = s["store"].chapter(work, key + ".", limit=2000)
+    return [{"passage_id": p.passage_id, "verse_label": p.verse_label, "text_iast": p.text_iast, "text_deva": p.text_deva,
+             "text_etext": p.text_etext, "corrections": p.corrections, "concepts": p.concepts, "modules": p.modules,
+             "chapter_name": p.chapter_name} for p in ps]
+
+
+_curriculum: dict = {}
+
+
+@app.get("/api/curriculum")
+def curriculum():
+    s = S()
+    if _curriculum.get("corpus") != s["store"].corpus_version():
+        _curriculum.update(corpus=s["store"].corpus_version(), data=load_curriculum(s["store"]))
+    return _curriculum["data"]
 
 
 @app.get("/api/search")
@@ -393,6 +406,26 @@ def add_review(a: ReviewAction):
     require_local()
     rid = S()["db"].add_review(a, now_iso())
     return {"review_id": rid}
+
+
+class TextReport(BaseModel):
+    passage_id: str
+    note: str
+    reporter: str = ""
+
+
+@app.post("/api/text-reports")
+def text_report(r: TextReport):
+    """A reader reports an error in the shown text of a passage. Allowed on the passcode-protected demo (rate-limited)."""
+    s = S()
+    note = r.note.strip()
+    if not note or len(note) > 1000:
+        raise HTTPException(422, "Describe the error in 1-1000 characters.")
+    if not s["store"].get(r.passage_id):
+        raise HTTPException(404, "passage not found")
+    a = ReviewAction(target_type="passage", target_id=r.passage_id, decision="comment", note="[text error report] " + note,
+                     reviewer_name=(r.reporter.strip() or "anonymous reader")[:80], reviewer_role="other")
+    return {"review_id": s["db"].add_review(a, now_iso())}
 
 
 @app.get("/api/reviews")

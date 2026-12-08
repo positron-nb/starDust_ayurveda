@@ -1,0 +1,12 @@
+{
+  "source_id": "nccih-licorice",
+  "accessed": "2026-12-09",
+  "page_last_updated": "April 2025",
+  "url": "https://www.nccih.nih.gov/health/licorice-root",
+  "evidence_label": "modern_clinical_safety_reference",
+  "statements": [
+    {"id": "nccih-licorice-htn", "topic": "comorbidity", "paraphrase": "NCCIH says glycyrrhizin in licorice can cause serious adverse effects such as irregular heartbeat and cardiac arrest, especially in large amounts or long-term use, in people with hypertension, and in people with heart or kidney conditions.", "quote": null, "scope": "Licorice root containing glycyrrhizin; the page considers licorice generally safe as a food ingredient."},
+    {"id": "nccih-licorice-preg", "topic": "pregnancy", "paraphrase": "NCCIH says consuming oral licorice extract in large amounts during pregnancy is unsafe and can increase the risk of preterm delivery.", "quote": null, "scope": "Large amounts of oral licorice extract."},
+    {"id": "nccih-licorice-meds", "topic": "medications", "paraphrase": "NCCIH notes reported interactions between licorice and corticosteroids.", "quote": "Interactions between licorice and corticosteroids have been reported.", "scope": "Corticosteroids only are named."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source_id": "nccih-turmeric",
+  "accessed": "2026-12-09",
+  "page_last_updated": "April 2025",
+  "url": "https://www.nccih.nih.gov/health/turmeric",
+  "evidence_label": "modern_clinical_safety_reference",
+  "statements": [
+    {"id": "nccih-turmeric-preg", "topic": "pregnancy", "paraphrase": "NCCIH states that the use of turmeric supplements during pregnancy may be unsafe.", "quote": "The use of turmeric supplements during pregnancy may be unsafe.", "scope": "Supplements, not turmeric used as food."},
+    {"id": "nccih-turmeric-liver", "topic": "liver", "paraphrase": "NCCIH says highly bioavailable curcumin formulations may harm the liver and that liver damage has been reported in some people who took them.", "quote": null, "scope": "Highly bioavailable curcumin formulations."},
+    {"id": "nccih-turmeric-meds", "topic": "medications", "paraphrase": "NCCIH advises anyone taking any medicine to talk with their health care provider before using a herbal product, because some herbs and medicines interact in harmful ways.", "quote": null, "scope": "General statement; the page names no specific drug class."}
+  ]
+}

@@ -4,11 +4,13 @@ import { EvalReview } from "./components/EvalReview";
 import { Lab } from "./components/Lab";
 import { ModeBanner } from "./components/common";
 import { SourceExplorer } from "./components/SourceExplorer";
-import { Workspace } from "./components/Workspace";
+import { Study } from "./components/Study";
+import { Workspace, type IncomingQuery } from "./components/Workspace";
 import type { Health, RunResult } from "./types";
 
 const TABS = [
   { id: "workspace", label: "Workspace" },
+  { id: "study", label: "Study (BAMS)" },
   { id: "sources", label: "Source Explorer" },
   { id: "lab", label: "Integrity Lab" },
   { id: "eval", label: "Evaluation & Review" },
@@ -21,6 +23,7 @@ export default function App() {
   const [healthErr, setHealthErr] = useState<string | null>(null);
   const [passageId, setPassageId] = useState<string | null>(null);
   const [lastRun, setLastRun] = useState<RunResult | null>(null);
+  const [incoming, setIncoming] = useState<IncomingQuery | null>(null);
 
   const [auth, setAuth] = useState<{ auth_required: boolean; authenticated: boolean } | null>(null);
   const [pass, setPass] = useState("");
@@ -78,7 +81,8 @@ export default function App() {
         </div>
       </header>
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-4">
-        <div hidden={tab !== "workspace"}><Workspace health={health} onOpenPassage={openPassage} onRun={setLastRun} /></div>
+        <div hidden={tab !== "workspace"}><Workspace health={health} onOpenPassage={openPassage} onRun={setLastRun} incoming={incoming} /></div>
+        <div hidden={tab !== "study"}><Study onOpen={openPassage} onAsk={(query, lang) => { setIncoming({ query, lang, nonce: Date.now() }); setTab("workspace"); }} /></div>
         {tab === "sources" && <SourceExplorer passageId={passageId} onOpen={setPassageId} health={health} />}
         {tab === "lab" && <Lab lastRunId={lastRun && lastRun.claims.some((c) => c.claim_type === "interpretation") ? lastRun.run_id : null} />}
         {tab === "eval" && <EvalReview health={health} />}

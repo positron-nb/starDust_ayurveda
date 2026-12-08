@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import type { Health } from "../types";
 import { Chip, ErrorBox, Highlight, Section, Spinner } from "./common";
+import { TextProvenance } from "./Workspace";
 
 export function SourceExplorer({ passageId, onOpen, health }: { passageId: string | null; onOpen: (pid: string) => void; health: Health | null }) {
   const [chapters, setChapters] = useState<any[]>([]);
@@ -13,10 +14,16 @@ export function SourceExplorer({ passageId, onOpen, health }: { passageId: strin
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [sources, setSources] = useState<any | null>(null);
+  const [script, setScript] = useState<"iast" | "deva">("iast");
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportNote, setReportNote] = useState("");
+  const [reporter, setReporter] = useState("");
+  const [reportMsg, setReportMsg] = useState<string | null>(null);
 
   useEffect(() => { api.chapters().then(setChapters).catch((e) => setError(e.message)); api.sources().then(setSources).catch(() => {}); }, []);
   useEffect(() => {
     if (!passageId) return;
+    setReportOpen(false); setReportMsg(null); setReportNote("");
     setLoading(true); setError(null);
     api.passage(passageId).then((d) => { setData(d); setChapterKey(passageId.split(".").slice(0, 3).join(".")); }).catch((e) => { setData(null); setError(e.message); }).finally(() => setLoading(false));
   }, [passageId]);
@@ -62,7 +69,26 @@ export function SourceExplorer({ passageId, onOpen, health }: { passageId: strin
             <div className="text-xs text-muted mb-3">{p.chapter_name} · passage {p.passage_id} · xml:id {p.xml_ids.join(", ")} · sha256 {p.text_hash.slice(0, 16)}…</div>
             <div className="grid md:grid-cols-2 gap-4">
               <div><div className="label mb-1">Devanagari (derived transliteration)</div><p className="deva" lang="sa">{p.text_deva}</p></div>
-              <div><div className="label mb-1">Original (IAST, as in source) — concept tags highlighted</div><p className="iast" lang="sa-Latn"><Highlight text={p.text_iast} spans={spans} /></p></div>
+              <div><div className="label mb-1">IAST (SARIT e-text, typing marks cleaned) — concept tags highlighted</div><p className="iast" lang="sa-Latn"><Highlight text={p.text_iast} spans={spans} /></p></div>
+            </div>
+            <TextProvenance p={p} />
+            <div className="mt-2 text-xs">
+              {!reportOpen ? (
+                <button className="text-forest-700 hover:underline" onClick={() => setReportOpen(true)}>Report an error in this text…</button>
+              ) : (
+                <form className="space-y-2 border border-line rounded-md p-2 bg-paper/60" onSubmit={(e) => {
+                  e.preventDefault(); setReportMsg(null);
+                  api.textReport({ passage_id: p.passage_id, note: reportNote, reporter }).then(() => { setReportMsg("Thank you — recorded for the team to check against the printed edition."); setReportNote(""); }).catch((er) => setReportMsg(er.message));
+                }}>
+                  <textarea className="input" rows={2} maxLength={1000} placeholder="What is wrong? e.g. word misspelt, verse split wrongly, wrong number (give the correct reading and edition)" value={reportNote} onChange={(e) => setReportNote(e.target.value)} />
+                  <div className="flex gap-2 items-center">
+                    <input className="input" maxLength={80} placeholder="Your name (optional)" value={reporter} onChange={(e) => setReporter(e.target.value)} />
+                    <button className="btn-primary" disabled={!reportNote.trim()}>Send</button>
+                    <button type="button" className="btn-ghost" onClick={() => setReportOpen(false)}>Close</button>
+                  </div>
+                  {reportMsg && <p className="text-forest-700">{reportMsg}</p>}
+                </form>
+              )}
             </div>
             {p.variants.length > 0 && (
               <div className="mt-3"><div className="label mb-1">Variant readings / editorial notes (kept separate from base text)</div>
@@ -100,12 +126,18 @@ export function SourceExplorer({ passageId, onOpen, health }: { passageId: strin
           </Section>
         )}
         {chapterRows.length > 0 && (
-          <Section title={`Chapter reader · ${chapterKey}`}>
+          <Section title={`Chapter reader · ${chapterKey}${chapterRows[0]?.chapter_name ? " · " + chapterRows[0].chapter_name : ""}`} right={
+            <div className="flex rounded-md border border-line overflow-hidden text-xs" role="radiogroup" aria-label="Script">
+              {(["iast", "deva"] as const).map((sc) => (
+                <button key={sc} role="radio" aria-checked={script === sc} onClick={() => setScript(sc)}
+                  className={`px-2 py-1 ${script === sc ? "bg-forest-700 text-white" : "bg-white text-forest-700"}`}>{sc === "iast" ? "IAST" : "देवनागरी"}</button>
+              ))}
+            </div>}>
             <ol className="space-y-1 text-sm max-h-[480px] overflow-auto">
               {chapterRows.map((r) => (
                 <li key={r.passage_id} className={`rounded px-2 py-1 ${p && r.passage_id === p.passage_id ? "bg-saffron-50" : ""}`}>
                   <button className="text-forest-700 hover:underline mr-2" onClick={() => onOpen(r.passage_id)}>{r.verse_label}</button>
-                  <span className="iast">{r.text_iast}</span>
+                  {script === "deva" && r.text_deva ? <span className="deva" lang="sa">{r.text_deva}</span> : <span className="iast">{r.text_iast}</span>}
                 </li>
               ))}
             </ol>

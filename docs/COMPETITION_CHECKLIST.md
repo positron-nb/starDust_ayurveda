@@ -10,7 +10,7 @@ Source: the competition brief PDF supplied by the team (5 pages). Re-check the o
 | 15 Nov 2026 | Registration closes | ☑ Registered: team StarDust, Team ID TM-FAD5308E454 |
 | 22 Nov 2026 | Phase 1 proposal deadline | ☑ Final PDF `docs/submission/PHASE1_PROPOSAL.pdf` (built by `scripts/build_proposal.py`) in the team Drive; Team Leader submits via portal |
 | 25 Nov 2026 | Phase 1 shortlist announced | ☐ |
-| 1 Dec 2026 | Phase 2: repository link + **live hosted app link** + technical-clinical report | ◐ Always-on demo live on Vercel (retrieval + safety); full AyurParam demo via Cloudflare tunnel from the team GPU; permanent GPU hosting next (see DEPLOYMENT.md) |
+| 1 Dec 2026 | Phase 2: repository link + **live hosted app link** + technical-clinical report | ☑ Submitted. Always-on demo on Vercel; full AyurParam demo via Cloudflare tunnel from the team GPU (`scripts/start_live_demo.ps1`); report updated 9 Dec for the Finale |
 | 15–18 Dec 2026 | Grand Finale at IIT Bombay | ☐ Demo per `docs/DEMO_SCRIPT.md`, offline replay prepared |
 
 ## Team and eligibility (humans only — software cannot satisfy these)
@@ -32,17 +32,17 @@ Source: the competition brief PDF supplied by the team (5 pages). Re-check the o
 | – | Licence MIT or Apache-2.0 | `LICENSE` (Apache-2.0) | Done for code. Corpus is CC BY-SA 3.0 (separate `DATA_NOTICE.md`) — **ask organisers via Doubt section whether bundling CC BY-SA data is acceptable**, or ship data via the fetch script only |
 | – | AyurParam as a core component | `model_server/server.py`, `backend/pramaan/llm.py` | Live inference verified at pinned revision 27c69ee |
 
-## Brief items on the Phase 2 roadmap
+## Brief items: state on 9 Dec 2026
 - "Hallucination-free": not claimed. PRAMAAN withholds sentences that fail automatic checks and
   measures how often AyurParam adds unsupported content; that is mitigation, not elimination.
-- Sushruta Saṃhitā is named in the criteria; only Caraka and Aṣṭāṅgahṛdaya are indexed.
-- Anupāna and seasonal restrictions are named as contraindication examples; not implemented.
-- "Multiple Indian languages": English + Hindi output; Sanskrit shown as source text only; no other
-  regional languages.
-- Clinical validity: no qualified reviewer has assessed any passage, rule or case yet.
+- Suśruta Saṃhitā: indexed (with Caraka, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha).
+- Anupāna and seasonal restrictions: 15 verse-cited classical rules (`data/curated/classical_rules.yaml`), reviewed by the clinical lead.
+- "Multiple Indian languages": questions in English, Hindi and Marathi; answers in English or Hindi; Sanskrit shown as source text.
+- Clinical validity: clinical lead reviewed the safety rules, definition verses and 20 safety cases (60/60 pass); 50 live
+  answers rated by her and by four anonymised external experts (technical-clinical report §7).
 
-## Before 1 December
-- ☐ Ayurveda teammate reviews glosses, terminology, 20 safety cases, module passages (Evaluation & Review screen).
-- ☐ Practitioner review of `data/rules/safety_rules.yaml` and the urgent-care template.
-- ☐ Push repo; set up hosting (DEPLOYMENT.md options); record fixtures for offline replay.
-- ☐ Re-run `python -m pramaan.eval.run full --split test` after reviews; update report numbers.
+## Before the Finale (15–18 Dec)
+- ☐ Expert-panel agreement statistics (kappa) added to the report once the clinical lead confirms the rating procedure.
+- ☐ Rasaśāstra evam Bhaiṣajyakalpanā syllabus for the study map.
+- ☐ Expert re-rating of the 9 Dec answers.
+- ☐ Demo rehearsal per `docs/FINAL_DEMO_SCRIPT.md`; offline replay fixtures recorded.

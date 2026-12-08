@@ -21,6 +21,8 @@ import subprocess
 import sys
 import tempfile
 import time
+
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +73,9 @@ def load_numbers() -> dict[str, str]:
         "P50": f"{m['latency_p50_ms']['value'] / 1000:.1f} s",
         "INDEXED": f"{indexed:,}",
         "TESTS": n_tests.group(1) if n_tests else "?",
+        "RULES": str(len(yaml.safe_load((ROOT / "data" / "rules" / "safety_rules.yaml").read_text(encoding="utf-8"))["rules"])),
+        "CLASSICAL": str(len(yaml.safe_load((ROOT / "data" / "curated" / "classical_rules.yaml").read_text(encoding="utf-8"))["rules"])),
+        "ERRATA": str(len(yaml.safe_load((ROOT / "data" / "curated" / "errata.yaml").read_text(encoding="utf-8"))["entries"])),
     }
 
 
@@ -78,7 +83,8 @@ def load_numbers() -> dict[str, str]:
 SOURCES = {"full": "eval_full_pramaan_all_*.json", "fulltest": "eval_full_pramaan_test_*.json",
            "ret": "eval_retrieval_ablation_all_*.json", "raw": "eval_raw_ayurparam_test_*.json",
            "rag": "eval_dense_rag_test_*.json", "agree": "expert_agreement_*.json",
-           "qb": "eval_question_bank_test_*.json", "qbbase": "eval_question_bank_2026*.json"}
+           "qb": "eval_question_bank_test_*.json", "qbbase": "eval_question_bank_2026*.json",
+           "sc": "eval_safety_cases_2*.json", "scb": "eval_safety_cases_baseline_*.json", "gold": "eval_clinical_gold_*.json"}
 
 
 def fill_generic(text: str) -> tuple[str, list[str]]:
@@ -193,7 +199,7 @@ def cards(n: dict[str, str]) -> str:
 
 STAGES = [
     ("Ask", "#5b6b73", "#f1f4f5", ["English / Hindi", "+ optional", "synthetic case"]),
-    ("Safety gate", "#b8720b", "#fdf3e1", ["13 YAML rules", "tri-state facts", "emergency stop"]),
+    ("Safety gate", "#b8720b", "#fdf3e1", ["YAML rules", "tri-state facts", "emergency stop"]),
     ("Retrieve", "#2f7d4f", "#e8f4ec", ["BM25 + dense", "RRF fusion", "definition first"]),
     ("Explain", "#2f5fa8", "#e8eff9", ["AyurParam 2.9B", "verse by verse", "English / Hindi"]),
     ("Verify", "#7a4fa3", "#f2ecf8", ["citation check", "support check", "withhold + why"]),
@@ -224,7 +230,7 @@ def arch(n: dict[str, str]) -> str:
     bands = [
         (x0, left_r, "#2f7d4f", "#f4faf6", "Knowledge base (expert-editable YAML)",
          ["Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Saṅgraha · SARIT TEI",
-          f"{n['INDEXED']} passages · sha256-pinned · EN/HI/SA terms · 13 rules"]),
+          f"{n['INDEXED']} passages · sha256-pinned · EN/HI/SA terms · {n['RULES']} rules"]),
         (right_l, right_r, "#2f5fa8", "#f3f6fc", "AyurParam 2.9B · the only LLM",
          ["bharatgenai/AyurParam @ 27c69ee · bf16",
           "local 8 GB laptop GPU · term expansion + explanation"]),

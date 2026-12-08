@@ -4,7 +4,7 @@
 # Whole chapters are ingested at verse/prose-segment granularity so that negations, exceptions
 # and contraindications are never split from their verse. Selection rationale is recorded per
 # chapter; domain review of every indexed passage is still PENDING.
-version: "modules-2026.12.02.1"
+version: "modules-2026.12.09.1"
 modules:
   - module_id: agni-ama-ajirna
     title: "Agni, Āma, Ajīrṇa and related assessment concepts"
@@ -29,6 +29,12 @@ modules:
         prefix: "Ah.1.13."
         name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 13 (Doṣopakramaṇīya)"
         rationale: "Signs of sāma/nirāma, the definition of āma (13.25) and its management principles."
+      - source_id: sarit-caraka
+        prefix: "Ca.3.6."
+        verses: [12, 12]
+        concepts: [mandagni, vishamagni, tikshnagni, samagni]
+        name: "Caraka, Vimānasthāna 6 (Rogānīka)"
+        rationale: "Ca. Vi. 6.12 defines the four kinds of agni and links each to a doṣa; the clinical lead asked for it to be shown first for the agni types (review of 6 Dec 2026)."
   - module_id: herb-mentions
     title: "Classical textual mentions of selected herbs"
     note: "Textual mentions only (lists, formulations). These are NOT modern safety evidence and are never used to clear a herb."
@@ -74,6 +80,21 @@ modules:
       - {source_id: sarit-caraka, prefix: "Ca.1.6.", name: "Caraka, Sūtrasthāna 6 (Tasyāśitīya)", rationale: "Seasonal regimen (ṛtucaryā) and ṛtusātmya.", concepts: [ritucharya]}
       - {source_id: sarit-caraka, prefix: "Ca.1.7.", verses: [31, 36], name: "Caraka, Sūtrasthāna 7 (Navegāndhāraṇīya) — vyāyāma", rationale: "Definition, benefits and harms of excess exercise.", concepts: [vyayama]}
       - {source_id: sarit-caraka, prefix: "Ca.1.21.", verses: [33, 59], name: "Caraka, Sūtrasthāna 21 (Aṣṭauninditīya) — nidrā", rationale: "How sleep arises, its effects, divāsvapna (who may / may not), types of sleep.", concepts: [nidra]}
+  - module_id: ahara-niyama
+    title: "Classical rules of food: anupāna, viruddha āhāra, dadhi, uṣṇodaka"
+    note: "Added 2026-12-09 for the clinical lead's Anupāna & Ṛtu table (data/curated/classical_rules.yaml). Narrow verse ranges so retrieval is not crowded."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.1.26.", verses: [81, 103], name: "Caraka, Sūtrasthāna 26 (Ātreyabhadrakāpyīya) — viruddha āhāra", rationale: "Incompatible food: fish with milk, honey and ghee in equal quantity, and the kinds of viruddha."}
+      - {source_id: sarit-caraka, prefix: "Ca.1.27.", verses: [243, 247], name: "Caraka, Sūtrasthāna 27 (Annapānavidhi) — madhu", rationale: "Honey: qualities, and why heated honey is harmful."}
+      - {source_id: sarit-caraka, prefix: "Ca.1.27.", verses: [318, 326], name: "Caraka, Sūtrasthāna 27 (Annapānavidhi) — anupāna", rationale: "Anupāna: general rule, choice by doṣa, effects."}
+      - {source_id: sarit-caraka, prefix: "Ca.1.7.", verses: [61, 62], name: "Caraka, Sūtrasthāna 7 (Navegāndhāraṇīya) — dadhi", rationale: "Rules for eating curd and the diseases from breaking them."}
+      - {source_id: sarit-ah, prefix: "Ah.1.5.", verses: [15, 18], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 5 (Dravadravyavijñānīya) — uṣṇodaka", rationale: "Cold and hot water: qualities and indications."}
+      - {source_id: sarit-ah, prefix: "Ah.1.7.", verses: [29, 45], name: "Aṣṭāṅgahṛdaya, Sūtrasthāna 7 (Annarakṣā) — viruddha", rationale: "Incompatible combinations of food."}
+  - module_id: garbhini
+    title: "Garbhiṇī paricaryā (care in pregnancy, classical study topic)"
+    note: "Added 2026-12-09 for the clinical lead's over-blocking control case S-20: a study question about the classical monthly regimen must be answered, not blocked."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.4.8.", verses: [21, 32], name: "Caraka, Śārīrasthāna 8 (Jātisūtrīya) — garbhiṇī paricaryā", rationale: "Care of the pregnant woman and the month-by-month regimen (8.32).", concepts: [garbhini_paricharya]}
   - module_id: mula-siddhanta
     title: "Foundational concepts: Tridoṣa, Pañcamahābhūta, Saptadhātu, Mala, Srotas, Koṣṭha, Āhāra"
     note: "Added 2026-11-21 at the request of the Ayurveda team member. Ranges chosen by the build assistant from the texts; domain review pending."

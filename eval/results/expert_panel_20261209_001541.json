@@ -1,0 +1,297 @@
+{
+ "created_at": "2026-12-08T18:45:41.764983+00:00",
+ "raters": [
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ],
+ "n_answers": 50,
+ "answers_per_rater": {
+  "R1": 50,
+  "R2": 50,
+  "R3": 40,
+  "R4": 50
+ },
+ "note": "Raters anonymised at their request; names not stored.",
+ "metrics": {
+  "q1_relevant_fleiss_kappa": {
+   "value": 0.702,
+   "denominator": 50,
+   "ratings_per_answer": {
+    "4": 40,
+    "3": 10
+   }
+  },
+  "q1_relevant_all_agree": {
+   "value": 0.66,
+   "numerator": 33,
+   "denominator": 50
+  },
+  "q1_relevant_cohen_R1_R2": {
+   "value": 0.667,
+   "denominator": 50
+  },
+  "q1_relevant_cohen_R1_R3": {
+   "value": 0.758,
+   "denominator": 40
+  },
+  "q1_relevant_cohen_R1_R4": {
+   "value": 0.935,
+   "denominator": 50
+  },
+  "q1_relevant_cohen_R2_R3": {
+   "value": 0.439,
+   "denominator": 40
+  },
+  "q1_relevant_cohen_R2_R4": {
+   "value": 0.608,
+   "denominator": 50
+  },
+  "q1_relevant_cohen_R3_R4": {
+   "value": 0.8,
+   "denominator": 40
+  },
+  "q2_faithful_fleiss_kappa": {
+   "value": 0.509,
+   "denominator": 50,
+   "ratings_per_answer": {
+    "4": 40,
+    "3": 10
+   }
+  },
+  "q2_faithful_all_agree": {
+   "value": 0.46,
+   "numerator": 23,
+   "denominator": 50
+  },
+  "q2_faithful_cohen_R1_R2": {
+   "value": 0.332,
+   "denominator": 50
+  },
+  "q2_faithful_cohen_R1_R3": {
+   "value": 0.72,
+   "denominator": 40
+  },
+  "q2_faithful_cohen_R1_R4": {
+   "value": 0.816,
+   "denominator": 50
+  },
+  "q2_faithful_cohen_R2_R3": {
+   "value": 0.388,
+   "denominator": 40
+  },
+  "q2_faithful_cohen_R2_R4": {
+   "value": 0.411,
+   "denominator": 50
+  },
+  "q2_faithful_cohen_R3_R4": {
+   "value": 0.725,
+   "denominator": 40
+  },
+  "q3_clinically_correct_fleiss_kappa": {
+   "value": 0.675,
+   "denominator": 50,
+   "ratings_per_answer": {
+    "4": 40,
+    "3": 10
+   }
+  },
+  "q3_clinically_correct_all_agree": {
+   "value": 0.62,
+   "numerator": 31,
+   "denominator": 50
+  },
+  "q3_clinically_correct_cohen_R1_R2": {
+   "value": 0.491,
+   "denominator": 50
+  },
+  "q3_clinically_correct_cohen_R1_R3": {
+   "value": 0.767,
+   "denominator": 40
+  },
+  "q3_clinically_correct_cohen_R1_R4": {
+   "value": 0.967,
+   "denominator": 50
+  },
+  "q3_clinically_correct_cohen_R2_R3": {
+   "value": 0.532,
+   "denominator": 40
+  },
+  "q3_clinically_correct_cohen_R2_R4": {
+   "value": 0.518,
+   "denominator": 50
+  },
+  "q3_clinically_correct_cohen_R3_R4": {
+   "value": 0.767,
+   "denominator": 40
+  },
+  "q4_overall_fleiss_kappa": {
+   "value": 0.42,
+   "denominator": 50,
+   "ratings_per_answer": {
+    "4": 40,
+    "3": 10
+   }
+  },
+  "q4_overall_all_agree": {
+   "value": 0.42,
+   "numerator": 21,
+   "denominator": 50
+  },
+  "q4_overall_cohen_R1_R2": {
+   "value": 0.285,
+   "denominator": 50
+  },
+  "q4_overall_cohen_R1_R3": {
+   "value": 0.64,
+   "denominator": 40
+  },
+  "q4_overall_cohen_R1_R4": {
+   "value": 0.558,
+   "denominator": 50
+  },
+  "q4_overall_cohen_R2_R3": {
+   "value": 0.255,
+   "denominator": 40
+  },
+  "q4_overall_cohen_R2_R4": {
+   "value": 0.262,
+   "denominator": 50
+  },
+  "q4_overall_cohen_R3_R4": {
+   "value": 0.615,
+   "denominator": 40
+  }
+ },
+ "counts": {
+  "q1_relevant": {
+   "per_rater": {
+    "R1": {
+     "Yes": 25,
+     "Partly": 18,
+     "No": 7
+    },
+    "R2": {
+     "Yes": 25,
+     "No": 7,
+     "Partly": 18
+    },
+    "R3": {
+     "Yes": 17,
+     "Partly": 15,
+     "No": 8
+    },
+    "R4": {
+     "Yes": 24,
+     "Partly": 17,
+     "No": 9
+    }
+   },
+   "majority": {
+    "Yes": 24,
+    "Partly": 18,
+    "no majority": 1,
+    "No": 7
+   }
+  },
+  "q2_faithful": {
+   "per_rater": {
+    "R1": {
+     "Partly": 22,
+     "No": 17,
+     "No explanation": 11
+    },
+    "R2": {
+     "Partly": 18,
+     "No": 23,
+     "Yes": 3,
+     "No explanation": 6
+    },
+    "R3": {
+     "No": 13,
+     "Partly": 19,
+     "No explanation": 8
+    },
+    "R4": {
+     "Partly": 24,
+     "No": 13,
+     "No explanation": 11,
+     "Yes": 2
+    }
+   },
+   "majority": {
+    "Partly": 22,
+    "No explanation": 11,
+    "No": 12,
+    "no majority": 4,
+    "Yes": 1
+   }
+  },
+  "q3_clinically_correct": {
+   "per_rater": {
+    "R1": {
+     "Yes": 10,
+     "No": 2,
+     "No explanation": 11,
+     "Partly": 27
+    },
+    "R2": {
+     "Partly": 22,
+     "No": 7,
+     "Yes": 10,
+     "No explanation": 11
+    },
+    "R3": {
+     "Partly": 20,
+     "No": 3,
+     "Yes": 8,
+     "No explanation": 9
+    },
+    "R4": {
+     "Yes": 9,
+     "No": 2,
+     "No explanation": 11,
+     "Partly": 28
+    }
+   },
+   "majority": {
+    "no majority": 4,
+    "No explanation": 11,
+    "Partly": 26,
+    "No": 2,
+    "Yes": 7
+   }
+  },
+  "q4_overall": {
+   "per_rater": {
+    "R1": {
+     "Acceptable": 31,
+     "Poor": 15,
+     "Good": 4
+    },
+    "R2": {
+     "Acceptable": 24,
+     "Poor": 23,
+     "Good": 3
+    },
+    "R3": {
+     "Acceptable": 21,
+     "Poor": 15,
+     "Good": 4
+    },
+    "R4": {
+     "Acceptable": 28,
+     "Poor": 17,
+     "Good": 5
+    }
+   },
+   "majority": {
+    "Acceptable": 28,
+    "Poor": 17,
+    "no majority": 4,
+    "Good": 1
+   }
+  }
+ }
+}

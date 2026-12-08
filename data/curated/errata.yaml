@@ -1,0 +1,21 @@
+# Corrections to the SARIT e-text, applied at build time to the display text of a passage.
+# The e-text itself stays unchanged in Passage.text_etext; each applied entry is listed in
+# Passage.corrections. Source: clinical lead's text review (tab 8 of the review workbook,
+# 6 Dec 2026), each reading checked against printed editions. The build fails if a `find`
+# string is not present, so an entry can never silently stop applying.
+version: errata-2026.12.09.1
+source: "Clinical lead's text review, 6 Dec 2026"
+entries:
+  - {passage: Ca.6.15.3, find: "'gnyaḥ", replace: "'gnayaḥ", type: typo}
+  - {passage: Ca.1.25.32, find: "hitāhiānām", replace: "hitāhitānām", type: typo}
+  - {passage: Ca.1.13.65, find: "krūrakroṣṭhastu", replace: "krūrakoṣṭhastu", type: typo}
+  - {passage: Ca.1.21.41, find: "divāsvapnā severan", replace: "divāsvapnaṃ severan", type: standard reading}
+  - {passage: Ca.1.21.45, find: "dūṣīviṣārtāśc adivā", replace: "dūṣīviṣārtāśca divā", type: word split}
+  - {passage: Ca.1.21.43, find: "cātisaṃkṣipādivāsvapnaḥ", replace: "cātisaṃkṣepāddivāsvapnaḥ", type: typo}
+  - {passage: Ca.3.5.4, find: "sarvagatarvāt", replace: "sarvagatatvāt", type: typo}
+  - {passage: Ca.3.5.8, find: "niśeṣavijñānaṃ", replace: "viśeṣavijñānaṃ", type: typo}
+  - {passage: Ca.3.5.8, find: "midovahānāṃ", replace: "medovahānāṃ", type: typo}
+  - {passage: Ca.3.5.8, find: "lomaharśaṃ", replace: "lomaharṣaṃ", type: typo}
+  - {passage: Ca.3.8.98, find: "śīghratvācchrīghra", replace: "śīghratvācchīghra", type: typo}
+  - {passage: Ca.3.8.98, find: "jihvāśriraḥ", replace: "jihvāśiraḥ", type: typo}
+  - {passage: Ca.3.8.96, find: "staimityādaśīdhrā", replace: "staimityādaśīghrā", type: typo}
