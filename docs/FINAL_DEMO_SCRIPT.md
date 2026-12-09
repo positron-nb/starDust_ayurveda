@@ -13,7 +13,7 @@ This supersedes `DEMO_SCRIPT.md` (kept only for the judge Q&A table).
 | Fallback A | second terminal ready: `PRAMAAN_LLM_MODE=fixture` | amber **FIXTURE REPLAY — NOT live** banner |
 | Fallback B | screen recording of this exact script (record the day before) | file on desktop |
 | Display | browser zoom 110 %, notifications off, Wi-Fi not required | — |
-Stable inputs are the six Workspace example buttons (A-en, A-hi, B, D1, D2, E) and the Study tab topics; fixture replay covers A-en, A-hi, B (unknown/present/absent), D1, D2.
+Stable inputs are the six Workspace example buttons (A-en, A-hi, B, D1, D2, E), the Study tab topics and the four Saṃprāpti maps; fixture replay covers A-en, A-hi, B (unknown/present/absent), D1, D2.
 
 ## Script
 | Time | Screen | Action | Say (≈) | Expected on screen |
@@ -24,6 +24,7 @@ Stable inputs are the six Workspace example buttons (A-en, A-hi, B, D1, D2, E) a
 | 1:30–2:05 | Integrity Lab | Experiment **retract passage** on the demo-A run → Run | "On a disposable copy we delete the supporting verse. Same validator: the claim fails and the cached answer is invalidated. The real corpus is untouched." | before pass/yes → after **fail/no**; `cached result still valid = false`; main corpus modified false |
 | 2:05–2:35 | Workspace | **B · Ashwagandha** → run (pregnancy *unknown*) → toggle Pregnancy **present** → Re-run; then **E · Urgent input** | "Unknown is not 'no' — it asks. With pregnancy present, an NCCIH-sourced rule withholds use. Emergency wording switches to urgent care and the model is never called." | R-PREG-ASHWA-002 → R-PREG-ASHWA-001 with scope; E: red Urgent-care panel |
 | 2:35–3:00 | Study (BAMS) | **I Prof → Kriya Sharira**, language **मराठी**, topic **Srotas → Ask PRAMAAN** | "For BAMS students the same engine follows the NCISM syllabus: year, subject, course outcomes, the chapters to read and our clinical lead's practice questions, in English, Hindi or Marathi. Every number is from a logged run: 93/93 displayed citations intact, 0 forged citations accepted, and her 60 safety cases in three languages all pass." | Workspace opens with "स्रोतस म्हणजे काय?"; E1 = Caraka Vimānasthāna 5.3 (definition first) |
+| 3:00–3:40 (if the slot allows) | Saṃprāpti | **Prameha** → point at the four ghaṭaka boxes → click process **step 7** → the verse panel highlights *mukhānyāsādya pratirudhyate* in Caraka Ni 4.8 → **Ask PRAMAAN** | "For the jury from AIIA and NCISM: the saṃprāpti of prameha, step by step, in Caraka's words. Every box quotes the Sanskrit words that support it, and the server refuses a quote that is not in the verse. Ask PRAMAAN, and AyurParam explains the same verses the map is built from." | Workspace opens with "What is the samprapti of prameha?"; E1 = Caraka Nidānasthāna 4.8 (checked live 9 Dec) |
 Closing line: **"PRAMAAN does not ask practitioners to trust an AI-generated answer. It enables them to inspect the evidence, challenge the claim and retain control over clinical interpretation."**
 
 ## Most dangerous failure points (found by inspecting the running code, 2026-11-09)
@@ -51,6 +52,8 @@ Never present fixture replay or the recording as live inference.
 
 ## Judge Q&A
 See `DEMO_SCRIPT.md` → "Likely judge questions". Current numbers (9 Dec, `docs/submission/TECHNICAL_CLINICAL_REPORT.pdf`):
-Hit@5 35/60 on the 120-case suite with live AyurParam; on the clinical lead's locked question bank (exact verse in the
-first five) 37/80 English, 30/80 Hindi, 30/80 Marathi; her verse-order reference: one of her verses in the first three
-for 40/50; her 60 safety cases (EN/HI/MR) all pass. The study map covers the 20 NCISM BAMS subjects.
+Hit@5 35/60 on the 120-case suite with live AyurParam (run on the corpus before the Nidāna chapters were added); on the
+clinical lead's locked question bank (exact verse in the first five) 37/80 English, 29/80 Hindi, 30/80 Marathi; her
+verse-order reference: one of her verses in the first three for 39/50; her 60 safety cases (EN/HI/MR) all pass. The study
+map covers the 20 NCISM BAMS subjects; the Saṃprāpti maps cover Jvara, Raktapitta, Prameha and Kuṣṭha (draft, awaiting
+the clinical lead's review).

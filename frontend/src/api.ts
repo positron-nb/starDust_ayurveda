@@ -1,4 +1,4 @@
-import type { CaseFact, Curriculum, Health, RunResult } from "./types";
+import type { CaseFact, Curriculum, Health, RunResult, Samprapti } from "./types";
 
 async function j<T>(r: Response): Promise<T> {
   if (r.status === 401) { window.dispatchEvent(new Event("pramaan-auth-required")); }
@@ -36,6 +36,7 @@ export const api = {
   allRuns: () => fetch(`/api/runs?limit=100`).then(j<any[]>),
   passage: (id: string) => fetch(`/api/passages/${encodeURIComponent(id)}?context=2`).then(j<any>),
   curriculum: () => fetch("/api/curriculum").then(j<Curriculum>),
+  samprapti: () => fetch("/api/samprapti").then(j<Samprapti>),
   chapters: () => fetch("/api/chapters").then(j<any[]>),
   chapter: (key: string) => fetch(`/api/chapters/${encodeURIComponent(key)}`).then(j<any[]>),
   search: (q: string) => fetch(`/api/search?q=${encodeURIComponent(q)}`).then(j<any>),

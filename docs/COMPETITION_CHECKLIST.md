@@ -37,6 +37,7 @@ Source: the competition brief PDF supplied by the team (5 pages). Re-check the o
   measures how often AyurParam adds unsupported content; that is mitigation, not elimination.
 - Suśruta Saṃhitā: indexed (with Caraka, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha).
 - Anupāna and seasonal restrictions: 15 verse-cited classical rules (`data/curated/classical_rules.yaml`), reviewed by the clinical lead.
+- Saṃprāpti (brief: "clinical validity of Samprapti or Dravya references"): Saṃprāpti maps for Jvara, Raktapitta, Prameha and Kuṣṭha from Caraka Nidānasthāna, every item quote-checked against its verse (draft, 9 Dec).
 - "Multiple Indian languages": questions in English, Hindi and Marathi; answers in English or Hindi; Sanskrit shown as source text.
 - Clinical validity: clinical lead reviewed the safety rules, definition verses and 20 safety cases (60/60 pass); 50 live
   answers rated by her and by four anonymised external experts (technical-clinical report §7).
@@ -45,4 +46,6 @@ Source: the competition brief PDF supplied by the team (5 pages). Re-check the o
 - ☐ Expert-panel agreement statistics (kappa) added to the report once the clinical lead confirms the rating procedure.
 - ☐ Rasaśāstra evam Bhaiṣajyakalpanā syllabus for the study map.
 - ☐ Expert re-rating of the 9 Dec answers.
+- ☐ Clinical lead's review of the four Saṃprāpti maps (`data/curated/samprapti.yaml`; then set `status: reviewed`).
+- ☐ Full live-AyurParam evaluation re-run on the current corpus (`corpus-8cf8c8d89e44e810`, with the Nidāna chapters).
 - ☐ Demo rehearsal per `docs/FINAL_DEMO_SCRIPT.md`; offline replay fixtures recorded.

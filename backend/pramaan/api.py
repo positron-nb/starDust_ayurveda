@@ -30,6 +30,7 @@ from .lab import EXPERIMENTS, Lab
 from .ledger import revalidate_claims
 from .llm import make_adapter
 from .pipeline import Engine, now_iso
+from .samprapti import SAMPRAPTI_FILE, load_samprapti
 from .retrieval import Retriever
 from .safety import extract_facts, load_policy, load_safety_statements
 from .schemas import QueryRequest, ReviewAction, RunResult
@@ -376,6 +377,19 @@ def curriculum():
     if _curriculum.get("corpus") != s["store"].corpus_version():
         _curriculum.update(corpus=s["store"].corpus_version(), data=load_curriculum(s["store"]))
     return _curriculum["data"]
+
+
+_samprapti: dict = {}
+
+
+@app.get("/api/samprapti")
+def samprapti():
+    """Saṃprāpti maps; every item is checked against its cited verses when loaded (cached per corpus and file)."""
+    s = S()
+    key = (s["store"].corpus_version(), (settings.data_dir / "curated" / SAMPRAPTI_FILE).stat().st_mtime)
+    if _samprapti.get("key") != key:
+        _samprapti.update(key=key, data=load_samprapti(s["store"]))
+    return _samprapti["data"]
 
 
 @app.get("/api/search")

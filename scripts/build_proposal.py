@@ -76,7 +76,18 @@ def load_numbers() -> dict[str, str]:
         "RULES": str(len(yaml.safe_load((ROOT / "data" / "rules" / "safety_rules.yaml").read_text(encoding="utf-8"))["rules"])),
         "CLASSICAL": str(len(yaml.safe_load((ROOT / "data" / "curated" / "classical_rules.yaml").read_text(encoding="utf-8"))["rules"])),
         "ERRATA": str(len(yaml.safe_load((ROOT / "data" / "curated" / "errata.yaml").read_text(encoding="utf-8"))["entries"])),
+        **samprapti_counts(),
     }
+
+
+def samprapti_counts() -> dict:
+    """Items and distinct verses of the Saṃprāpti maps (data/curated/samprapti.yaml)."""
+    d = yaml.safe_load((ROOT / "data" / "curated" / "samprapti.yaml").read_text(encoding="utf-8"))
+    items = list(d.get("framework", []))
+    for dz in d["diseases"]:
+        items += [it for st in dz["stages"].values() for it in st] + list(dz.get("compare", []))
+    return {"SAMP_DISEASES": str(len(d["diseases"])), "SAMP_ITEMS": str(len(items)),
+            "SAMP_VERSES": str(len({v for it in items for v in it["verses"]}))}
 
 
 # generic placeholders: {{source.metric|format}}, e.g. {{full.hit_at_5|frac}}, {{raw.latency_p50_ms|s}}, {{ret.@date}}

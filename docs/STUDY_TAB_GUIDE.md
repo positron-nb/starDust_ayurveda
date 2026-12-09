@@ -1,6 +1,6 @@
-# Study (BAMS) tab — testers ke liye guide (9 Dec 2026)
+# Study (BAMS) aur Saṃprāpti tabs — testers ke liye guide (9 Dec 2026)
 
-Yeh [PRAMAAN_Project_Guide.pdf](PRAMAAN_Project_Guide.pdf) ka add-on hai. Naya **Study (BAMS)** tab NCISM BAMS syllabus ke hisaab se padhai ka raasta deta hai.
+Yeh [PRAMAAN_Project_Guide.pdf](PRAMAAN_Project_Guide.pdf) ka add-on hai. Naya **Study (BAMS)** tab NCISM BAMS syllabus ke hisaab se padhai ka raasta deta hai, aur **Saṃprāpti** tab char rogon ki saṃprāpti verse ke saath dikhata hai.
 
 ## Kaise use karein
 1. Upar **Study (BAMS)** tab kholo.
@@ -12,6 +12,18 @@ Yeh [PRAMAAN_Project_Guide.pdf](PRAMAAN_Project_Guide.pdf) ka add-on hai. Naya *
    - **Topics** — har topic ka ek ready sawaal. **Ask PRAMAAN** dabao to Workspace me wahi sawaal chal jaata hai.
    - **Practice questions** — clinical lead ke question bank se. "Show reference verses" se sahi verses dekh sakte ho.
 5. **Language** box me English / हिन्दी / मराठी chuno. Sawaal usi bhasha me dikhenge aur poochhe jaayenge (Marathi sawaal Devanagari mode me chalte hain; jawab English ya Hindi me aata hai). Verses hamesha Sanskrit me rehte hain.
+
+## Saṃprāpti tab (naya, 9 Dec)
+Char rogon ki saṃprāpti, Caraka Nidānasthāna ke shabdon me: **Jvara** (Ni 1), **Raktapitta** (Ni 2), **Prameha** (Ni 4), **Kuṣṭha** (Ni 5), saath me Aṣṭāṅga Hṛdaya Nidāna ke parallel verses.
+1. Upar **Saṃprāpti** tab kholo, left me rog chuno.
+2. **Saṃprāpti ghaṭaka** boxes: 1 Nidāna → 2 Doṣa → 3 Dūṣya → 4 Srotas → rog.
+3. **Saṃprāpti (how it forms)**: rog kaise banta hai, step by step (jaise Prameha: kapha prakopa → shithil sharir me phailna → meda se milna → kleda-māṃsa → kleda ka mūtra banna → mūtravaha srotas ke mukh band).
+4. Neeche **pūrvarūpa, rūpa, upadrava, sādhyāsādhyatā** aur usi adhyay ka chikitsā-sūtra.
+5. Kisi bhi item pe click karo to **Verse evidence** me uska verse khulta hai. Jo Sanskrit shabd item ko support karte hain woh highlight hote hain; server load karte waqt check karta hai ki ye shabd sach me us verse me hain. "Open in reader" se poora chapter.
+6. **Ask PRAMAAN** se wahi sawaal (EN / हिन्दी / मराठी) Workspace me chalta hai, aur map wale verses sabse pehle aate hain (jaise prameha → Ca Ni 4.8).
+7. Left me **How to read a saṃprāpti**: nidāna-pañcaka (Ca Ni 1.6–1.11) aur Ni 4.4 ka niyam.
+
+Yeh maps abhi **Draft** hain: team ne Sanskrit text se likhe hain, clinical lead ka review baaki hai. Koi step, translation ya verse galat lage to rog + item + sahi verse team ko bhejo.
 
 ## Source Explorer me naya
 - **IAST / देवनागरी** toggle chapter reader ke upar.

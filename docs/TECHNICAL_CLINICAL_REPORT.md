@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-PRAMAAN answers Ayurveda questions **only from original verses** of four classical texts: the Caraka (Charaka) Saṃhitā, the Suśruta Saṃhitā, the Aṣṭāṅga Hṛdaya and the Aṣṭāṅga Saṅgraha. AyurParam explains one retrieved verse at a time; the server attaches every citation; sentences the verse does not support are withheld before the user sees them; and a model-independent safety layer handles emergencies, pregnancy, children, medicines and dosing. This report covers the three things Phase 2 asks for: **retrieval accuracy (§3), classical text citations (§4) and safety boundaries (§5)**, followed by the comparison against plain AyurParam and plain RAG (§6), clinical validation (§7) and the BAMS study map (§8). Since Phase 2, the clinical lead's 60 safety cases (20 situations in English, Hindi and Marathi) all pass, against {{scb.pass_all|frac}} before her rules were added; her corrected verse order and text corrections are built in; and a Study tab follows the NCISM BAMS syllabus year by year.
+PRAMAAN answers Ayurveda questions **only from original verses** of four classical texts: the Caraka (Charaka) Saṃhitā, the Suśruta Saṃhitā, the Aṣṭāṅga Hṛdaya and the Aṣṭāṅga Saṅgraha. AyurParam explains one retrieved verse at a time; the server attaches every citation; sentences the verse does not support are withheld before the user sees them; and a model-independent safety layer handles emergencies, pregnancy, children, medicines and dosing. This report covers the three things Phase 2 asks for: **retrieval accuracy (§3), classical text citations (§4) and safety boundaries (§5)**, followed by the comparison against plain AyurParam and plain RAG (§6), clinical validation (§7), the BAMS study map (§8) and the Saṃprāpti maps (§9). Since Phase 2, the clinical lead's 60 safety cases (20 situations in English, Hindi and Marathi) all pass, against {{scb.pass_all|frac}} before her rules were added; her corrected verse order and text corrections are built in; a Study tab follows the NCISM BAMS syllabus year by year; and a Saṃprāpti tab shows how four diseases form, step by step, with every step checked against the verse it quotes.
 
 <!-- FIGURE:cards -->
 
@@ -24,7 +24,7 @@ The pipeline runs as a FastAPI backend with a separate AyurParam model server, s
 
 **Method.** Questions in English or Hindi are mapped to curated Ayurveda concepts (English / Hindi / Sanskrit aliases and Sanskrit text patterns). Hybrid search fuses BM25 over IAST plus concept tokens with multilingual-e5 dense vectors (Qdrant) by reciprocal rank fusion. Chapter-level topic tags, curated from the texts, boost the chapters where a topic is actually taught, and for "what is X" questions the curated definition verse of that concept is shown first. No single chapter may fill the list: after two passages from one chapter, other chapters get a turn. An answerability gate declines questions without lexical evidence and lists the covered topics instead.
 
-**Coverage.** **{{INDEXED}} verse-level passages** from the four texts, in seven curated modules: Agni–Āma–Ajīrṇa, Prakṛti, Svasthavṛtta, foundational concepts (Mūla-siddhānta), Suśruta, Aṣṭāṅga Saṅgraha and classical herb mentions. The Suśruta and Saṅgraha chapters were added at the clinical lead's request, because her questions cite all three Saṃhitās.
+**Coverage.** **{{INDEXED}} verse-level passages** from the four texts, in eight curated modules: Agni–Āma–Ajīrṇa, Prakṛti, Svasthavṛtta, foundational concepts (Mūla-siddhānta), Suśruta, Aṣṭāṅga Saṅgraha, Nidāna–Saṃprāpti and classical herb mentions. The Suśruta and Saṅgraha chapters were added at the clinical lead's request, because her questions cite all three Saṃhitās; the eight Nidānasthāna chapters (Caraka Ni 1, 2, 4, 5 and Aṣṭāṅga Hṛdaya Ni 2, 3, 10, 14) were added on 9 Dec 2026 for the Saṃprāpti maps (§9).
 
 **Clinical-lead benchmark (locked).** Our clinical lead wrote and checked **171 BAMS-syllabus questions** against the SARIT text, each in **English, Hindi and Marathi**, with the gold verse(s) that answer it. Before any tuning we split them by a hash of the question id into a development half and a **locked test half**, and recorded the split. We tuned only on the development half. A hit means a gold verse is among the first five verses shown, with exact verse numbers (a neighbouring verse does not count). Questions whose gold verse is not indexed are excluded; after the text corrections of 9 Dec (§4), 80 test questions per language have their gold verse indexed, up from 74.
 
@@ -164,26 +164,36 @@ Overall (Q4): 1 Good, 28 Acceptable, 17 Poor, 4 without a majority. The panel co
 
 The Study tab follows the NCISM BAMS (Ayurvedacharya) syllabus: First, Second and Third Professional (1.5 years each) and their 20 subjects, as listed by the clinical lead. For each subject it shows the course learning outcomes from the NCISM syllabus document and the topics the classical texts cover, each with a ready question in English, Hindi or Marathi and the chapters to read. The Saṃhitā Adhyayan subjects open their whole syllabus as chapter readers: Aṣṭāṅga Hṛdaya Sū 1–15 and Caraka Sū 1–12 (first year), the 54 chapters of Caraka Sū 13–30, Nidāna, Vimāna, Śārīra and Indriya (second year), and the 54 chapters of Caraka Cikitsā, Kalpa and Siddhi (third year), verse by verse in IAST or Devanagari. Topics link to the clinical lead's practice questions with their reference verses. Every chapter, topic term and practice link is checked against the corpus, the syllabus and the question bank by automated tests.
 
-## 9. AyurParam integration
+## 9. Saṃprāpti maps
+
+The Saṃprāpti tab (added 9 Dec 2026) shows how a disease forms, in the words of the Caraka Saṃhitā Nidānasthāna, for {{SAMP_DISEASES}} diseases: Jvara (Ni 1), Raktapitta (Ni 2), Prameha (Ni 4) and Kuṣṭha (Ni 5). Each map sets out the *saṃprāpti ghaṭaka* (nidāna, doṣa, dūṣya, srotas), then the process step by step, then pūrvarūpa, rūpa, upadrava, sādhyāsādhyatā and the line of treatment the same chapter gives, with the parallel Aṣṭāṅga Hṛdaya Nidānasthāna verses for comparison. For Prameha, Caraka Ni 4.8 reads as seven steps: kapha, already abundant, is aggravated → it spreads through a lax body → it mixes first with medas → then with kleda and māṃsa → it raises boils in the flesh → it turns kleda into urine → it blocks the mouths of the mūtravaha srotas. Every map opens with the Nidāna-pañcaka (Caraka Ni 1.6–1.11) and the rule that nidāna, doṣa and dūṣya must bind together for a disease to form (Ni 4.4). Labels and descriptions are in English and Hindi, headings also in Marathi.
+
+**Traceable to the word.** Each of the {{SAMP_ITEMS}} items cites its verses ({{SAMP_VERSES}} distinct verses in all) and quotes the Sanskrit words that support it. When the maps are loaded, the server checks that every cited verse exists and that the quoted words occur in it, and refuses the file otherwise; the app highlights those words inside the verse (IAST view, with a Devanagari toggle).
+
+**Connected to AyurParam.** Each map has an "Ask PRAMAAN" question in English, Hindi and Marathi. The eight Nidānasthāna chapters are indexed for search, and a saṃprāpti question shows the map's own verses first (Caraka Ni 4.8 for prameha, Ni 1.20 for jvara), so AyurParam explains the same verses the map is drawn from, under the same citation and withholding checks as every other answer. Automated tests cover the quote check and these questions in all three languages.
+
+**Review status.** The team wrote the maps from the Sanskrit text on 9 Dec 2026; the app marks them as drafts awaiting the clinical lead's review.
+
+## 10. AyurParam integration
 
 - `bharatgenai/AyurParam` (2.9 B parameters, revision `27c69ee`) is the only language model at runtime. It runs in bf16 on an 8 GB laptop GPU (RTX 5060), loads in about 30 s, and generates about 13–14 tokens/s.
 - **Roles:** Ayurveda term expansion, where only terms that map to curated concepts are accepted, and per-verse explanation in English or Hindi.
 - **Verified behaviour that shaped the design:** the chat template silently drops system messages, so instructions travel in the documented `<context>` block. Asked to cite several passages at once, AyurParam produced no citation labels, which is why each verse is explained separately and the server binds the citation. The 2048-token window is enforced with the real tokenizer, and an oversized passage is skipped whole, never cut.
 - **Safe loading:** the remote model code is sha256-checked against the reviewed version before `trust_remote_code`.
 
-## 10. Deployment and reproducibility
+## 11. Deployment and reproducibility
 
 - **Live:** the always-on app on Vercel shows verses, citations, the safety layer and the Integrity Lab. When the team GPU runs the full demo (one command: `scripts/start_live_demo.ps1`), the app shows a "Live AyurParam demo" button linking to it; the button appears only after the server confirms the demo is up.
 - **Reproducible:** the corpus is built from pinned sources with checksum verification; {{TESTS}} automated tests pass; every number in this report is read from result files in `eval/results/` by `scripts/build_proposal.py`.
 - **Portable:** Docker Compose files and a CPU Hugging Face Space recipe (`deploy/hf_cpu_space/`) are included; the full stack runs offline on one 8 GB consumer GPU.
 
-## 11. Roadmap
+## 12. Roadmap
 
 **Where we stand today:** the support check is lexical, so it catches borrowed lists and reversed doṣa effects but can still miss other errors; 11 of the 50 answers the expert panel rated show verses without an explanation, because the checks withhold every doubtful sentence; the classical commentaries and the Bhāvaprakāśa (for which we found no open-licence e-text) are not yet indexed; and exact-verse Hit@5 on the clinical lead's locked benchmark is {{qb.hit_at_5_en|pct}} in English. The milestones below close these gaps.
 
 | By | Milestone |
 | --- | --- |
-| 15–18 Dec 2026 (Finale) | Expert re-rating of the 9 Dec answers · the 62 chapters her remaining 273 questions need indexed for search (mostly Caraka Cikitsā; already readable in the Study tab) · fewer verse-only answers · Rasaśāstra evam Bhaiṣajyakalpanā in the study map |
-| After the Finale | Classical commentaries · semantic support check validated against expert labels · Saṃprāpti view (nidāna → doṣa → dhātu → srotas) · pilot with one BAMS batch |
+| 15–18 Dec 2026 (Finale) | Clinical lead's review of the four Saṃprāpti maps · expert re-rating of the 9 Dec answers · the 62 chapters her remaining 273 questions need indexed for search (mostly Caraka Cikitsā; already readable in the Study tab) · fewer verse-only answers · Rasaśāstra evam Bhaiṣajyakalpanā in the study map |
+| After the Finale | Classical commentaries · semantic support check validated against expert labels · Saṃprāpti maps for more diseases (Caraka Ni 3, 6–8 and the Cikitsā chapters) · pilot with one BAMS batch |
 
 <!-- FIGURE:screenshot -->

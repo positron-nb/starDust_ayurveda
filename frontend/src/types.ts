@@ -47,4 +47,15 @@ export interface PracticeQuestion { qid: string; q: Record<string, string>; refe
 export interface ChapterRef { key: string; name: string; first: string }
 export interface StudyTopic { title: string; query: Record<string, string>; chapters: ChapterRef[]; practice: PracticeQuestion[] }
 export interface StudySubject { code: string; name: string; syllabus: string | null; outcomes: string[]; readings: { title: string; chapters: ChapterRef[] }[]; topics: StudyTopic[] }
+export interface SampraptiItem { en: string; hi: string; verses: string[]; q: string; q_verse: string }
+export interface SampraptiVerse { id: string; label: string; text_iast: string; text_deva: string }
+export interface SampraptiDisease {
+  id: string; name: { iast: string; en: string; hi: string; mr: string }; summary: { en: string; hi: string };
+  ask: { en: string; hi: string; mr: string }; chapter: ChapterRef | null; stages: Record<string, SampraptiItem[]>; compare: SampraptiItem[];
+}
+export interface Samprapti {
+  version: string; status: string; status_note: { en: string; hi: string };
+  stages: { id: string; en: string; hi: string; mr: string }[]; framework: SampraptiItem[];
+  diseases: SampraptiDisease[]; verses: Record<string, SampraptiVerse>;
+}
 export interface Curriculum { version: string; years: { id: number; name: string; duration: string; subjects: StudySubject[] }[] }

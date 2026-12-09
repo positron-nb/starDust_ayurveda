@@ -1,0 +1,441 @@
+# Saṃprāpti (pathogenesis) maps: how a disease forms, step by step, from the Caraka Saṃhitā Nidānasthāna,
+# with the parallel Aṣṭāṅga Hṛdaya Nidānasthāna verses for comparison.
+#
+# Every item cites verse ids from the SARIT e-text used by PRAMAAN. `q` is a short IAST phrase that must
+# occur in at least one cited verse: the loader refuses the file otherwise, and the app highlights it, so a
+# reader can see exactly which words of the verse support the item.
+#
+# Written by the team from the Sanskrit text on 9 Dec 2026. Status stays "draft" until the clinical lead
+# reviews it; the app shows that status on every map. These are classical statements for study, not advice.
+version: samprapti-2026.12.09.1
+status: draft
+status_note:
+  en: "Written by the team from the Caraka Saṃhitā text; awaiting the clinical lead's review."
+  hi: "टीम ने चरक संहिता के पाठ से लिखा; क्लिनिकल लीड की समीक्षा बाकी है।"
+
+stages:
+  - {id: nidana,    en: "Nidāna (causes)",              hi: "निदान (कारण)",           mr: "निदान (कारणे)"}
+  - {id: dosha,     en: "Doṣa",                         hi: "दोष",                    mr: "दोष"}
+  - {id: dushya,    en: "Dūṣya (tissues affected)",     hi: "दूष्य (दूषित धातु)",      mr: "दूष्य (दूषित धातू)"}
+  - {id: srotas,    en: "Srotas (channels)",            hi: "स्रोतस",                 mr: "स्रोतस"}
+  - {id: process,   en: "Saṃprāpti (how it forms)",     hi: "संप्राप्ति (रोग कैसे बनता है)", mr: "संप्राप्ती (रोग कसा तयार होतो)"}
+  - {id: purvarupa, en: "Pūrvarūpa (warning signs)",    hi: "पूर्वरूप",               mr: "पूर्वरूप"}
+  - {id: rupa,      en: "Rūpa (signs and types)",       hi: "रूप (लक्षण और भेद)",       mr: "रूप (लक्षणे व प्रकार)"}
+  - {id: upadrava,  en: "Upadrava (complications)",     hi: "उपद्रव",                 mr: "उपद्रव"}
+  - {id: sadhyata,  en: "Sādhyāsādhyatā (prognosis)",   hi: "साध्यासाध्यता",           mr: "साध्यासाध्यता"}
+  - {id: chikitsa,  en: "Line of treatment in the same chapter", hi: "उसी अध्याय में चिकित्सा-सूत्र", mr: "त्याच अध्यायातील चिकित्सा-सूत्र"}
+
+# Nidāna-pañcaka: the five ways a disease is known (Caraka Nidānasthāna 1), and the rule that decides
+# whether nidāna, doṣa and dūṣya produce a disease at all (Nidānasthāna 4).
+framework:
+  - en: "A disease is known through nidāna, pūrvarūpa, liṅga (rūpa), upaśaya and saṃprāpti."
+    hi: "रोग का ज्ञान निदान, पूर्वरूप, लिंग (रूप), उपशय और संप्राप्ति से होता है।"
+    verses: [Ca.2.1.6]
+    q: "nidānapūrvarūpaliṅgopaśayasaṃprāptitaḥ"
+  - en: "Pūrvarūpa: the signs before the disease appears."
+    hi: "पूर्वरूप: रोग प्रकट होने से पहले के लक्षण।"
+    verses: [Ca.2.1.8]
+    q: "prāgutpatti lakṣaṇaṃ"
+  - en: "Liṅga (rūpa): the signs once the disease has appeared."
+    hi: "लिंग (रूप): रोग प्रकट होने के बाद के लक्षण।"
+    verses: [Ca.2.1.9]
+    q: "prādurbhūtalakṣaṇaṃ"
+  - en: "Upaśaya: relief from medicines, food and conduct that act against the cause or the disease."
+    hi: "उपशय: कारण या रोग के विपरीत काम करने वाले औषध, आहार, विहार से सुख।"
+    verses: [Ca.2.1.10]
+    q: "sukhānubandhaḥ"
+  - en: "Saṃprāpti = jāti = āgati: the way the disease comes into being."
+    hi: "संप्राप्ति = जाति = आगति: रोग के उत्पन्न होने का मार्ग।"
+    verses: [Ca.2.1.11]
+    q: "saṃprāptirjatirāgatir"
+  - en: "Nidāna, doṣa and dūṣya decide the disease: if they do not bind together, or are weak, the disease does not form, forms late, or stays mild."
+    hi: "निदान, दोष और दूष्य रोग तय करते हैं: यदि ये आपस में न जुड़ें या कमज़ोर हों, तो रोग नहीं बनता, देर से बनता है, या हल्का रहता है।"
+    verses: [Ca.2.4.4]
+    q: "nidānadoṣadūṣyaviśeṣebhyo"
+
+diseases:
+  - id: jvara
+    name: {iast: "Jvara", en: "Jvara (fever)", hi: "ज्वर", mr: "ज्वर"}
+    chapter: Ca.2.1
+    summary:
+      en: "The aggravated doṣa enters the āmāśaya, follows rasa, blocks the rasa- and sveda-carrying channels and pushes the digestive heat out of its seat into the whole body."
+      hi: "कुपित दोष आमाशय में प्रवेश कर रस धातु का अनुसरण करता है, रस और स्वेद वाहक स्रोतों को रोकता है, और पाचक ऊष्मा को उसके स्थान से निकालकर पूरे शरीर में फैला देता है।"
+    ask:
+      en: "What is the samprapti of jvara?"
+      hi: "ज्वर की संप्राप्ति क्या है?"
+      mr: "ज्वराची संप्राप्ती काय आहे?"
+    stages:
+      nidana:
+        - en: "Vāta: dry, light, cold food; excess of emesis, purgation and other cleansing; exercise; holding urges; fasting; injury; grief; staying awake."
+          hi: "वात: रूक्ष, लघु, शीत; वमन-विरेचन आदि का अतियोग; व्यायाम; वेग-धारण; अनशन; अभिघात; शोक; जागरण।"
+          verses: [Ca.2.1.19]
+          q: "rūkṣalaghuśīta"
+        - en: "Pitta: hot, sour, salty, alkaline, pungent food; eating before the last meal is digested; strong sun, fire, exertion, anger."
+          hi: "पित्त: उष्ण, अम्ल, लवण, क्षार, कटु; अजीर्ण में भोजन; तीक्ष्ण धूप, अग्नि, श्रम, क्रोध।"
+          verses: [Ca.2.1.22]
+          q: "uṣṇāmlalavaṇakṣārakaṭukājīrṇabhojanebhyo"
+        - en: "Kapha: unctuous, heavy, sweet, slimy, cold food; day sleep; lack of exercise."
+          hi: "कफ: स्निग्ध, गुरु, मधुर, पिच्छिल, शीत; दिवास्वप्न; अव्यायाम।"
+          verses: [Ca.2.1.25]
+          q: "snigdhagurumadhurapicchila"
+        - en: "Āgantu (external): injury, possession, sorcery, curse."
+          hi: "आगन्तु: अभिघात, अभिषंग, अभिचार, अभिशाप।"
+          verses: [Ca.2.1.30]
+          q: "abhighātābhiṣaṅgābhicārābhiśāpebhya"
+      dosha:
+        - en: "Eight kinds: vāta, pitta, kapha, the three pairs, all three together, and āgantu."
+          hi: "आठ प्रकार: वात, पित्त, कफ, तीन द्वन्द्व, त्रिदोष (सन्निपात) और आगन्तु।"
+          verses: [Ca.2.1.17]
+          q: "aṣṭābhyaḥ kāraṇebhyo jvaraḥ"
+      dushya:
+        - en: "Rasa: the first tissue formed from digested food."
+          hi: "रस: पचे हुए आहार से बनने वाली पहली धातु।"
+          verses: [Ca.2.1.20, Ca.2.1.23, Ca.2.1.26]
+          q: "ādyamāhārapariṇāmadhātuṃ rasanāmānam"
+      srotas:
+        - en: "Rasa-vaha and sveda-vaha channels are blocked (so sweating stops)."
+          hi: "रसवह और स्वेदवह स्रोत अवरुद्ध होते हैं (इसलिए पसीना नहीं आता)।"
+          verses: [Ca.2.1.20, Ah.3.2.6]
+          q: "rasasvedavāhāni srotāṃsi pidhāy"
+      process:
+        - en: "The aggravated doṣa enters the āmāśaya."
+          hi: "कुपित दोष आमाशय में प्रवेश करता है।"
+          verses: [Ca.2.1.20]
+          q: "praviśyāmāśayam"
+        - en: "It mixes with the digestive heat (ūṣmā)."
+          hi: "वह पाचक ऊष्मा से मिल जाता है।"
+          verses: [Ca.2.1.20]
+          q: "ūṣmaṇā saha miśrībhūy"
+        - en: "It follows rasa, the first tissue."
+          hi: "वह रस धातु का अनुसरण करता है।"
+          verses: [Ca.2.1.20]
+          q: "rasanāmānamanvavetya"
+        - en: "It blocks the rasa- and sveda-carrying channels."
+          hi: "रस और स्वेद वाहक स्रोतों को रोकता है।"
+          verses: [Ca.2.1.20]
+          q: "srotāṃsi pidhāy"
+        - en: "It weakens agni and drives the heat out of the seat of digestion."
+          hi: "अग्नि को मंद कर ऊष्मा को पक्ति-स्थान से बाहर निकालता है।"
+          verses: [Ca.2.1.20]
+          q: "āgnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya"
+        - en: "Spreading through the whole body, it produces jvara."
+          hi: "पूरे शरीर में फैलकर ज्वर उत्पन्न करता है।"
+          verses: [Ca.2.1.20]
+          q: "kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati"
+      purvarupa:
+        - en: "Bad taste in the mouth, heaviness of the body, no wish for food, watery eyes, much sleep, restlessness, yawning, body ache, weakness."
+          hi: "मुख का विरस होना, शरीर में भारीपन, भोजन की अनिच्छा, आँखों में पानी, अधिक नींद, अरति, जम्हाई, अंगमर्द, दुर्बलता।"
+          verses: [Ca.2.1.33, Ah.3.2.7]
+          q: "mukhavairasyaṃ, gurugātratvam, anannābhilāṣaḥ"
+      rupa:
+        - en: "One fever, whose mark is heat and distress (santāpa)."
+          hi: "ज्वर एक ही है, जिसका लक्षण संताप है।"
+          verses: [Ca.2.1.32]
+          q: "jvarastveka eva saṃtāpalakṣaṇaḥ"
+        - en: "Vātika: irregular onset and remission, uneven temperature, worse at the end of digestion, of the day or of the night."
+          hi: "वातज: विषम आरम्भ और विसर्ग, ऊष्मा की विषमता, पाचन, दिन या रात के अन्त में वृद्धि।"
+          verses: [Ca.2.1.21]
+          q: "viṣamārambhavisargitvam"
+        - en: "Paittika: whole body at once, worse at midday and midnight, bitter mouth, thirst, giddiness, fainting, loose stools."
+          hi: "पित्तज: पूरे शरीर में एक साथ, दोपहर और आधी रात में वृद्धि, मुख कड़वा, तृष्णा, भ्रम, मूर्छा, अतिसार।"
+          verses: [Ca.2.1.24]
+          q: "kaṭukāsyatā"
+        - en: "Kaphaja: worse right after meals and in the morning, heavy body, no appetite, sweet mouth, nausea, much sleep."
+          hi: "कफज: भोजन के तुरंत बाद और सुबह वृद्धि, शरीर भारी, अरुचि, मुख मधुर, हृल्लास, अधिक नींद।"
+          verses: [Ca.2.1.27]
+          q: "gurugātratvam, anannābhilāṣaḥ"
+      chikitsa:
+        - en: "At the first signs: light food or fasting, because jvara arises from the āmāśaya."
+          hi: "पूर्वरूप या ज्वर के आरम्भ में: लघु भोजन या अपतर्पण, क्योंकि ज्वर आमाशय से उत्पन्न होता है।"
+          verses: [Ca.2.1.36]
+          q: "jvarasyāmāśayasamutthatvāt"
+        - en: "In chronic jvara: medicated ghee."
+          hi: "जीर्ण ज्वर में: औषधसिद्ध घृत।"
+          verses: [Ca.2.1.37]
+          q: "jīrṇajvareṣu tu sarveṣveva sarpiṣaḥ pānaṃ"
+    compare:
+      - en: "Aṣṭāṅga Hṛdaya: the doṣas enter the āmāśaya, follow āma, block the channels, push the fire out of its seat and heat the whole body."
+        hi: "अष्टांग हृदय: दोष आमाशय में प्रवेश कर आम का अनुसरण करते हैं, स्रोत रोकते हैं, अग्नि को बाहर निकालकर पूरे शरीर को तपाते हैं।"
+        verses: [Ah.3.2.4, Ah.3.2.5]
+        q: "āmāśayaṃ praviśyāmam anugamya pidhāya ca"
+
+  - id: raktapitta
+    name: {iast: "Raktapitta", en: "Raktapitta (bleeding disorder)", hi: "रक्तपित्त", mr: "रक्तपित्त"}
+    chapter: Ca.2.2
+    summary:
+      en: "Pitta is aggravated and blood exceeds its measure; pitta reaches the mouths of the blood channels that start in the liver and spleen, blocks them and vitiates the blood, which then flows out upward, downward or both."
+      hi: "पित्त कुपित होता है और रक्त अपने प्रमाण से बढ़ जाता है; पित्त यकृत-प्लीहा से निकलने वाले रक्तवाही स्रोतों के मुखों को रोककर रक्त को दूषित करता है, जो ऊपर, नीचे या दोनों मार्गों से निकलता है।"
+    ask:
+      en: "What is the samprapti of raktapitta?"
+      hi: "रक्तपित्त की संप्राप्ति क्या है?"
+      mr: "रक्तपित्ताची संप्राप्ती काय आहे?"
+    stages:
+      nidana:
+        - en: "Grains such as kodrava and uddālaka; very hot and sharp food with niṣpāva, māṣa, kulattha and alkali; curd and sour drinks; pork, buffalo, mutton, fish and beef; mustard, garlic and other pungent greens; wine and sour drinks."
+          hi: "कोद्रव, उद्दालक आदि अन्न; निष्पाव, माष, कुलत्थ, क्षार के साथ अति उष्ण-तीक्ष्ण भोजन; दही और खट्टे पेय; सूअर, भैंस, भेड़, मछली, गाय का मांस; सरसों, लहसुन आदि; मदिरा और अम्ल पेय।"
+          verses: [Ca.2.2.4, Ah.3.3.1]
+          q: "bhṛśoṣṇatīkṣṇamapi cānyadannajātaṃ"
+        - en: "Drinking raw milk in excess when overheated, or milk with incompatible foods."
+          hi: "गर्मी से तपे होने पर बहुत कच्चा दूध पीना, या दूध के साथ विरुद्ध आहार।"
+          verses: [Ca.2.2.4]
+          q: "uṣṇābhitapto vā 'timātramativelaṃ vā''maṃ payaḥ pibati"
+      dosha:
+        - en: "Pitta."
+          hi: "पित्त।"
+          verses: [Ca.2.2.4]
+          q: "pittaṃ prakopamāpadyate"
+      dushya:
+        - en: "Rakta (lohita): it exceeds its own measure and is vitiated; pitta is named after blood because it mixes with it and takes its smell and colour."
+          hi: "रक्त (लोहित): अपने प्रमाण से बढ़कर दूषित होता है; रक्त से मिलकर उसकी गंध और वर्ण लेने से पित्त को रक्तपित्त कहते हैं।"
+          verses: [Ca.2.2.4, Ca.2.2.5]
+          q: "lohitaṃ ca svapramāṇamativartate"
+      srotas:
+        - en: "Lohita-vaha channels arising from the liver and spleen; their mouths are blocked."
+          hi: "यकृत और प्लीहा से निकलने वाले लोहितवह स्रोत; उनके मुख अवरुद्ध होते हैं।"
+          verses: [Ca.2.2.4, Ca.3.5.8, Ah.3.3.4]
+          q: "yakṛtplīhaprabhavāṇāṃ lohitavahānāṃ ca srotasāṃ"
+      process:
+        - en: "Pitta is aggravated."
+          hi: "पित्त कुपित होता है।"
+          verses: [Ca.2.2.4]
+          q: "pittaṃ prakopamāpadyate"
+        - en: "Blood goes beyond its own measure."
+          hi: "रक्त अपने प्रमाण से अधिक हो जाता है।"
+          verses: [Ca.2.2.4]
+          q: "svapramāṇamativartate"
+        - en: "Aggravated pitta spreads through the body."
+          hi: "कुपित पित्त शरीर में फैलता है।"
+          verses: [Ca.2.2.4]
+          q: "pittaṃ prakupitaṃ śarīramanusarpad"
+        - en: "It reaches the mouths of the blood channels from the liver and spleen, heavy with blood, and blocks them."
+          hi: "यकृत-प्लीहा से निकलने वाले रक्तवाही स्रोतों के रक्त से भारी मुखों तक पहुँचकर उन्हें रोकता है।"
+          verses: [Ca.2.2.4]
+          q: "mukhānyāsādya pratirundhyāt"
+        - en: "It vitiates that blood."
+          hi: "उसी रक्त को दूषित करता है।"
+          verses: [Ca.2.2.4]
+          q: "tadeva lohitaṃ dūṣayati"
+      purvarupa:
+        - en: "No wish for food, burning after meals, sour eructation, repeated vomiting, hoarseness, smoke-like feeling from the mouth, metallic or fishy smell of the mouth, red, green or yellow tinge of eyes and excreta, dreams of red, blue or yellow shining things."
+          hi: "भोजन की अनिच्छा, खाने के बाद विदाह, खट्टी डकार, बार-बार उल्टी, स्वरभेद, मुख से धुआँ-सा निकलना, मुख में लोहे या मछली जैसी गंध, आँखों और मलों में लाल-हरा-पीला रंग, स्वप्न में लाल-नीले-पीले चमकीले रूप।"
+          verses: [Ca.2.2.6, Ah.3.3.4, Ah.3.3.5]
+          q: "anannābhilāṣaḥ, bhuktasya vidāhaḥ"
+      rupa:
+        - en: "Bleeding upward (ear, nose, eyes, mouth) when kapha is associated; downward (urinary and anal passages) when vāta is associated; both ways when both are."
+          hi: "कफ के संसर्ग से ऊर्ध्व (कान, नाक, आँख, मुख) से; वात के संसर्ग से अधो (मूत्र-पुरीष मार्ग) से; दोनों के संसर्ग से दोनों मार्गों से रक्तस्राव।"
+          verses: [Ca.2.2.8, Ah.3.3.7]
+          q: "mārgau punarasya dvau ūrdhvaṃ, cādhaśca"
+      upadrava:
+        - en: "Weakness, anorexia, indigestion, breathlessness, cough, fever, diarrhoea, swelling, wasting, pāṇḍu, hoarseness."
+          hi: "दुर्बलता, अरोचक, अविपाक, श्वास, कास, ज्वर, अतिसार, शोथ, शोष, पाण्डु, स्वरभेद।"
+          verses: [Ca.2.2.7]
+          q: "daurbalyārocakāvipākaśvāsakāsajvarātīsāraśophaśoṣapāṇḍurogāḥ"
+      sadhyata:
+        - en: "Upward: curable (treated by purgation). Downward: palliable (treated by emesis). Both ways: incurable."
+          hi: "ऊर्ध्वग: साध्य (विरेचन से)। अधोग: याप्य (वमन से)। उभयग: असाध्य।"
+          verses: [Ca.2.2.9, Ah.3.3.8]
+          q: "yadūrdhvabhāgaṃ tat sādhyaṃ"
+      chikitsa:
+        - en: "It acts fast like a forest fire: treat at once, weighing dose, place and time, with soft, sweet, cold, bitter and astringent foods, external cooling, or emesis and other cleansing."
+          hi: "यह दावाग्नि की तरह शीघ्र फैलता है: मात्रा, देश, काल देखकर तुरंत मृदु, मधुर, शीत, तिक्त, कषाय आहार, बाहरी शीतल उपचार, या वमन आदि से चिकित्सा।"
+          verses: [Ca.2.2.11]
+          q: "dāvāgnerivāpatitasyātyayikasyāśu praśāntyai"
+    compare:
+      - en: "Aṣṭāṅga Hṛdaya: pitta aggravated by pitta-increasing food meets blood; both, alike in form, spread through the body; it starts from the liver and spleen."
+        hi: "अष्टांग हृदय: पित्तवर्धक आहार से कुपित पित्त रक्त से मिलता है; दोनों समान रूप होकर शरीर में फैलते हैं; यह यकृत और प्लीहा से प्रवृत्त होता है।"
+        verses: [Ah.3.3.2, Ah.3.3.4]
+        q: "kupitaṃ pittalaiḥ pittaṃ"
+
+  - id: prameha
+    name: {iast: "Prameha", en: "Prameha (urinary disorders incl. madhumeha)", hi: "प्रमेह", mr: "प्रमेह"}
+    chapter: Ca.2.4
+    summary:
+      en: "Kapha, already abundant, is aggravated and spreads through a lax body; it mixes first with medas, then with body fluid (kleda) and flesh, turns the fluid into urine and blocks the mouths of the urinary channels that start from the groin and bladder."
+      hi: "पहले से अधिक कफ कुपित होकर शिथिल शरीर में फैलता है; पहले मेद से, फिर शरीर के क्लेद और मांस से मिलता है, क्लेद को मूत्र में बदलता है और वंक्षण-बस्ति से निकलने वाले मूत्रवाही स्रोतों के मुख रोकता है।"
+    ask:
+      en: "What is the samprapti of prameha?"
+      hi: "प्रमेह की संप्राप्ति क्या है?"
+      mr: "प्रमेहाची संप्राप्ती काय आहे?"
+    stages:
+      nidana:
+        - en: "Too much new grain and pulses, meat of domestic, marshy and aquatic animals, sesame and flour foods, pāyasa, sugarcane products, milk, new wine, curd, and liquid sweet fresh foods."
+          hi: "अधिक नया अन्न और दालें, ग्राम्य-आनूप-औदक मांस, तिल और पिष्टान्न, पायस, इक्षु-विकार, दूध, नया मद्य, दही और द्रव-मधुर-नवीन आहार।"
+          verses: [Ca.2.4.5, Ah.3.10.2, Ah.3.10.3]
+          q: "kṣīranavamadyamandakadadhidravamadhurataruṇaprāyāṇāṃ"
+        - en: "No cleansing of the body and no exercise; too much sleep, lying and sitting; anything that increases kapha, medas and urine."
+          hi: "शरीर-शुद्धि और व्यायाम न करना; अधिक सोना, लेटना, बैठना; जो कुछ कफ, मेद और मूत्र बढ़ाए।"
+          verses: [Ca.2.4.5]
+          q: "mṛjāvyāyāmavarjanaṃ, svapnaśayanāsanaprasaṅgaḥ"
+        - en: "Pitta types: hot, sour, salty, alkaline and pungent food, eating before digestion, sun, fire, exertion, anger. Vāta types: astringent, pungent, bitter, dry, light, cold food, excess cleansing, fasting, grief, staying awake."
+          hi: "पित्तज: उष्ण, अम्ल, लवण, क्षार, कटु, अजीर्ण में भोजन, धूप, अग्नि, श्रम, क्रोध। वातज: कषाय, कटु, तिक्त, रूक्ष, लघु, शीत, शोधन का अतियोग, अनशन, शोक, जागरण।"
+          verses: [Ca.2.4.24, Ca.2.4.36]
+          q: "kaṣāyakaṭutiktarūkṣalaghuśīta"
+      dosha:
+        - en: "Twenty pramehas from the three doṣas; for the ten kapha types the doṣa is kapha with much liquidity."
+          hi: "तीन दोषों से बीस प्रमेह; दस कफज प्रमेहों में दोष बहुद्रव कफ है।"
+          verses: [Ca.2.4.3, Ca.2.4.6]
+          q: "bahudravaḥ śleṣmā doṣaviśeṣaḥ"
+      dushya:
+        - en: "Medas (abundant and loose), māṃsa, body fluid (kleda), śukra, śoṇita, vasā, majjā, lasīkā, rasa and ojas."
+          hi: "मेद (बहु और अबद्ध), मांस, शरीर-क्लेद, शुक्र, शोणित, वसा, मज्जा, लसीका, रस और ओज।"
+          verses: [Ca.2.4.7, Ah.3.10.4]
+          q: "bahvabaddhaṃ medo māṃsaṃ śarīrajakledaḥ"
+      srotas:
+        - en: "Mūtra-vaha channels, which start from the groin and bladder; their mouths are blocked."
+          hi: "मूत्रवह स्रोत, जो वंक्षण और बस्ति से निकलते हैं; उनके मुख अवरुद्ध होते हैं।"
+          verses: [Ca.2.4.8, Ca.3.5.8]
+          q: "mūtravahānāṃ ca srotasāṃ vaṅkṣaṇabastiprabhavāṇāṃ"
+        - en: "Related channel (Srotovimāna): medo-vaha channels are vitiated by lack of exercise, day sleep, too much fatty food and wine."
+          hi: "सम्बन्धित स्रोत (स्रोतोविमान): अव्यायाम, दिवास्वप्न, अधिक मेद्य आहार और वारुणी से मेदोवह स्रोत दूषित होते हैं।"
+          verses: [Ca.3.5.16]
+          q: "avyāyāmāddivāsvapnānmedyānāṃ cātibhakṣaṇāt"
+      process:
+        - en: "When the three factors meet, kapha is aggravated quickly, because it is already abundant."
+          hi: "तीनों विशेषों के मिलने पर कफ शीघ्र कुपित होता है, क्योंकि वह पहले से अधिक है।"
+          verses: [Ca.2.4.8]
+          q: "kṣipraṃ śleṣmā prakopamāpadyate, prāgatibhūyastvāt"
+        - en: "It spreads quickly through the body, because the body is lax."
+          hi: "शरीर शिथिल होने से वह शीघ्र फैलता है।"
+          verses: [Ca.2.4.8]
+          q: "śarīraśaithilyāt"
+        - en: "It first mixes with medas, which is loose and has qualities like its own."
+          hi: "वह सबसे पहले मेद से मिलता है, जो अबद्ध है और गुणों में उसके समान है।"
+          verses: [Ca.2.4.8]
+          q: "medasaivādito miśrībhāvaṃ gacchati"
+        - en: "Vitiated medas carries it into contact with body fluid (kleda) and flesh, both increased."
+          hi: "दूषित मेद के साथ वह बढ़े हुए शरीर-क्लेद और मांस से मिलता है।"
+          verses: [Ca.2.4.8]
+          q: "śarīrakledamāṃsābhyāṃ saṃsargaṃ gacchati"
+        - en: "In flesh it produces boils such as śarāvikā and kacchapikā."
+          hi: "मांस में शराविका, कच्छपिका आदि पिडकाएँ उत्पन्न करता है।"
+          verses: [Ca.2.4.8]
+          q: "pūtimāṃsapiḍakāḥ śarāvikākacchapikādyāḥ"
+        - en: "It turns the body fluid into urine."
+          hi: "शरीर-क्लेद को मूत्र में बदलता है।"
+          verses: [Ca.2.4.8]
+          q: "mūtratvena pariṇamayati"
+        - en: "It blocks the mouths of the urinary channels, producing prameha; the urine is named after the kapha quality it carries."
+          hi: "मूत्रवाही स्रोतों के मुख रोककर प्रमेह उत्पन्न करता है; मूत्र जिस कफ-गुण से युक्त हो उसी के नाम से प्रमेह कहलाता है।"
+          verses: [Ca.2.4.8, Ca.2.4.9]
+          q: "mukhānyāsādya pratirudhyate"
+      purvarupa:
+        - en: "Matted hair, sweet taste in the mouth, numbness and burning of hands and feet, dry mouth, palate and throat, thirst, lassitude, coating on the body and its openings, ants and insects drawn to the body and urine, fleshy body smell, sleepiness."
+          hi: "बाल जटिल होना, मुख में मधुरता, हाथ-पैरों में सुप्ति और दाह, मुख-तालु-कंठ शोष, प्यास, आलस्य, शरीर और छिद्रों पर मल-लेप, शरीर और मूत्र की ओर चींटियों-कीटों का आना, विस्र गंध, निद्रा, तन्द्रा।"
+          verses: [Ca.2.4.47]
+          q: "jaṭilībhāvaṃ keśeṣu, mādhuryamāsyasya"
+      rupa:
+        - en: "Ten kapha types, named by the urine, e.g. udakameha: clear, copious, white, cold, odourless urine like water."
+          hi: "दस कफज प्रमेह, मूत्र के अनुसार नाम, जैसे उदकमेह: स्वच्छ, अधिक, सफेद, शीत, गंधहीन, जल जैसा मूत्र।"
+          verses: [Ca.2.4.10, Ca.2.4.13, Ah.3.10.8]
+          q: "acchaṃ bahu sitaṃ śītaṃ nirgandhamudakopamam"
+        - en: "Six pitta types: kṣāra, kāla, nīla, lohita, māñjiṣṭha, hāridra."
+          hi: "छह पित्तज: क्षार, काल, नील, लोहित, माञ्जिष्ठ, हारिद्र मेह।"
+          verses: [Ca.2.4.25]
+          q: "kṣāramehaśca, kālamehaśca"
+        - en: "Four vāta types: vasāmeha, majjameha, hastimeha and madhumeha (astringent-sweet, pale, dry urine)."
+          hi: "चार वातज: वसामेह, मज्जमेह, हस्तिमेह और मधुमेह (कषाय-मधुर, पाण्डु, रूक्ष मूत्र)।"
+          verses: [Ca.2.4.39, Ca.2.4.44]
+          q: "kaṣāyamadhuraṃ pāṇḍu rūkṣaṃ mehati"
+      upadrava:
+        - en: "Thirst, diarrhoea, fever, burning, weakness, anorexia, indigestion, putrid boils, alajī and abscess."
+          hi: "तृष्णा, अतिसार, ज्वर, दाह, दौर्बल्य, अरोचक, अविपाक, पूतिमांस पिडका, अलजी, विद्रधि।"
+          verses: [Ca.2.4.48]
+          q: "tṛṣṇātīsārajvaradāhadaurbalyārocakāvipākāḥ"
+      sadhyata:
+        - en: "Kapha types: curable. Pitta types: palliable. Vāta types: incurable."
+          hi: "कफज: साध्य। पित्तज: याप्य। वातज: असाध्य।"
+          verses: [Ca.2.4.11, Ca.2.4.27, Ca.2.4.38]
+          q: "te daśa pramehāḥ sādhyāḥ"
+      chikitsa:
+        - en: "Treat the curable ones with cleansing (saṃśodhana) and pacifying (saṃśamana) measures as suitable."
+          hi: "साध्य प्रमेहों की यथायोग्य संशोधन और संशमन से चिकित्सा करें।"
+          verses: [Ca.2.4.49]
+          q: "saṃśodhanopaśamanairyathārhamupapādayaṃścikitsed"
+    compare:
+      - en: "Aṣṭāṅga Hṛdaya: vitiated kapha settles in the bladder and vitiates body fluid, sweat, medas, rasa and flesh; when kapha and the rest are spent, pitta and then vāta bring the tissues to the bladder."
+        hi: "अष्टांग हृदय: दूषित कफ बस्ति में आश्रय लेकर क्लेद, स्वेद, मेद, रस और मांस को दूषित करता है; कफ आदि के क्षीण होने पर पित्त और फिर वात धातुओं को बस्ति में लाते हैं।"
+        verses: [Ah.3.10.4, Ah.3.10.5]
+        q: "vastim āśritya kurute pramehān dūṣitaḥ kaphaḥ"
+
+  - id: kushtha
+    name: {iast: "Kuṣṭha", en: "Kuṣṭha (skin diseases)", hi: "कुष्ठ", mr: "कुष्ठ"}
+    chapter: Ca.2.5
+    summary:
+      en: "All three doṣas are aggravated together and skin, flesh, blood and lasīkā become lax; the doṣas settle in these four and vitiate them. Seven substances make every kuṣṭha."
+      hi: "तीनों दोष एक साथ कुपित होते हैं और त्वचा, मांस, रक्त, लसीका शिथिल होते हैं; दोष इन चारों में स्थित होकर इन्हें दूषित करते हैं। सात द्रव्य हर कुष्ठ का मूल हैं।"
+    ask:
+      en: "What is the samprapti of kushtha?"
+      hi: "कुष्ठ की संप्राप्ति क्या है?"
+      mr: "कुष्ठाची संप्राप्ती काय आहे?"
+    stages:
+      nidana:
+        - en: "Switching between hot and cold, or between nourishing and depleting, without proper order; honey, phāṇita, fish, lakuca, radish and kākamācī taken often, in excess or before digestion; cilicima fish with milk."
+          hi: "क्रम के बिना शीत-उष्ण या संतर्पण-अपतर्पण का उलट-पलट; मधु, फाणित, मछली, लकुच, मूली, काकमाची का बार-बार, अधिक या अजीर्ण में सेवन; दूध के साथ चिलिचिम मछली।"
+          verses: [Ca.2.5.6, Ah.3.14.1]
+          q: "śītoṣṇavyatyāsamanānupūrvyopasevamānasya"
+        - en: "Sex, exercise or heat on a full stomach; cold water suddenly when afraid, tired or hot; eating burning foods; suppressing vomiting; excess of oily things."
+          hi: "भरे पेट मैथुन, व्यायाम या धूप; भय, श्रम या ताप में अचानक ठंडा पानी; विदाही आहार; वमन के वेग को रोकना; स्नेह का अतियोग।"
+          verses: [Ca.2.5.6]
+          q: "chardiṃ ca pratighnataḥ"
+      dosha:
+        - en: "All three doṣas, aggravated together; no kuṣṭha comes from one doṣa alone."
+          hi: "तीनों दोष एक साथ कुपित; कोई कुष्ठ एक दोष से नहीं होता।"
+          verses: [Ca.2.5.3, Ca.2.5.4]
+          q: "na ca kiñcidasti kuṣṭhamekadoṣaprakopanimittam"
+      dushya:
+        - en: "Four tissues: tvak (skin), māṃsa, śoṇita and lasīkā. With the three doṣas these are the seven substances of kuṣṭha."
+          hi: "चार दूष्य: त्वचा, मांस, शोणित, लसीका। तीन दोषों के साथ ये कुष्ठ के सात द्रव्य हैं।"
+          verses: [Ca.2.5.3, Ah.3.14.2]
+          q: "sapta dravyāṇi kuṣṭhānāṃ"
+      srotas:
+        - en: "Not named in this Caraka chapter. Aṣṭāṅga Hṛdaya: the doṣas enter the obliquely running vessels (sirā)."
+          hi: "चरक के इस अध्याय में नहीं बताया। अष्टांग हृदय: दोष तिर्यग्गामी सिराओं में प्रवेश करते हैं।"
+          verses: [Ah.3.14.2]
+          q: "sirāḥ prapadya tiryag-gās"
+      process:
+        - en: "The three doṣas are aggravated at the same time."
+          hi: "तीनों दोष एक साथ कुपित होते हैं।"
+          verses: [Ca.2.5.6]
+          q: "trayo doṣāḥ yugapat prakopamāpadyante"
+        - en: "Skin, flesh, blood and lasīkā become lax."
+          hi: "त्वचा, मांस, रक्त और लसीका शिथिल होते हैं।"
+          verses: [Ca.2.5.6]
+          q: "tvagādayaścatvāraḥ śaithilyamāpadyante"
+        - en: "The aggravated doṣas settle in these lax tissues."
+          hi: "कुपित दोष इन शिथिल धातुओं में स्थित होते हैं।"
+          verses: [Ca.2.5.6]
+          q: "sthānamadhigamya saṃtiṣṭhamānās"
+        - en: "Vitiating them, they produce kuṣṭha."
+          hi: "उन्हें दूषित कर कुष्ठ उत्पन्न करते हैं।"
+          verses: [Ca.2.5.6]
+          q: "tāneva tvagādīn dūṣayantaḥ kuṣṭhānyabhinirvartayanti"
+      purvarupa:
+        - en: "No sweating or too much sweating, roughness or unusual smoothness, discolouration, itching, pricking pain, numbness, burning, horripilation, heaviness, swelling, severe pain from small injuries, wounds that do not heal."
+          hi: "पसीना न आना या अधिक आना, खुरदरापन या अति चिकनापन, वैवर्ण्य, कण्डू, निस्तोद, सुप्ति, दाह, रोमहर्ष, गौरव, शोथ, छोटी चोट में अधिक वेदना, घाव का न भरना।"
+          verses: [Ca.2.5.7]
+          q: "asvedanamatisvedanaṃ pāruṣyamatiślakṣṇatā"
+      rupa:
+        - en: "Seven types by the dominant doṣa: kapāla (vāta), audumbara (pitta), maṇḍala (kapha), ṛṣyajihva (vāta-pitta), puṇḍarīka (pitta-kapha), sidhma (kapha-vāta), kākaṇaka (all three)."
+          hi: "प्रधान दोष के अनुसार सात भेद: कपाल (वात), औदुम्बर (पित्त), मण्डल (कफ), ऋष्यजिह्व (वात-पित्त), पुण्डरीक (पित्त-कफ), सिध्म (कफ-वात), काकणक (त्रिदोष)।"
+          verses: [Ca.2.5.5, Ah.3.14.7]
+          q: "kapālakuṣṭhamabhinirvartate"
+      upadrava:
+        - en: "If neglected, worms arise from the moist decaying tissues; later oozing, breaking and falling of body parts, thirst, fever, diarrhoea, burning, weakness, anorexia."
+          hi: "उपेक्षा करने पर सड़ते-गीले धातुओं में कृमि उत्पन्न होते हैं; फिर स्राव, अंगभेद, अंगों का गिरना, तृष्णा, ज्वर, अतिसार, दाह, दौर्बल्य, अरोचक।"
+          verses: [Ca.2.5.10, Ca.2.5.11]
+          q: "prasravaṇamaṅgabhedaḥ patanānyaṅgāvayavānāṃ"
+      sadhyata:
+        - en: "Kākaṇaka is incurable, the other six curable; curable ones become incurable if left untreated or mistreated."
+          hi: "काकणक असाध्य, शेष छह साध्य; साध्य भी उपेक्षा या अपचार से असाध्य हो जाते हैं।"
+          verses: [Ca.2.5.8, Ca.2.5.9]
+          q: "tānyasādhyāni, sādhyāni punaritarāṇi"
+      chikitsa:
+        - en: "Treat early: a young tree is cut with little effort, a grown one only with great effort."
+          hi: "शीघ्र चिकित्सा करें: छोटा पौधा थोड़े प्रयास से कटता है, बड़ा पेड़ बहुत प्रयास से।"
+          verses: [Ca.2.5.13, Ca.2.5.14]
+          q: "yathā hyalpena yatnena chidyate"
+    compare:
+      - en: "Aṣṭāṅga Hṛdaya: the doṣas enter the oblique vessels, make skin, lasīkā, blood and flesh lax, vitiate them and come out to discolour the skin."
+        hi: "अष्टांग हृदय: दोष तिर्यक् सिराओं में प्रवेश कर त्वचा, लसीका, रक्त और मांस को शिथिल व दूषित करते हैं और बाहर निकलकर त्वचा को विवर्ण करते हैं।"
+        verses: [Ah.3.14.2, Ah.3.14.3]
+        q: "tvag-lasīkāsṛg-āmiṣam"

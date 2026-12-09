@@ -547,6 +547,44 @@ def test_text_report_and_chapter_reader():
     assert r.status_code == 200
     assert c.post("/api/text-reports", json={"passage_id": "Ca.9.9.9", "note": "x"}).status_code == 404
     assert c.post("/api/text-reports", json={"passage_id": rows[0]["passage_id"], "note": " "}).status_code == 422
+    sm = c.get("/api/samprapti").json()
+    assert sm["status"] == "draft" and len(sm["diseases"]) == 4 and sm["framework"]
+
+
+def test_samprapti_maps_are_verse_checked(store):
+    """Every saṃprāpti item cites verses that exist and quotes words that are in one of them; a wrong quote is refused."""
+    import pytest
+    from pramaan.samprapti import SampraptiError, _item, load_samprapti
+    d = load_samprapti(store)
+    assert [x["id"] for x in d["diseases"]] == ["jvara", "raktapitta", "prameha", "kushtha"]
+    for dz in d["diseases"]:
+        st = dz["stages"]
+        assert st["nidana"] and st["dosha"] and st["dushya"] and len(st["process"]) >= 4, dz["id"]
+        assert dz["chapter"] and dz["chapter"]["key"].startswith("Ca.2."), dz["id"]
+        assert dz["ask"]["en"] and dz["ask"]["hi"] and dz["ask"]["mr"]
+        for it in [i for v in st.values() for i in v] + dz["compare"]:
+            assert it["q"] in d["verses"][it["q_verse"]]["text_iast"]
+    assert d["verses"]["Ca.2.4.7"]["label"] == "Caraka Saṃhitā, Nidānasthāna 4.7"
+    with pytest.raises(SampraptiError):
+        _item(store, {"en": "x", "verses": ["Ca.2.4.7"], "q": "madhumeha"}, {}, "t")
+    with pytest.raises(SampraptiError):
+        _item(store, {"en": "x", "verses": ["Ca.2.99.1"], "q": "x"}, {}, "t")
+
+
+def test_samprapti_question_pins_map_verses(store, terms, retriever, policy):
+    """'Samprapti of X' (EN, HI, MR) shows the verses of the Saṃprāpti map first; those verses are all on the map."""
+    import yaml
+    from pramaan.config import settings
+    raw = yaml.safe_load((settings.data_dir / "curated" / "samprapti.yaml").read_text(encoding="utf-8"))
+    on_map = {d["id"]: {v for st in d["stages"].values() for it in st for v in it["verses"]} | {v for it in d.get("compare", []) for v in it["verses"]}
+              for d in raw["diseases"]}
+    for cid, verses in on_map.items():
+        assert terms.by_id(cid).samprapti_verses and set(terms.by_id(cid).samprapti_verses) <= verses, cid
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    for q, lang, first in [("What is the samprapti of prameha?", "en", "Ca.2.4.8"), ("ज्वराची संप्राप्ती काय आहे?", "hi", "Ca.2.1.20"),
+                           ("रक्तपित्त की संप्राप्ति क्या है?", "hi", "Ca.2.2.4"), ("samprapti of kushtha", "en", "Ca.2.5.6")]:
+        r = eng.run(QueryRequest(query=q, lang=lang, use_model=False))
+        assert r.evidence[0].passage.passage_id == first, (q, [e.passage.passage_id for e in r.evidence][:4])
 
 
 def test_edition_numbers_on_as_verses(store):

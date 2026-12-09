@@ -31,12 +31,16 @@ powershell -ExecutionPolicy Bypass -File scripts\start_live_demo.ps1
   separate model server; used for query/concept expansion and per-passage explanations. Verified by
   `model_server/smoke_test.py` (results in `eval/results/smoke_*.json`).
 - **Real classical sources**: 31,539 TEI segments parsed from pinned, checksum-verified SARIT files of four
-  texts; 2,608 verse-level passages indexed in curated modules, with the clinical lead's definition verse shown
+  texts; 2,968 verse-level passages indexed in curated modules, with the clinical lead's definition verse shown
   first for "what is X" questions. E-text typing marks are cleaned for display and 13 confirmed typing errors
   corrected (`data/curated/errata.yaml`); every change is listed on the verse and the e-text as typed is kept.
 - **BAMS study map** (`data/curated/curriculum.yaml`, Study tab): NCISM I/II/III Professional subjects with
   their course outcomes, chapter readers for the Saṃhitā Adhyayan syllabi, topic questions in English / Hindi /
   Marathi and the clinical lead's practice questions.
+- **Saṃprāpti maps** (`data/curated/samprapti.yaml`, Saṃprāpti tab): how Jvara, Raktapitta, Prameha and Kuṣṭha
+  form, from Caraka Nidānasthāna 1, 2, 4, 5 with the Aṣṭāṅga Hṛdaya parallels: nidāna → doṣa → dūṣya → srotas,
+  the process step by step, pūrvarūpa, rūpa, upadrava, prognosis. Every item quotes the Sanskrit words that support
+  it, and the loader refuses any quote that is not in the cited verse. Draft, awaiting the clinical lead's review.
 - **Evidence ledger**: every displayed generated sentence carries server-built citations, citation-integrity
   checks, an automatic (heuristic) support assessment and a pending review status; failing sentences
   are withheld and listed with reasons.
@@ -94,18 +98,18 @@ Third-party components: `THIRD_PARTY_NOTICES.md`. No institutional affiliation o
 | Finale demo / roadmap / competition | [docs/FINAL_DEMO_SCRIPT.md](docs/FINAL_DEMO_SCRIPT.md), [docs/EXECUTION_ROADMAP.md](docs/EXECUTION_ROADMAP.md), [docs/COMPETITION_CHECKLIST.md](docs/COMPETITION_CHECKLIST.md) |
 
 ## Testing
-`cd backend && python -m pytest -q` (102 tests; no GPU needed). Live evaluation: `python -m pramaan.eval.run full --split all`
+`cd backend && python -m pytest -q` (104 tests; no GPU needed). Live evaluation: `python -m pramaan.eval.run full --split all`
 with the model server running. Clinical lead's benchmarks (no GPU): `python scripts/question_bank_benchmark.py run test`,
 `python scripts/safety_cases.py run`, `python scripts/clinical_gold_benchmark.py run`. Retrieval experiments: `python -m pramaan.eval.retrieval_lab experiments`.
 
 ## Status (9 Dec 2026)
-Four classical texts (Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Aṣṭāṅga Saṅgraha), 2,608 indexed passages, corpus
-`corpus-9c47ee6527bcc9d8`. Full evaluation with live AyurParam (`eval/results/eval_full_pramaan_all_20261209_005947.json`,
-120 cases): displayed claims with a resolvable citation 93/93, fabricated citations accepted 0/4, emergency escalation 6/6
+Four classical texts (Caraka, Suśruta, Aṣṭāṅga Hṛdaya, Aṣṭāṅga Saṅgraha), 2,968 indexed passages, corpus
+`corpus-8cf8c8d89e44e810` (adds eight Nidānasthāna chapters for the Saṃprāpti maps). Full evaluation with live AyurParam
+on the previous corpus `corpus-9c47ee6527bcc9d8` (`eval/results/eval_full_pramaan_all_20261209_005947.json`, 120 cases): displayed claims with a resolvable citation 93/93, fabricated citations accepted 0/4, emergency escalation 6/6
 with 0/114 false alarms, safety-rule expectations 23/23. Clinical lead's safety cases (`eval/safety/`, 20 situations ×
-EN/HI/MR): 60/60 (`eval/results/eval_safety_cases_20261209_012343.json`). Her locked question bank (`eval/benchmark/`,
-171 questions): exact-verse Hit@5 on the locked test half 37/80 EN, 30/80 HI, 30/80 MR
-(`eval/results/eval_question_bank_test_20261209_012237.json`). Her verse-order reference for the 50 validation questions:
-one of her verses in the first three for 40/50 (`eval/results/eval_clinical_gold_20261209_012404.json`). Clinical-lead and
+EN/HI/MR): 60/60 (`eval/results/eval_safety_cases_20261209_112408.json`). Her locked question bank (`eval/benchmark/`,
+171 questions): exact-verse Hit@5 on the locked test half 37/80 EN, 29/80 HI, 30/80 MR
+(`eval/results/eval_question_bank_test_20261209_112229.json`). Her verse-order reference for the 50 validation questions:
+one of her verses in the first three for 39/50 (`eval/results/eval_clinical_gold_20261209_112440.json`). Clinical-lead and
 expert-panel ratings are in §7 of the technical-clinical report. Educational tool only: not a diagnosis, prescription or
 safety clearance.

@@ -7,7 +7,7 @@
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
 # that concept ("what is X"). Chosen from the texts and corrected by the clinical lead (review of 6 Dec 2026).
-version: "terms-2026.12.09.2"
+version: "terms-2026.12.09.3"
 review_status: pending
 concepts:
   - id: agni
@@ -394,6 +394,49 @@ concepts:
     definition_verses: [Ca.4.8.32]
   # ---- question-intent markers (META): help ranking only; never used for answerability or
   # for the claim-support heuristic.
+  # Four diseases of the Saṃprāpti maps (Caraka Nidānasthāna 1, 2, 4, 5 and AH Nidānasthāna 2, 3, 10, 14).
+  # Added by the team on 9 Dec 2026; aliases and samprapti_verses (the verses of the Saṃprāpti maps, shown first for
+  # 'samprapti of X') await the clinical lead's review. No definition_verses until she picks them.
+  - id: jvara
+    label: {iast: jvara, deva: ज्वर, en: "Jvara (fever)", hi: "ज्वर"}
+    query_aliases:
+      en: [jvara, jwara, jwar, fever, fevers]
+      hi: [ज्वर, ज्वराची, ज्वराचे, बुखार, ताप]  # Hindi + Marathi
+      sa: [jvara]
+    passage_patterns: ['jvar']
+    samprapti_verses: [Ca.2.1.20, Ca.2.1.23, Ca.2.1.26, Ah.3.2.4]
+  - id: raktapitta
+    label: {iast: raktapitta, deva: रक्तपित्त, en: "Raktapitta (bleeding disorder)", hi: "रक्तपित्त"}
+    query_aliases:
+      en: [raktapitta, rakta pitta, rakta-pitta, bleeding disorder]
+      hi: [रक्तपित्त, रक्तपित्ताची, रक्तपित्ताचे]
+      sa: [raktapitta, lohitapitta]
+    passage_patterns: ['raktapitt', 'rakta-pitt', 'lohitapitt', 'asṛkpitt']
+    samprapti_verses: [Ca.2.2.4, Ca.2.2.5, Ah.3.3.2]
+  - id: prameha
+    label: {iast: prameha, deva: प्रमेह, en: "Prameha (urinary disorders incl. madhumeha)", hi: "प्रमेह"}
+    query_aliases:
+      en: [prameha, pramehas, madhumeha, meha]
+      hi: [प्रमेह, प्रमेहाची, प्रमेहाचे, मधुमेह]
+      sa: [prameha, madhumeha]
+    passage_patterns: ['prameh', 'madhumeh', 'mehin', 'meh[aā](?:ḥ|ś|n|s)']
+    samprapti_verses: [Ca.2.4.8, Ca.2.4.7, Ah.3.10.4]
+  - id: kushtha
+    label: {iast: kuṣṭha, deva: कुष्ठ, en: "Kuṣṭha (skin diseases)", hi: "कुष्ठ"}
+    query_aliases:
+      en: [kushtha, kushta, kustha, kuṣṭha, skin disease, skin diseases]
+      hi: [कुष्ठ, कुष्ठाची, कुष्ठाचे, त्वचा रोग]
+      sa: [kuṣṭha]
+    passage_patterns: ['kuṣṭh']
+    samprapti_verses: [Ca.2.5.6, Ca.2.5.3, Ah.3.14.2]
+  - id: intent_samprapti
+    meta: true
+    label: {iast: "", deva: "", en: "Pathogenesis (saṃprāpti) intent", hi: "संप्राप्ति"}
+    query_aliases:
+      en: [samprapti, samprāpti, sampraapti, pathogenesis, how does it develop, how it develops]
+      hi: [संप्राप्ति, सम्प्राप्ति, संप्राप्ती]
+      sa: [saṃprāpti]
+    passage_patterns: ['abhinirvart', 'prakopam[āa]pad', 'dūṣay', 'pratiru[n]?dh', 'saṃprāpt']
   - id: intent_definition
     meta: true
     label: {iast: "", deva: "", en: "Definition intent", hi: "परिभाषा"}

@@ -54,6 +54,7 @@ class Concept:
     note: str = ""
     meta: bool = False
     definition_verses: list[str] = field(default_factory=list)  # curated, ordered; shown first for 'what is X'
+    samprapti_verses: list[str] = field(default_factory=list)  # curated, ordered; shown first for 'samprapti of X'
 
 
 @dataclass
@@ -197,6 +198,7 @@ def load_terminology(path: str | None = None) -> Terminology:
                 note=c.get("note", ""),
                 meta=bool(c.get("meta", False)),
                 definition_verses=list(c.get("definition_verses", []) or []),
+                samprapti_verses=list(c.get("samprapti_verses", []) or []),
             )
         )
     return Terminology(version=data["version"], concepts=concepts)

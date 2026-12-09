@@ -3,6 +3,7 @@ import { api } from "./api";
 import { EvalReview } from "./components/EvalReview";
 import { Lab } from "./components/Lab";
 import { ModeBanner } from "./components/common";
+import { Samprapti } from "./components/Samprapti";
 import { SourceExplorer } from "./components/SourceExplorer";
 import { Study } from "./components/Study";
 import { Workspace, type IncomingQuery } from "./components/Workspace";
@@ -11,6 +12,7 @@ import type { Health, RunResult } from "./types";
 const TABS = [
   { id: "workspace", label: "Workspace" },
   { id: "study", label: "Study (BAMS)" },
+  { id: "samprapti", label: "Saṃprāpti" },
   { id: "sources", label: "Source Explorer" },
   { id: "lab", label: "Integrity Lab" },
   { id: "eval", label: "Evaluation & Review" },
@@ -45,6 +47,7 @@ export default function App() {
   }, [refresh]);
 
   const openPassage = (pid: string) => { setPassageId(pid); setTab("sources"); };
+  const ask = (query: string, lang: "en" | "hi") => { setIncoming({ query, lang, nonce: Date.now() }); setTab("workspace"); };
 
   if (auth && auth.auth_required && !auth.authenticated) {
     return (
@@ -82,7 +85,8 @@ export default function App() {
       </header>
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-4">
         <div hidden={tab !== "workspace"}><Workspace health={health} onOpenPassage={openPassage} onRun={setLastRun} incoming={incoming} /></div>
-        <div hidden={tab !== "study"}><Study onOpen={openPassage} onAsk={(query, lang) => { setIncoming({ query, lang, nonce: Date.now() }); setTab("workspace"); }} /></div>
+        <div hidden={tab !== "study"}><Study onOpen={openPassage} onAsk={ask} /></div>
+        <div hidden={tab !== "samprapti"}><Samprapti onOpen={openPassage} onAsk={ask} /></div>
         {tab === "sources" && <SourceExplorer passageId={passageId} onOpen={setPassageId} health={health} />}
         {tab === "lab" && <Lab lastRunId={lastRun && lastRun.claims.some((c) => c.claim_type === "interpretation") ? lastRun.run_id : null} />}
         {tab === "eval" && <EvalReview health={health} />}

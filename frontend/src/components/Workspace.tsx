@@ -418,7 +418,7 @@ export function Workspace({ health, onOpenPassage, onRun, incoming }: { health: 
             {result && result.evidence.length > 0 && (
               <p className="text-[11px] text-muted">
                 {evOrder === "relevance"
-                  ? "For a “what is” question the curated definition verse comes first; the rest are ordered by retrieval relevance (keyword + meaning match), not by importance or authority of the verse."
+                  ? "For a “what is” or “saṃprāpti of X” question the curated verses come first; the rest are ordered by retrieval relevance (keyword + meaning match), not by importance or authority of the verse."
                   : "Ordered as they appear in the texts (Caraka, then Suśruta, Aṣṭāṅga Hṛdaya and Aṣṭāṅga Saṅgraha; sthāna → chapter → verse)."}
                 {" "}Text is the SARIT e-text with typing marks cleaned (each change is listed on the card) · Devanagari is a derived transliteration.
               </p>

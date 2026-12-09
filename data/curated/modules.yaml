@@ -4,7 +4,7 @@
 # Whole chapters are ingested at verse/prose-segment granularity so that negations, exceptions
 # and contraindications are never split from their verse. Selection rationale is recorded per
 # chapter; domain review of every indexed passage is still PENDING.
-version: "modules-2026.12.09.1"
+version: "modules-2026.12.09.2"
 modules:
   - module_id: agni-ama-ajirna
     title: "Agni, Āma, Ajīrṇa and related assessment concepts"
@@ -155,3 +155,15 @@ modules:
       - {source_id: sarit-as, prefix: "As.1.19.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 19 (Doṣādivijñānīya)", rationale: "Functions, increase and decrease of doṣa, dhātu and mala.", concepts: [tridosha, saptadhatu, ahara_mala]}
       - {source_id: sarit-as, prefix: "As.1.20.", name: "Aṣṭāṅga Saṅgraha, Sūtrasthāna 20 (Doṣabhedīya)", rationale: "Seats and subtypes of the doṣas.", concepts: [tridosha, dosha_bheda]}
       - {source_id: sarit-as, prefix: "As.2.8.", name: "Aṣṭāṅga Saṅgraha, Śārīrasthāna 8 (Prakṛtibhedīya)", rationale: "Kinds of prakṛti and their features.", concepts: [prakriti]}
+  - module_id: nidana-samprapti
+    title: "Nidāna and saṃprāpti of four diseases (Saṃprāpti maps)"
+    note: "Added 2026-12-09 so that the Saṃprāpti tab's questions retrieve the chapters its maps are drawn from. Whole Nidānasthāna chapters; review pending."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.2.1.", name: "Caraka, Nidānasthāna 1 (Jvaranidāna)", rationale: "Nidāna-pañcaka; causes, saṃprāpti, pūrvarūpa and signs of jvara.", concepts: [jvara]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.2.", name: "Caraka, Nidānasthāna 2 (Raktapittanidāna)", rationale: "Causes, saṃprāpti, pathways and prognosis of raktapitta.", concepts: [raktapitta]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.4.", name: "Caraka, Nidānasthāna 4 (Pramehanidāna)", rationale: "Nidāna-doṣa-dūṣya, saṃprāpti and the twenty pramehas.", concepts: [prameha]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.5.", name: "Caraka, Nidānasthāna 5 (Kuṣṭhanidāna)", rationale: "Seven substances of kuṣṭha, causes, saṃprāpti, types and prognosis.", concepts: [kushtha]}
+      - {source_id: sarit-ah, prefix: "Ah.3.2.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 2 (Jvaranidāna)", rationale: "Parallel saṃprāpti of jvara.", concepts: [jvara]}
+      - {source_id: sarit-ah, prefix: "Ah.3.3.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 3 (Raktapitta-kāsa-nidāna)", rationale: "Parallel saṃprāpti of raktapitta (verses 1-9 onward; the chapter also covers kāsa)."}
+      - {source_id: sarit-ah, prefix: "Ah.3.10.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 10 (Pramehanidāna)", rationale: "Parallel saṃprāpti of prameha.", concepts: [prameha]}
+      - {source_id: sarit-ah, prefix: "Ah.3.14.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 14 (Kuṣṭha-śvitra-nidāna)", rationale: "Parallel saṃprāpti of kuṣṭha.", concepts: [kushtha]}

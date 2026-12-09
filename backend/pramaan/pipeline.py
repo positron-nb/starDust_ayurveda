@@ -197,6 +197,22 @@ class Engine:
                     out.append((p, cid))
         return out[:max_pins]
 
+    def samprapti_pins(self, direct: dict[str, list[str]], max_pins: int = 5) -> list[tuple]:
+        """Curated saṃprāpti verses (terminology `samprapti_verses`, the verses the Saṃprāpti maps are drawn from)
+        for a question that asks for the saṃprāpti of a disease, e.g. "What is the samprapti of prameha?"."""
+        if "intent_samprapti" not in direct:
+            return []
+        out = []
+        for cid in direct:
+            c = self.terms.by_id(cid)
+            if not c or c.meta:
+                continue
+            for pid in c.samprapti_verses:
+                p = self.retriever.by_id.get(pid)
+                if p and all(p.passage_id != q.passage_id for q, _ in out):
+                    out.append((p, cid))
+        return out[:max_pins]
+
     def context_limiting(self, concept_ids: list[str], exclude: set[str], k: int = 1) -> list[Hit]:
         if not concept_ids:
             return []
@@ -336,6 +352,14 @@ class Engine:
             cards.append(EvidenceCard(label="", passage=p, retrieval={"search": f"curated definition verse: {cid}"}, role="primary",
                                       matched_concepts=[c for c in direct if c in p.concepts] or [cid],
                                       role_note=f"Definition verse for {label}, shown first for a definition question. Selection reviewed by the clinical lead (6 Dec 2026)."))
+        for p, cid in (self.samprapti_pins(direct) if ok and not requested_cards else []):
+            if p.passage_id in seen:
+                continue
+            seen.add(p.passage_id)
+            label = self.terms.by_id(cid).label.get("en", cid)
+            cards.append(EvidenceCard(label="", passage=p, retrieval={"search": f"curated saṃprāpti verse: {cid}"}, role="primary",
+                                      matched_concepts=[c for c in direct if c in p.concepts] or [cid],
+                                      role_note=f"Saṃprāpti verse for {label}, shown first for a saṃprāpti question. Taken from the Saṃprāpti map (team draft of 9 Dec 2026, awaiting the clinical lead's review)."))
         for cr in matched_classical:
             for pid in cr["verses"]:
                 p = self.store.get(pid)

@@ -1,0 +1,3168 @@
+{
+ "created_at": "2026-12-09T05:52:29.524473+00:00",
+ "benchmark": "question_bank_v1.jsonl",
+ "benchmark_locked": true,
+ "split": "test",
+ "corpus_version": "corpus-8cf8c8d89e44e810",
+ "n_questions": 80,
+ "config": "full pipeline, use_model=False (no AyurParam)",
+ "metrics": {
+  "hit_at_5_en": {
+   "value": 0.4625,
+   "numerator": 37,
+   "denominator": 80
+  },
+  "hit_at_5_hi": {
+   "value": 0.3625,
+   "numerator": 29,
+   "denominator": 80
+  },
+  "hit_at_5_mr": {
+   "value": 0.375,
+   "numerator": 30,
+   "denominator": 80
+  },
+  "hit_at_5_all": {
+   "value": 0.4,
+   "numerator": 96,
+   "denominator": 240
+  }
+ },
+ "per_question": [
+  {
+   "qid": "A-03",
+   "gold": [
+    "Ah.1.1.8"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.20.23",
+     "As.1.20.6",
+     "As.1.1.54",
+     "As.1.1.40",
+     "Ca.1.26.103"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.26.103",
+     "Ca.6.15.72",
+     "As.1.4.2",
+     "Ca.2.1.28",
+     "Ca.2.2.1"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.5.17",
+     "Ca.2.4.9",
+     "As.1.9.114",
+     "As.1.19.8",
+     "Ca.2.4.3"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-04",
+   "gold": [
+    "Ah.1.12.1"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.1.6",
+     "Ah.1.1.7",
+     "Ca.1.1.57",
+     "Ah.1.1.11",
+     "Ah.1.1.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.2.4.40",
+     "Ca.2.5.3",
+     "Ca.6.15.72",
+     "Ca.6.15.58",
+     "Ah.1.13.18"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.2.4.40",
+     "Ah.1.12.1",
+     "Ca.6.15.58",
+     "Ca.3.1.22-5",
+     "As.1.11.35"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-06",
+   "gold": [
+    "Ah.1.12.3"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.1.6",
+     "Ah.1.1.7",
+     "Ca.1.1.57",
+     "Ah.1.1.11",
+     "Ah.1.1.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.2.4.23",
+     "Ca.2.4.12",
+     "Ah.2.3.103",
+     "Su.1.46.155",
+     "Ah.1.8.28"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.2.4.23",
+     "Ca.2.4.12",
+     "Ah.2.3.103",
+     "Ah.3.14.45",
+     "Su.1.46.155"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-09",
+   "gold": [
+    "Ah.1.12.6",
+    "Ah.1.12.7"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-4",
+     "Ca.2.5.8-2",
+     "Su.1.15.6",
+     "Su.1.15.4-1",
+     "Su.4.24.31"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.20.15",
+     "Su.4.24.31",
+     "Ah.1.1.6",
+     "Ah.1.12.5",
+     "As.1.3.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.17",
+     "Su.4.24.31",
+     "As.1.3.12",
+     "Ca.6.15.203",
+     "Ah.1.13.39"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-10",
+   "gold": [
+    "Ah.1.12.9"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-4",
+     "Ca.2.5.8-3",
+     "Su.1.15.4-1",
+     "As.1.20.14",
+     "Ah.1.12.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.20.15",
+     "As.1.20.4",
+     "Ah.1.12.14",
+     "Ca.2.5.8-4",
+     "Ca.2.5.8-3"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.20.15",
+     "Ca.1.5.73",
+     "As.1.20.23",
+     "Ah.1.13.39",
+     "Ah.1.12.5"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-12",
+   "gold": [
+    "Ca.3.5.8"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.3.5.3",
+     "Ca.3.5.7",
+     "Ca.3.5.8",
+     "Su.3.9.13",
+     "Ca.1.30.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.3.5.3",
+     "Ca.3.5.7",
+     "Ca.3.5.8",
+     "Ca.3.5.25",
+     "Ca.3.5.27"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.3.5.25",
+     "Ca.3.5.26",
+     "Ca.3.5.4",
+     "Ca.1.30.12",
+     "Su.3.9.13"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-16",
+   "gold": [
+    "Su.1.15.21"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.8.4.4",
+     "Ca.8.4.5",
+     "Ca.6.15.144",
+     "Ca.1.27.244",
+     "Ca.1.5.82"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.117",
+     "Ca.8.4.4",
+     "Su.1.46.81",
+     "Ca.2.4.30",
+     "Ca.6.15.40"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.8.4.4",
+     "Ca.8.4.5",
+     "Su.1.46.117",
+     "Ca.2.4.30",
+     "Ca.1.27.244"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-17",
+   "gold": [
+    "Su.1.15.23"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8",
+     "Su.4.24.48",
+     "As.1.17.6",
+     "Su.1.15.21",
+     "Ah.1.13.27+5"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8",
+     "Su.1.41.4-3",
+     "Su.4.24.48",
+     "Ca.8.4.4",
+     "As.1.17.6"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   }
+  },
+  {
+   "qid": "A-18",
+   "gold": [
+    "Su.1.15.25"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.4.64",
+     "Ca.2.1.12-1",
+     "Su.4.24.74",
+     "Ca.6.15.243",
+     "Ca.6.15.144"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.2.1.12-1",
+     "As.1.4.64",
+     "Ca.6.15.243",
+     "Ca.6.15.59",
+     "Su.1.14.22"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.2.1.12-1",
+     "As.1.4.64",
+     "Ca.6.15.59",
+     "Su.1.14.1",
+     "Ca.6.15.243"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-29",
+   "gold": [
+    "Ca.1.5.3",
+    "Ca.1.5.4",
+    "Ca.3.2.3"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.10.4",
+     "Su.1.46.494",
+     "As.1.10.21",
+     "Ca.1.5.5",
+     "Su.1.46.465"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "As.1.10.21",
+     "Ca.1.5.3",
+     "Ca.1.5.8",
+     "Su.1.46.473",
+     "As.1.10.15"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.1",
+     "Su.1.46.20",
+     "As.1.9.116",
+     "As.1.10.15",
+     "Ca.1.25.36"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-33",
+   "gold": [
+    "Ca.1.5.84"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   }
+  },
+  {
+   "qid": "A-34",
+   "gold": [
+    "Ah.1.2.5",
+    "Ah.1.2.6"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.22",
+     "Ah.1.2.42",
+     "As.1.3.20",
+     "As.1.3.91"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   }
+  },
+  {
+   "qid": "A-35",
+   "gold": [
+    "Ah.1.2.15"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "Su.4.24.2",
+     "As.1.3.109"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.46",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "As.1.3.109"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-37",
+   "gold": [
+    "Ah.1.2.11"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.4.16",
+     "As.1.4.24",
+     "Ah.1.2.14",
+     "Su.4.24.48",
+     "As.1.3.61"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.3.28",
+     "Ah.1.2.14",
+     "As.1.4.24",
+     "Su.4.24.48",
+     "As.1.4.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.4.16",
+     "Ah.1.2.14",
+     "As.1.3.61",
+     "As.1.3.42",
+     "Ca.1.7.35-1"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-39",
+   "gold": [
+    "Ca.1.6.8"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.4.64",
+     "Su.1.6.28",
+     "As.1.4.51",
+     "As.2.8.34",
+     "Su.1.6.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.4.64",
+     "Su.1.6.28",
+     "As.1.4.51",
+     "As.2.8.34",
+     "Su.1.6.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   }
+  },
+  {
+   "qid": "A-40",
+   "gold": [
+    "Ca.1.6.33",
+    "Ca.1.6.34",
+    "Ca.1.6.35",
+    "Ca.1.6.36"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.35",
+     "Ca.1.6.36",
+     "Ca.1.6.37",
+     "Ah.1.3.48",
+     "As.1.9.82"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.35",
+     "Ca.1.6.36",
+     "Ca.1.6.37",
+     "Ah.1.3.48",
+     "As.1.9.82"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.9.82",
+     "Su.1.6.12",
+     "As.1.4.41",
+     "Ca.1.6.9",
+     "Su.1.6.1"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "A-44",
+   "gold": [
+    "Ah.1.13.23",
+    "Ah.1.13.24"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.13.27",
+     "Ah.1.13.24",
+     "As.1.11.24",
+     "Ah.1.2.14",
+     "Ca.6.15.95"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.13.24",
+     "Ah.1.8.31",
+     "Ah.1.13.27",
+     "As.1.11.24",
+     "Ah.1.2.14"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.13.24",
+     "Ah.1.13.27+3",
+     "As.1.11.24",
+     "Ca.3.2.11",
+     "Ah.1.2.14"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-01",
+   "gold": [
+    "Ah.1.8.25"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "Su.1.46.508",
+     "Ah.1.2.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "As.1.11.30",
+     "Su.1.46.508"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "As.1.11.30",
+     "Su.1.46.508"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-02",
+   "gold": [
+    "Ca.3.2.8"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.8.13",
+     "Su.1.46.508",
+     "As.1.11.7",
+     "As.1.11.30",
+     "Ca.2.4.24"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.508",
+     "As.1.11.30",
+     "Ah.1.8.13",
+     "As.1.11.7",
+     "Ah.1.2.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.11.30",
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.2.4",
+     "As.1.11.7"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-06",
+   "gold": [
+    "Ah.1.8.26",
+    "Ah.1.8.27"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "As.1.11.30",
+     "Ca.6.15.45"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "As.1.11.30",
+     "Su.1.46.498"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "As.1.11.30",
+     "Su.1.46.508"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-08",
+   "gold": [
+    "Ca.6.15.51",
+    "Ah.1.8.25"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.3.6.12",
+     "Ah.1.1.8",
+     "Ca.3.5.21",
+     "Ca.6.15.222",
+     "As.1.19.3"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.35.27",
+     "Ca.6.15.65",
+     "Su.1.46.355",
+     "Su.1.15.6",
+     "Ca.6.15.222"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.65",
+     "Ca.6.15.66",
+     "Ca.6.15.222",
+     "Ca.3.5.21",
+     "Ca.2.1.22"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-09",
+   "gold": [
+    "Ah.1.8.30",
+    "Ah.1.8.31"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.13",
+     "Ca.6.15.45",
+     "As.1.3.2",
+     "As.1.11.30"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "As.1.11.30",
+     "Ca.6.15.45",
+     "As.1.3.2",
+     "Su.1.46.508"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "As.1.11.30",
+     "Ca.6.15.45",
+     "Ah.1.2.4",
+     "As.1.3.2"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-10",
+   "gold": [
+    "Ah.1.8.21",
+    "Ah.1.8.27"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.31",
+     "Ah.1.8.25",
+     "Ah.1.8.26",
+     "Su.1.46.506",
+     "Ah.1.8.27"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Su.1.46.506",
+     "As.1.11.34",
+     "Ah.1.8.27",
+     "Su.1.46.504",
+     "As.1.11.25"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Su.1.46.506",
+     "Ah.1.8.27",
+     "As.1.11.34",
+     "Su.1.46.504",
+     "Ca.6.15.75"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-11",
+   "gold": [
+    "Ca.3.1.25"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.8.34",
+     "Ca.6.15.42",
+     "As.1.11.44",
+     "Ah.1.2.4",
+     "Ca.6.15.222"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.42",
+     "Ca.6.15.43",
+     "Ah.1.8.34",
+     "Ca.2.4.24",
+     "As.1.11.44"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.8.34",
+     "Ca.6.15.42",
+     "As.1.11.44",
+     "Ca.1.21.39",
+     "As.1.10.15"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B02-12",
+   "gold": [
+    "Ca.3.1.24",
+    "Ca.3.1.25"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.528",
+     "Su.1.46.511",
+     "Ca.6.15.42",
+     "Su.1.21.25",
+     "Ah.1.2.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.10.5",
+     "Ca.3.5.23",
+     "As.1.9.116",
+     "Ca.6.15.42",
+     "As.1.11.20"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.508",
+     "As.1.9.116",
+     "Su.1.46.528",
+     "Ca.6.15.42",
+     "As.1.10.21"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "B04-10",
+   "gold": [
+    "Ca.6.15.56",
+    "Ca.6.15.57"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ca.6.15.56",
+     "Ca.6.15.195"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.35.27",
+     "Su.1.46.355",
+     "As.1.20.30",
+     "Su.1.15.4-2",
+     "Su.1.15.6"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.133",
+     "Ca.6.15.202",
+     "Ca.2.1.24",
+     "Su.1.46.273",
+     "Ca.1.13.69"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-01",
+   "gold": [
+    "Ca.6.15.3",
+    "Ca.6.15.4"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Su.1.35.5",
+     "As.1.1.52"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Su.1.35.27",
+     "Su.1.46.355"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Su.1.35.27",
+     "Su.1.46.355"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-02",
+   "gold": [
+    "Ca.3.6.12",
+    "Ah.1.1.8"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ah.1.13.25",
+     "Ah.1.13.26"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ah.1.13.25",
+     "Ah.1.13.27+1"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.13.24",
+     "Ah.1.8.14",
+     "Ah.3.2.40",
+     "Ca.1.26.102",
+     "As.1.11.24"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-03",
+   "gold": [
+    "Ca.3.6.12"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.1.25.32",
+     "As.1.17.6",
+     "Ca.3.1.22-2",
+     "Ca.6.15.44",
+     "Su.1.35.47"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Su.1.35.27",
+     "Ca.1.25.32",
+     "Su.1.15.44",
+     "Ca.3.6.12",
+     "As.1.17.6"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.15.44",
+     "Su.1.35.27",
+     "Ca.1.25.32",
+     "As.1.17.6",
+     "As.1.20.30"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-04",
+   "gold": [
+    "Ca.3.6.12"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.1.57",
+     "As.1.19.25",
+     "Su.1.15.9",
+     "Su.1.15.3",
+     "As.1.19.3"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.20.3",
+     "Ca.1.25.32",
+     "Su.1.35.27",
+     "Ca.2.4.24",
+     "Ah.1.12.14"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.35.27",
+     "Ca.1.25.32",
+     "As.1.20.30",
+     "Su.1.15.4-2",
+     "As.1.20.3"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-06",
+   "gold": [
+    "Ca.3.6.12"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.19.3",
+     "Ah.1.8.10",
+     "Su.1.15.9",
+     "As.1.1.24",
+     "Ca.3.5.21"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.3.5.21",
+     "Ca.3.5.22",
+     "Ca.6.15.86",
+     "Su.1.35.27",
+     "As.1.19.3"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.20.15",
+     "As.1.20.7",
+     "Su.1.15.4-1",
+     "Ah.1.12.14",
+     "Ca.2.4.8"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-12",
+   "gold": [
+    "Ca.6.15.56"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ca.6.15.56",
+     "Ca.6.15.195"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.56",
+     "Ca.6.15.57",
+     "As.1.11.38",
+     "Su.1.46.295",
+     "Ca.6.15.201"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.56",
+     "Ca.6.15.57",
+     "Su.1.46.302",
+     "Ca.3.1.22-4",
+     "Ca.6.15.247"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-16",
+   "gold": [
+    "Ca.3.8.95",
+    "Ah.1.1.9",
+    "Ah.1.1.10"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.3.8.95",
+     "Ah.1.1.9",
+     "Ah.1.1.10",
+     "Su.3.4.16",
+     "Su.3.4.14"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.3.8.95",
+     "Ah.1.1.9",
+     "Ah.1.1.10",
+     "Su.3.4.35",
+     "Su.3.4.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.3.8.95",
+     "Ah.1.1.9",
+     "Ah.1.1.10",
+     "Su.3.4.16",
+     "Su.3.4.71"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-19",
+   "gold": [
+    "Ca.3.8.98"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.77",
+     "Su.3.4.99",
+     "Ca.3.8.99",
+     "Ca.3.8.95",
+     "As.2.8.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.63",
+     "Ca.3.8.95",
+     "Su.3.4.99",
+     "As.2.8.4",
+     "Ca.6.15.58"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.63",
+     "Su.3.4.99",
+     "Ca.3.8.95",
+     "As.2.8.4",
+     "Ca.6.15.58"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-21",
+   "gold": [
+    "Ca.3.8.96"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.77",
+     "Su.3.4.99",
+     "Ca.3.8.99",
+     "Ah.3.2.79",
+     "Ah.2.3.103"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.14",
+     "Su.3.4.96",
+     "Ah.2.3.103",
+     "Ca.3.8.99",
+     "Ca.3.8.95"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.2.3.103",
+     "Su.3.4.96",
+     "Su.3.4.77",
+     "Ca.3.8.99",
+     "Ah.3.2.26"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-23",
+   "gold": [
+    "Ca.4.1.27"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.4.1.27",
+     "Ca.4.1.28",
+     "Ah.1.9.1",
+     "As.1.17.12",
+     "Su.3.1.3"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.17.12",
+     "As.1.17.25",
+     "Ah.1.9.9",
+     "Su.3.1.2",
+     "Su.3.1.1"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "As.1.17.12",
+     "As.1.17.25",
+     "Ah.1.9.9",
+     "Su.3.1.1",
+     "Ca.4.1.27"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-24",
+   "gold": [
+    "Ca.4.1.27",
+    "Ah.1.9.1"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.524",
+     "As.1.17.12",
+     "Ca.6.15.13",
+     "Ah.1.9.9",
+     "As.1.17.8"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.524",
+     "As.1.17.12",
+     "Ca.6.15.13",
+     "As.1.17.25",
+     "Ah.1.9.9"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.13",
+     "Ca.6.15.14",
+     "As.1.17.6",
+     "Ah.1.9.8",
+     "Ca.4.1.27"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-26",
+   "gold": [
+    "Ah.1.1.13",
+    "Ca.6.15.16"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.13",
+     "Ca.6.15.16",
+     "Ah.1.11.4",
+     "Su.1.14.6",
+     "Ca.2.5.3"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.14.6",
+     "Su.1.14.16",
+     "Ca.6.15.22",
+     "Ca.2.5.3",
+     "Ca.6.15.15"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Su.1.14.6",
+     "Ca.6.15.22",
+     "Su.1.14.16",
+     "Ca.6.15.16",
+     "Ah.1.1.13"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-28",
+   "gold": [
+    "Ca.6.15.15",
+    "Ca.6.15.17"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ca.6.15.119",
+     "Ca.3.5.19"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ca.6.15.119",
+     "Ca.6.15.246"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.13",
+     "Ca.6.15.16",
+     "Ah.1.11.4",
+     "Ca.6.15.15",
+     "Su.1.14.37"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-35",
+   "gold": [
+    "Ca.3.1.22"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.10.21",
+     "As.1.10.3",
+     "Su.3.4.44",
+     "Ca.3.1.24",
+     "Ca.1.5.8"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.10.21",
+     "Ca.3.1.25-7",
+     "As.1.10.15",
+     "Su.3.4.44",
+     "Ca.1.5.8"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.10.21",
+     "As.1.10.19",
+     "Ca.3.1.25-7",
+     "Su.3.4.44",
+     "Ca.3.1.25-8"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-37",
+   "gold": [
+    "Ca.3.1.22"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.3.1.24",
+     "Ca.3.1.25-1",
+     "As.1.10.14",
+     "As.1.10.17",
+     "Ca.3.1.25-3"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.3.1.21",
+     "Ca.3.1.22-1",
+     "Ca.3.1.22",
+     "Ca.3.2.4",
+     "As.1.10.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.3.1.22",
+     "Ca.3.2.4",
+     "As.1.10.4",
+     "As.1.10.21",
+     "Ca.3.1.22-1"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-39",
+   "gold": [
+    "Ah.1.11.5"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.28.4",
+     "Ah.2.3.61",
+     "Ah.1.1.13",
+     "Ah.1.11.5",
+     "As.1.1.29"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.15.34",
+     "As.1.19.28",
+     "Ah.1.1.13",
+     "As.1.11.17",
+     "As.1.19.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.1.13",
+     "As.1.1.29",
+     "Ah.1.13.24-1+1",
+     "As.1.19.28",
+     "Su.1.15.8"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-42",
+   "gold": [
+    "Ca.1.30.12",
+    "Ca.3.5.3"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.3.5.3",
+     "Ca.3.5.7",
+     "Ca.3.5.8",
+     "Ca.3.5.1",
+     "Su.3.9.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.3.5.3",
+     "Ca.3.5.7",
+     "Ca.3.5.8",
+     "Ca.3.5.1",
+     "Su.3.9.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.3.5.3",
+     "Ca.3.5.7",
+     "Ca.3.5.8",
+     "Ca.3.5.1",
+     "Su.3.9.13"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-45",
+   "gold": [
+    "Ah.1.1.9",
+    "Ca.1.13.68"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "As.1.1.24"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ca.1.26.94"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ca.1.26.94"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-46",
+   "gold": [
+    "Ah.1.1.9",
+    "Ca.1.13.65",
+    "Ca.1.13.68",
+    "Ca.1.13.69"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "As.1.1.24"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ca.1.26.94"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.9",
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ca.1.26.94"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-47",
+   "gold": [
+    "Ah.1.1.9"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.1.24",
+     "Ca.1.13.69",
+     "Ah.1.18.34",
+     "Ah.1.11.3",
+     "As.1.19.26"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.13.65",
+     "Ca.1.13.66",
+     "Ah.1.18.34",
+     "Ah.1.1.9",
+     "Ca.1.13.69"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.13.65",
+     "Ca.1.13.66",
+     "Ah.1.18.34",
+     "Ah.1.1.9",
+     "Ca.1.13.69"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-48",
+   "gold": [
+    "Ah.1.2.1"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "As.1.3.109",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "Su.4.24.2"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.46",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "Ah.1.2.33"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.46",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "As.1.3.35"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-49",
+   "gold": [
+    "Ah.1.2.1"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "As.1.3.123",
+     "Su.4.24.21",
+     "As.1.3.7",
+     "Ca.1.21.49"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "As.1.3.2",
+     "Ah.1.2.42",
+     "Su.4.24.22",
+     "As.1.3.43"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.2.1",
+     "As.1.3.43",
+     "As.1.3.2",
+     "Ah.1.2.42",
+     "Su.4.24.22"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-51",
+   "gold": [
+    "Ca.1.6.3",
+    "Ah.1.3.1"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.3",
+     "Ah.1.3.1",
+     "Ah.1.13.35-1+1",
+     "As.1.9.82",
+     "Su.4.24.46"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.46",
+     "As.1.4.48",
+     "Ah.1.2.40",
+     "As.1.9.82"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "Su.4.24.46",
+     "As.1.4.48",
+     "As.1.9.82",
+     "Ah.1.2.40"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-53",
+   "gold": [
+    "Ah.1.3.58"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.3.58",
+     "As.1.4.26",
+     "As.1.4.12",
+     "Ah.1.13.35-1+1",
+     "Ah.1.3.9"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.3.58",
+     "Ah.1.13.35-1+1",
+     "As.1.4.26",
+     "Ah.1.3.1",
+     "Ca.1.6.44"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.1.6.3",
+     "Ah.1.3.1",
+     "Ah.1.13.35-1+1",
+     "Su.4.24.46",
+     "As.1.4.61"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-56",
+   "gold": [
+    "Ca.1.21.58",
+    "Ca.1.21.59"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.1.21.35",
+     "Ca.1.21.36",
+     "Su.3.4.71",
+     "Su.3.4.16",
+     "Ah.1.7.68"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.9.19",
+     "Ah.1.7.68",
+     "Ah.1.7.66",
+     "Su.3.4.43",
+     "Ah.3.2.28"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.9.19",
+     "As.1.9.25",
+     "Su.3.4.42",
+     "Ca.1.21.50",
+     "As.1.20.31"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-57",
+   "gold": [
+    "Ca.1.21.36",
+    "Ca.1.21.37"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.21.35",
+     "Ca.1.21.36",
+     "Su.4.24.88",
+     "Ah.1.7.68",
+     "Su.3.4.93"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.41",
+     "Ah.1.7.68",
+     "As.1.9.56",
+     "As.1.9.19",
+     "Ah.3.2.28"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.3.4.41",
+     "As.1.9.23",
+     "Su.3.4.88",
+     "Ah.1.7.68",
+     "As.1.9.19"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-58",
+   "gold": [
+    "Ca.1.21.44",
+    "Ca.1.21.46",
+    "Ca.1.21.47",
+    "Ah.1.7.57"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.21.39",
+     "Ca.1.21.40",
+     "Ca.1.21.41",
+     "Ca.1.21.43",
+     "Ca.1.21.44"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.21.39",
+     "Ca.1.21.40",
+     "Ca.1.21.41",
+     "Ca.1.21.43",
+     "Ca.1.21.44"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.21.39",
+     "Ca.1.21.40",
+     "Ca.1.21.41",
+     "Ca.1.21.43",
+     "Ca.1.21.44"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-59",
+   "gold": [
+    "Ca.1.21.43"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "As.1.9.26",
+     "Ca.1.21.44",
+     "Ca.1.6.45",
+     "As.1.9.82",
+     "Ca.1.21.43"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.21.44",
+     "As.1.4.27",
+     "As.1.9.26",
+     "Ah.1.3.26",
+     "Ah.1.3.55"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.1.21.44",
+     "Ah.1.7.57",
+     "Ca.1.21.41",
+     "Ca.1.6.45",
+     "As.1.9.26"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-60",
+   "gold": [
+    "Ca.1.21.39",
+    "Ca.1.21.40",
+    "Ca.1.21.41"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.9.26",
+     "Ca.1.21.44",
+     "Ca.1.6.45",
+     "As.1.9.82",
+     "Ca.1.21.43"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.21.44",
+     "As.1.4.27",
+     "As.1.9.26",
+     "Ah.1.3.26",
+     "Ah.1.3.55"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.21.44",
+     "Ca.1.6.45",
+     "Ah.1.7.57",
+     "Ca.1.21.41",
+     "As.1.9.26"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "C-62",
+   "gold": [
+    "Ah.1.2.11",
+    "Ah.1.2.12",
+    "Ca.1.7.33"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.1.7.31",
+     "Ca.1.7.32",
+     "As.1.4.16",
+     "As.1.4.24",
+     "Ca.1.7.34"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.7.31",
+     "Ca.1.7.32",
+     "Ca.1.7.34",
+     "Su.4.24.48",
+     "As.1.4.16"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.1.7.31",
+     "Ca.1.7.32",
+     "Ca.1.7.34",
+     "As.1.4.16",
+     "Su.4.24.48"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-01",
+   "gold": [
+    "Ca.1.1.59",
+    "Ah.1.1.11"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.6",
+     "Ah.1.1.7",
+     "Ca.1.1.57",
+     "Ah.1.1.11",
+     "Ah.1.1.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.3.3.17",
+     "As.1.17.43",
+     "Su.3.4.58",
+     "Su.1.46.360",
+     "Ca.6.15.72"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.2.4.40",
+     "Ca.6.15.72",
+     "Ca.1.6.7",
+     "Su.1.46.128",
+     "Ca.6.15.58"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-03",
+   "gold": [
+    "Ah.1.1.12",
+    "Ca.1.1.61"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.1.6",
+     "Ah.1.1.7",
+     "Ca.1.1.57",
+     "Ah.1.1.11",
+     "Ah.1.1.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.3.2.71",
+     "Su.3.4.14",
+     "Ah.3.3.17",
+     "As.1.9.38",
+     "Ca.2.4.20"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.2.3.103",
+     "Ca.2.4.23",
+     "Ca.2.4.13",
+     "Ah.3.14.45",
+     "Su.1.46.155"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-04",
+   "gold": [
+    "Ah.1.12.4",
+    "Ah.1.12.5",
+    "Ah.1.12.6",
+    "Ah.1.12.8",
+    "Ah.1.12.9"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "As.1.20.23",
+     "Ah.1.12.4",
+     "Ah.1.12.17",
+     "Su.1.15.4-1",
+     "Ca.2.5.8-2"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.1",
+     "Ah.1.12.4",
+     "As.1.20.23",
+     "As.1.20.27",
+     "Ca.6.15.203"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.1",
+     "Ah.1.12.17",
+     "As.1.20.27",
+     "Su.1.46.75",
+     "Ca.6.15.203"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-05",
+   "gold": [
+    "Ah.1.12.10",
+    "Ah.1.12.13",
+    "Ah.1.12.14"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.14",
+     "As.1.20.23",
+     "Ah.1.12.17",
+     "As.1.20.31",
+     "Su.1.15.4-2"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.14",
+     "As.1.20.23",
+     "As.1.20.26",
+     "Ah.1.12.17",
+     "Su.1.46.75"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.17",
+     "As.1.20.26",
+     "Ah.1.12.14",
+     "As.1.20.27",
+     "Ca.1.26.92"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-15",
+   "gold": [
+    "Ca.6.15.3",
+    "Ca.6.15.4"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "As.1.11.14",
+     "Ca.6.15.3",
+     "Ca.6.15.213",
+     "As.1.17.6",
+     "As.1.9.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.17.6",
+     "As.1.11.14",
+     "Ca.1.25.32",
+     "Ah.1.9.8",
+     "Ca.6.15.213"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.11.14",
+     "As.1.17.6",
+     "Ca.2.1.12-1",
+     "Ca.6.15.210",
+     "Ca.6.15.59"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-16",
+   "gold": [
+    "Ah.1.13.28",
+    "Ah.1.13.29"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.8.27",
+     "Su.1.46.506",
+     "As.1.11.23",
+     "As.1.11.25",
+     "Ca.6.15.95"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.208",
+     "Ca.6.15.209",
+     "Ah.1.8.27",
+     "As.1.11.23",
+     "Ah.1.13.25"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.208",
+     "Ca.6.15.209",
+     "Ca.6.15.75",
+     "Su.1.46.506",
+     "Ah.1.8.27"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-18",
+   "gold": [
+    "Ca.6.15.17"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-6",
+     "Ca.2.5.8-5",
+     "Su.3.4.52",
+     "Su.3.4.10",
+     "Su.1.15.21"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.14.6",
+     "Su.1.14.20",
+     "Ca.6.15.22",
+     "Ca.2.5.3",
+     "Ah.1.1.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.14.6",
+     "Su.1.14.11",
+     "As.1.9.7",
+     "As.1.17.39",
+     "Ah.3.2.66"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-23",
+   "gold": [
+    "Ca.1.26.81",
+    "Ca.1.26.85"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.1.27.3",
+     "Ca.1.25.33",
+     "As.1.10.21",
+     "As.1.9.116",
+     "Su.1.46.469"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.27.3",
+     "Ca.1.25.33",
+     "As.1.10.21",
+     "Su.1.46.460",
+     "As.1.10.15"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ca.1.27.3",
+     "Ca.1.25.33",
+     "Su.1.46.508",
+     "Su.1.46.1",
+     "As.1.10.21"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-24",
+   "gold": [
+    "Ca.1.26.86",
+    "Ca.1.26.87"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ah.1.8.1",
+     "Ca.1.26.86"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.6.15.3",
+     "Ca.6.15.4",
+     "Ca.6.15.39",
+     "Ah.1.8.1",
+     "Ca.1.25.32"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.8.1",
+     "Ca.1.5.3",
+     "As.1.11.2",
+     "Ca.1.25.32",
+     "Ca.1.26.86"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-25",
+   "gold": [
+    "Ca.1.26.102",
+    "Ca.1.26.103"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.417",
+     "Ca.2.1.10",
+     "Ca.3.1.25-5",
+     "Ah.1.8.3",
+     "Ca.1.25.31"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.505",
+     "Ca.1.25.31",
+     "Ca.2.1.15",
+     "Su.1.46.508",
+     "Ca.3.5.28"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.46.505",
+     "Ca.1.25.31",
+     "Su.1.46.445",
+     "Ca.2.1.15",
+     "Ca.3.5.28"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-29",
+   "gold": [
+    "Ca.1.27.319",
+    "Ah.1.8.52"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.27.319",
+     "Ca.1.27.320",
+     "Ah.1.8.51",
+     "Ah.1.8.52",
+     "Ah.1.8.53"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.27.319",
+     "Ca.1.27.320",
+     "Ah.1.8.51",
+     "Ah.1.8.52",
+     "Ah.1.8.53"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.27.319",
+     "Ca.1.27.320",
+     "Ah.1.8.51",
+     "Ah.1.8.52",
+     "Ah.1.8.53"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-33",
+   "gold": [
+    "Ca.1.5.57",
+    "Ca.1.5.58",
+    "Ca.1.5.59",
+    "Ca.1.5.62"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.1",
+     "As.1.3.99",
+     "Su.4.24.22",
+     "As.1.3.43",
+     "Su.4.24.46"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.1.2.33",
+     "As.1.3.99",
+     "Ah.1.2.42",
+     "As.1.3.43",
+     "Ca.2.2.20"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.3.32",
+     "Su.4.24.22",
+     "Ah.1.2.33",
+     "As.1.3.43",
+     "Ah.1.2.42"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-37",
+   "gold": [
+    "Ah.1.3.1",
+    "Ah.1.3.4",
+    "Ah.1.3.5",
+    "Ca.1.6.4"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.3",
+     "Ah.1.3.1",
+     "Ah.1.13.35-1+1",
+     "As.1.4.61",
+     "As.1.9.82"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Su.1.6.12",
+     "Ah.1.13.35-1+1",
+     "As.1.9.82",
+     "As.1.4.43",
+     "Su.1.6.1"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Su.1.6.12",
+     "Ca.1.6.9",
+     "As.1.9.82",
+     "As.1.4.43",
+     "Su.1.6.1"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-39",
+   "gold": [
+    "Ca.1.6.22",
+    "Ca.1.6.23",
+    "Ca.1.6.24",
+    "Ah.1.3.18"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.22",
+     "Ca.1.6.23",
+     "Ah.1.3.18",
+     "Ah.1.3.19",
+     "Ah.1.13.34"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.22",
+     "Ca.1.6.23",
+     "Ah.1.3.18",
+     "Ah.1.3.19",
+     "Ah.1.13.34"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.6.22",
+     "Ca.1.6.23",
+     "Ah.1.3.18",
+     "Ah.1.3.19",
+     "Su.1.6.13"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-42",
+   "gold": [
+    "Ca.1.6.46",
+    "Ca.1.6.47"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.1.6.3",
+     "Ah.1.3.1",
+     "As.1.9.82",
+     "Su.1.6.12",
+     "Ah.1.13.35-1+1"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.6.3",
+     "Ah.1.3.1",
+     "Ah.1.13.35-1+1",
+     "As.1.4.61",
+     "Su.1.6.12"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [],
+    "status": "insufficient_evidence"
+   }
+  },
+  {
+   "qid": "D-44",
+   "gold": [
+    "Ca.1.21.37",
+    "Ca.1.21.55",
+    "Ca.1.21.56"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.9.102",
+     "As.1.9.100",
+     "Ah.1.13.11",
+     "Su.3.4.1",
+     "Ca.1.21.57"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ca.1.5.31",
+     "Ca.1.5.32",
+     "Su.4.24.88",
+     "Su.3.4.42",
+     "Ah.1.7.62"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.9.47",
+     "Su.3.4.88",
+     "Su.3.4.75",
+     "Ah.1.7.62",
+     "As.1.9.77"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-46",
+   "gold": [
+    "Ah.1.2.11",
+    "Ah.1.2.12"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "As.1.4.16",
+     "As.1.4.24",
+     "As.1.3.63",
+     "Su.4.24.114",
+     "As.1.3.47"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.4.16",
+     "As.1.4.24",
+     "Su.4.24.46",
+     "Su.4.24.114",
+     "As.1.3.63"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "As.1.4.16",
+     "As.1.4.24",
+     "Ah.1.2.14",
+     "Ca.1.7.34",
+     "Su.4.24.43"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-47",
+   "gold": [
+    "Ca.1.7.33",
+    "Ah.1.2.10"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Su.4.24.48",
+     "Ca.1.7.33-1",
+     "Su.4.24.44",
+     "As.1.4.16",
+     "Ah.1.2.14"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Su.4.24.48",
+     "Ca.1.7.33-1",
+     "Su.4.24.44",
+     "As.1.9.13",
+     "Ah.1.2.14"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Su.4.24.48",
+     "Ca.1.7.33-1",
+     "Su.4.24.44",
+     "As.1.9.13",
+     "Ah.1.2.14"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-51",
+   "gold": [
+    "Ca.1.13.66",
+    "Ca.1.13.67",
+    "Ca.1.13.68",
+    "Ca.1.13.69"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ah.1.1.9",
+     "As.1.1.24"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ah.1.1.9",
+     "Ca.3.5.28",
+     "Ah.1.8.11"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ca.1.13.68",
+     "Ca.1.13.69",
+     "Ca.1.13.65",
+     "Ah.1.1.9",
+     "As.1.1.24"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-83",
+   "gold": [
+    "Ah.1.12.8"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-2",
+     "Su.1.15.4-1",
+     "Ca.2.5.8-3",
+     "As.1.20.14",
+     "Ah.1.12.4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.1",
+     "Ah.1.12.4",
+     "As.1.20.4",
+     "As.1.20.14",
+     "Su.1.15.4-1"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.18",
+     "Ah.1.12.17",
+     "As.1.20.22",
+     "Ah.1.13.39",
+     "Su.1.46.75"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-89",
+   "gold": [
+    "Ah.1.12.15",
+    "Ah.1.12.16"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "As.1.20.4",
+     "Ah.1.12.15",
+     "As.1.20.14",
+     "Ah.1.12.16",
+     "Ca.2.5.8-4"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "As.1.20.4",
+     "Ah.1.12.16",
+     "Ah.1.12.14",
+     "Su.1.46.197",
+     "As.1.20.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.16",
+     "Su.1.46.197",
+     "As.1.20.13",
+     "Ah.1.12.3",
+     "Ca.2.4.11"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-90",
+   "gold": [
+    "Ah.1.12.17"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-4",
+     "Ca.2.5.8-3",
+     "Ah.1.12.15",
+     "As.1.20.28",
+     "As.1.20.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.20.4",
+     "As.1.20.13",
+     "Ah.1.12.14",
+     "Ah.1.12.15",
+     "Ca.2.5.8-4"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.16",
+     "As.1.20.13",
+     "Ah.1.12.3",
+     "As.1.20.30",
+     "Ca.2.4.11"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-91",
+   "gold": [
+    "Ah.1.12.17",
+    "Ah.1.12.18"
+   ],
+   "en": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.18",
+     "Ca.2.5.8-4",
+     "Ah.1.12.15",
+     "Ca.2.5.8-2",
+     "As.1.20.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": true,
+    "top5": [
+     "As.1.20.4",
+     "Ah.1.12.18",
+     "Ah.1.12.15",
+     "As.1.20.13",
+     "Ca.2.5.8-4"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": true,
+    "top5": [
+     "Ah.1.12.18",
+     "Ah.1.12.16",
+     "As.1.20.13",
+     "As.1.20.30",
+     "Ca.2.4.11"
+    ],
+    "status": "retrieval_only"
+   }
+  },
+  {
+   "qid": "D-92",
+   "gold": [
+    "Ah.1.12.18"
+   ],
+   "en": {
+    "hit": false,
+    "top5": [
+     "Ca.2.5.8-4",
+     "Ah.1.12.15",
+     "Ca.2.5.8-3",
+     "As.1.20.14",
+     "As.1.20.13"
+    ],
+    "status": "retrieval_only"
+   },
+   "hi": {
+    "hit": false,
+    "top5": [
+     "As.1.20.4",
+     "Ah.1.12.15",
+     "As.1.20.13",
+     "Ah.1.12.16",
+     "Su.1.46.197"
+    ],
+    "status": "retrieval_only"
+   },
+   "mr": {
+    "hit": false,
+    "top5": [
+     "Ah.1.12.16",
+     "Ah.1.12.3",
+     "Su.1.46.197",
+     "As.1.20.13",
+     "As.1.20.30"
+    ],
+    "status": "retrieval_only"
+   }
+  }
+ ]
+}
