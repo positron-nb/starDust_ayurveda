@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
-import type { ChapterRef, Curriculum, PracticeQuestion, StudySubject, StudyTopic } from "../types";
+import type { ChapterRef, Curriculum, PracticeQuestion, StudyModule, StudySubject, StudyTopic } from "../types";
 import { Chip, ErrorBox, Section, Spinner } from "./common";
 
 type Lang = "en" | "hi" | "mr";
 const LANGS: { id: Lang; label: string }[] = [{ id: "en", label: "English" }, { id: "hi", label: "हिन्दी" }, { id: "mr", label: "मराठी" }];
-const YEAR_LABEL: Record<number, string> = { 1: "I Prof", 2: "II Prof", 3: "III Prof" };
+const YEAR_LABEL: Record<number, string> = { 1: "I Prof", 2: "II Prof", 3: "III Prof", 4: "1st year", 5: "Final years" };
 const STHANA: Record<string, string[]> = {
   Ca: ["", "Sū", "Ni", "Vi", "Śā", "In", "Ci", "Ka", "Si"],
   Su: ["", "Sū", "Ni", "Śā", "Ci", "Ka", "Utt"],
@@ -87,12 +87,40 @@ function TopicCard({ t, lang, onAsk, onOpen }: { t: StudyTopic; lang: Lang; onAs
   );
 }
 
+function Modules({ mods }: { mods: StudyModule[] }) {
+  const sems = [...new Set(mods.map((m) => m.semester))];
+  return (
+    <Section title={`Modules · ${mods.length} · ${mods.reduce((a, m) => a + m.credits, 0)} credits`}>
+      <div className="grid md:grid-cols-2 gap-3">
+        {sems.map((se) => (
+          <div key={se} className="border border-line rounded-md bg-white p-2">
+            <div className="label mb-1">Semester {se}</div>
+            <ul className="space-y-0.5 text-sm">
+              {mods.filter((m) => m.semester === se).map((m) => (
+                <li key={m.id} className="flex gap-2" title={m.paper}>
+                  <span className="text-muted text-xs shrink-0 w-9 mt-0.5">{m.id}</span>
+                  <span className="flex-1">{m.name}</span>
+                  <span className="text-muted text-xs shrink-0 mt-0.5">{m.credits} cr</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="text-[11px] text-muted mt-2">From the syllabus credit framework. Topics below link the modules that the classical texts cover to the chapters.</p>
+    </Section>
+  );
+}
+
 function SubjectView({ s, lang, onAsk, onOpen }: { s: StudySubject; lang: Lang; onAsk: (q: string, lang: Lang) => void; onOpen: (pid: string) => void }) {
   return (
     <div className="space-y-4">
       <Section title={s.name} right={<Chip>{s.code}</Chip>}>
         {s.syllabus
-          ? <p className="text-[11px] text-muted">From the NCISM UG syllabus document {s.syllabus}.pdf. Topics below are the parts of the subject that the classical texts in PRAMAAN cover.</p>
+          ? <div className="flex flex-wrap items-center gap-2">
+              {s.pdf && <a className="btn-primary !py-1 !px-2 text-xs" href={s.pdf} target="_blank" rel="noopener">Open syllabus PDF ↗</a>}
+              <p className="text-[11px] text-muted flex-1 min-w-[200px]">From the {s.syllabus_label} {s.syllabus}.pdf. Topics below are the parts of the subject that the classical texts in PRAMAAN cover.</p>
+            </div>
           : <p className="text-sm text-muted">Syllabus document for this subject has not been added yet.</p>}
         {s.outcomes.length > 0 && (
           <details className="mt-2" open>
@@ -103,6 +131,7 @@ function SubjectView({ s, lang, onAsk, onOpen }: { s: StudySubject; lang: Lang; 
           </details>
         )}
       </Section>
+      {s.modules.length > 0 && <Modules mods={s.modules} />}
       {s.readings.length > 0 && (
         <Section title="Chapters to read (Samhita path)">
           <div className="space-y-3">
@@ -140,13 +169,18 @@ export function Study({ onAsk, onOpen }: { onAsk: (q: string, lang: "en" | "hi")
   return (
     <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-4">
       <aside className="space-y-4 min-w-0">
-        <Section title="BAMS study map">
-          <div className="flex rounded-md border border-line overflow-hidden text-sm mb-3" role="radiogroup" aria-label="Professional year">
-            {[1, 2, 3].map((n) => (
-              <button key={n} role="radio" aria-checked={year === n} onClick={() => { setYear(n); setCode(null); }}
-                className={`flex-1 px-2 py-1 ${year === n ? "bg-forest-700 text-white" : "bg-white text-forest-700"}`}>{YEAR_LABEL[n]}</button>
-            ))}
-          </div>
+        <Section title="Study map">
+          {[{ label: "BAMS (UG)", ids: [1, 2, 3] }, { label: "MD Kriya Sharira (PG)", ids: [4, 5] }].map((g) => (
+            <div key={g.label} className="mb-3">
+              <div className="label mb-1">{g.label}</div>
+              <div className="flex rounded-md border border-line overflow-hidden text-sm" role="radiogroup" aria-label={g.label}>
+                {g.ids.filter((n) => !cur || cur.years.some((x) => x.id === n)).map((n) => (
+                  <button key={n} role="radio" aria-checked={year === n} onClick={() => { setYear(n); setCode(null); }}
+                    className={`flex-1 px-2 py-1 ${year === n ? "bg-forest-700 text-white" : "bg-white text-forest-700"}`}>{YEAR_LABEL[n]}</button>
+                ))}
+              </div>
+            </div>
+          ))}
           {y && <p className="text-[11px] text-muted mb-2">{y.name} · {y.duration}</p>}
           <ul className="space-y-1 text-sm">
             {y?.subjects.map((s) => (
@@ -167,7 +201,7 @@ export function Study({ onAsk, onOpen }: { onAsk: (q: string, lang: "en" | "hi")
           </div>
           <p className="text-[11px] text-muted mt-2">Questions and practice items are shown in this language where a translation exists. Verses are always shown in Sanskrit.</p>
         </Section>
-        {cur && <p className="text-[11px] text-muted px-1">Study map {cur.version}. Subjects and course outcomes from the NCISM BAMS syllabus documents; practice questions from the clinical lead's question bank.</p>}
+        {cur && <p className="text-[11px] text-muted px-1">Study map {cur.version}. Subjects, course outcomes and modules from the NCISM BAMS and MD/MS Ayurveda syllabus documents; practice questions from the clinical lead's question bank.</p>}
       </aside>
       <div className="min-w-0">
         <ErrorBox error={error} />

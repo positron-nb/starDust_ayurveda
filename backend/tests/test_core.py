@@ -521,8 +521,13 @@ def test_curriculum_resolves(store):
     raw = yaml.safe_load((settings.data_dir / "curated" / "curriculum.yaml").read_text(encoding="utf-8"))
     bank = {json.loads(x)["topic"] for x in QUESTION_BANK.read_text(encoding="utf-8").splitlines() if x.strip()}
     cur = load_curriculum(store)
-    assert [len(y["subjects"]) for y in cur["years"]] == [5, 6, 9]
+    assert [len(y["subjects"]) for y in cur["years"]] == [5, 6, 9, 1, 1]
     by_code = {s["code"]: s for y in cur["years"] for s in y["subjects"]}
+    from pramaan.config import REPO_ROOT
+    for s in by_code.values():                       # every syllabus document opens from the Study tab
+        assert (s["pdf"] is None) == (s["syllabus"] is None), s["code"]
+        assert s["pdf"] is None or (REPO_ROOT / "frontend" / "public" / s["pdf"].lstrip("/")).is_file(), s["pdf"]
+    assert len(by_code["AYPG-KS"]["modules"]) == 32 and len(by_code["AYPG-AB-KS"]["modules"]) == 8
     for s in raw["subjects"]:
         got = by_code[s["code"]]
         for r, rr in zip(s.get("readings", []), got["readings"]):

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 
 import yaml
@@ -31,6 +32,11 @@ def _bank() -> dict[str, list[dict]]:
     return out
 
 
+def syllabus_pdf(code: str) -> str:
+    """URL of the subject's NCISM syllabus PDF, served from frontend/public/syllabus/."""
+    return "/syllabus/" + re.sub(r"[^A-Za-z0-9-]", "-", code) + ".pdf"
+
+
 def load_curriculum(store: CorpusStore) -> dict:
     d = yaml.safe_load((settings.data_dir / "curated" / "curriculum.yaml").read_text(encoding="utf-8"))
     bank = _bank()
@@ -53,5 +59,8 @@ def load_curriculum(store: CorpusStore) -> dict:
                            "chapters": [c for c in (chapter_info(store, k) for k in t.get("chapters", [])) if c],
                            "practice": practice})
         by_year[s["year"]]["subjects"].append({"code": s["code"], "name": s["name"], "syllabus": s.get("syllabus"),
-                                               "outcomes": s.get("outcomes", []), "readings": readings, "topics": topics})
+                                               "syllabus_label": s.get("syllabus_label", "NCISM UG syllabus document"),
+                                               "pdf": syllabus_pdf(s["code"]) if s.get("syllabus") else None,
+                                               "outcomes": s.get("outcomes", []), "modules": s.get("modules", []),
+                                               "readings": readings, "topics": topics})
     return {"version": d["version"], "years": years}

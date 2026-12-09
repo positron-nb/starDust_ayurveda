@@ -1,6 +1,8 @@
 # NCISM BAMS (Ayurvedacharya, UG) study map for PRAMAAN's Study tab.
 # Source: the NCISM UG syllabus documents (AyUG-*), shared with the team by the clinical lead on 9 Dec 2026,
 # and her list of subjects per professional year (each professional year is 1.5 years).
+# PG (MD Kriya Sharira): NCISM AYPG-AB-KS (Semester II) and AYPG-KS (Semesters III-VI), shared by her on 9 Dec 2026.
+# Each syllabus PDF is served from frontend/public/syllabus/<code>.pdf (code with non-alphanumerics as '-').
 # - outcomes: the course learning outcomes (CO) of each syllabus, Table 1, lightly cleaned of PDF layout breaks.
 # - readings: chapters a student reads in full in the source reader (Samhita Adhyayan subjects read whole chapters).
 # - topics: syllabus topics that the classical corpus covers. `syllabus_term` must occur in that syllabus
@@ -8,7 +10,7 @@
 #   8 Si; Su 1 Sū 2 Ni 3 Śā 4 Ci 5 Ka 6 Utt; Ah 1 Sū 2 Śā 3 Ni 4 Ci 5 Ka 6 Utt).
 #   `practice` lists topic names of the clinical lead's question bank (eval/benchmark/question_bank_v1.jsonl).
 # Topics are a starting map for the classical-text parts of each subject, not the full syllabus.
-version: curriculum-2026.12.09.1
+version: curriculum-2026.12.09.2
 years:
   - id: 1
     name: First Professional BAMS
@@ -19,6 +21,14 @@ years:
   - id: 3
     name: Third Professional BAMS
     duration: 1.5 years
+  - id: 4
+    name: MD/MS Ayurveda, first year (Semester II)
+    duration: Semester II
+    program: PG
+  - id: 5
+    name: MD Kriya Sharira, final years (Semesters III–VI)
+    duration: 2 years, 4 semesters
+    program: PG
 
 subjects:
   # ---------------------------------------------------------------- I professional
@@ -395,3 +405,101 @@ subjects:
     topics:
       - {title: Raktapitta, syllabus_term: Raktapitta, en: "What are the principles of treatment of raktapitta?", hi: "रक्तपित्त चिकित्सा के सिद्धांत क्या हैं?", mr: "रक्तपित्त चिकित्सेचे सिद्धांत कोणते?", chapters: [Ca.6.4]}
       - {title: Hikka and Shwasa, syllabus_term: Shwasa, en: "What are the types of hikkā and śvāsa?", hi: "हिक्का और श्वास के प्रकार क्या हैं?", mr: "हिक्का आणि श्वासाचे प्रकार कोणते?", chapters: [Ca.6.17]}
+
+  # ---------------------------------------------------------------- PG: MD Kriya Sharira
+  - code: AYPG-AB-KS
+    year: 4
+    name: Applied Basics of Kriya Sharira
+    syllabus: NCISM-AYPG-AB-KS
+    syllabus_label: NCISM MD/MS Ayurveda curriculum
+    outcomes:
+      - Analyze, apply, demonstrate the physiological and clinical significance of fundamental principles of Kriya Sharir, integrated with essential aspects of human physiology and biochemistry.
+      - Conducts Prakriti, Kostha, Sara, Agni adi Pariksha in Swastha and Aatura precisely at OPD, IPD, research Level; gives appropriate diet, life style modification; obtains clinical skills, entrepreneurship qualities to establish, run specialty based centers, clinics on above parameters.
+      - Analyze, interpret modern physiological concepts, integrating recent updates to enhance conceptual understanding, improve clinical and research skills.
+      - Utilize various objective parameters, investigative knowledge to distinguish between Prakrita and Vikrita, thereby enhancing diagnostic and therapeutic skills in clinical practice.
+      - Conduct clinical examinations and experiments, interpret results, and understand the applied physiology involved, justifying its relevance in the specialty. Apply this foundational knowledge to pursue advanced studies and excel in academics & professional practice.
+      - Exhibit a solid conceptual understanding, commitment to evidence-based research, recognizing the strengths and limitations of the concepts taught and observed.
+      - Develop academic and administrative skills to establish departmental laboratories and collaborate on research with allied sciences, clinical sciences, and biomedical engineering.
+      - Demonstrate ethical behaviour, effective verbal and written communication regarding physiology in Ayurveda and modern physiology. Prepare to contribute effectively as a member of teaching, administrative and research teams.
+    modules:
+      - {id: M1, name: "Application of Dosha, Dhatu, Mala", semester: 2, credits: 3}
+      - {id: M2, name: "Applied Physiology of Panchamahabhuta and Samanya-Visesha Siddhanta", semester: 2, credits: 2}
+      - {id: M3, name: "Doshik Biorhythm", semester: 2, credits: 2}
+      - {id: M4, name: "Srotas, Agni & Koshtha", semester: 2, credits: 2}
+      - {id: M5, name: "Prakriti & Ayurgenomics", semester: 2, credits: 2}
+      - {id: M6, name: "Saara", semester: 2, credits: 1}
+      - {id: M7, name: "Naadi Pariksha", semester: 2, credits: 1}
+      - {id: M8, name: "Standard operating procedures of Laboratory Experiments and diagnostic instruments", semester: 2, credits: 3}
+    topics:
+      - {title: Guna, sthana and karma of the dosha, syllabus_term: Sthana, en: "What are the guṇa, sthāna and karma of vāta, pitta and kapha?", hi: "वात, पित्त और कफ के गुण, स्थान और कर्म क्या हैं?", mr: "वात, पित्त आणि कफ यांचे गुण, स्थान आणि कर्म कोणते?", chapters: [Ah.1.1, Ah.1.12, Ca.1.12], practice: [Tridosha]}
+      - {title: Samanya-Vishesha Siddhanta, syllabus_term: Samanya, en: "What is the principle of sāmānya and viśeṣa?", hi: "सामान्य और विशेष का सिद्धांत क्या है?", mr: "सामान्य आणि विशेष सिद्धांत म्हणजे काय?", chapters: [Ca.1.1]}
+      - {title: Doshik biorhythm (day, night, age, digestion), syllabus_term: Biorhythm, en: "How do vāta, pitta and kapha predominate by age, time of day and stage of digestion?", hi: "आयु, दिन-रात और भोजन के समय वात, पित्त, कफ कैसे बढ़ते हैं?", mr: "वय, दिवस-रात्र आणि पचनानुसार वात, पित्त, कफ कसे वाढतात?", chapters: [Ah.1.1]}
+      - {title: Srotas, Agni and Koshtha, syllabus_term: Koshtha, en: "What are srotas, agni and koṣṭha?", hi: "स्रोतस्, अग्नि और कोष्ठ क्या हैं?", mr: "स्रोतस, अग्नी आणि कोष्ठ म्हणजे काय?", chapters: [Ca.3.5, Ca.6.15, Ah.1.1], practice: [Srotas, Agni, Koshtha]}
+      - {title: Prakriti, syllabus_term: Prakriti, en: "What is prakṛti and how is it formed?", hi: "प्रकृति क्या है?", mr: "प्रकृती म्हणजे काय?", chapters: [Ca.3.8, Ca.4.4], practice: [Prakriti]}
+      - {title: Saara, syllabus_term: Saara, en: "What are the eight sāra (tissue excellence)?", hi: "आठ सार क्या हैं?", mr: "आठ सार कोणते?", chapters: [Ca.3.8]}
+
+  - code: AYPG-KS
+    year: 5
+    name: Kriya Sharira (MD)
+    syllabus: NCISM_Sem3-6_AYPG-KS
+    syllabus_label: NCISM MD/MS Ayurveda curriculum
+    outcomes:
+      - Analyze, apply, demonstrate the physiological and clinical significance of fundamental principles of Kriya Sharir, integrated with essential aspects of human physiology and biochemistry.
+      - Conducts Prakriti, Kostha, Sara, Agni adi Pariksha in Swastha and Aatura precisely at OPD, IPD, research Level; gives appropriate diet, life style modification; obtains clinical skills, entrepreneurship qualities to establish, run specialty based centers, clinics on above parameters.
+      - Analyze, interpret modern physiological concepts, integrating recent updates to enhance conceptual understanding, improve clinical and research skills.
+      - Utilize various objective parameters, investigative knowledge to distinguish between Prakrita and Vikrita, thereby enhancing diagnostic and therapeutic skills in clinical practice.
+      - Conduct clinical examinations and experiments, interpret results, and understand the applied physiology involved, justifying its relevance in the specialty. Apply this foundational knowledge to pursue advanced studies and excel in academics & professional practice.
+      - Exhibit a solid conceptual understanding, commitment to evidence-based research, recognizing the strengths and limitations of the concepts taught and observed.
+      - Develop academic and administrative skills to establish departmental laboratories and collaborate on research with allied sciences, clinical sciences, and biomedical engineering.
+      - Demonstrate ethical behaviour, effective verbal and written communication regarding physiology in Ayurveda and modern physiology. Prepare to contribute effectively as a member of teaching, administrative and research teams.
+    modules:
+      - {id: M1, name: "Vata Dosha", semester: 3, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M2, name: "Pitta Dosha", semester: 3, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M9, name: "Dhatu Poshana Nyaya", semester: 3, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 1}
+      - {id: M10, name: "Dhatu", semester: 3, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 3}
+      - {id: M17, name: "Aahara and Nutrition", semester: 3, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M18, name: "Aahara Vidhi Visheshaytana & Aahara Vidhi Vidhana", semester: 3, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M25, name: "Dharaniya and Adharaniya Vega", semester: 3, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+      - {id: M26, name: "Indriya", semester: 3, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+      - {id: M3, name: "Kapha Dosha", semester: 4, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M4, name: "Neuro-Immuno-Endocrinology", semester: 4, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M11, name: "Dhatu Saara", semester: 4, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 3}
+      - {id: M12, name: "Oja & Bala", semester: 4, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 1}
+      - {id: M19, name: "Koshtang- Avayaya Parichaya Part -1", semester: 4, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 1}
+      - {id: M20, name: "Koshtang- Avayaya Parichaya Part -2", semester: 4, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 3}
+      - {id: M27, name: "Manas and Atma", semester: 4, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 3}
+      - {id: M28, name: "Buddhi", semester: 4, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 1}
+      - {id: M5, name: "Prakriti", semester: 5, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 3}
+      - {id: M6, name: "Body Patterns & Personality", semester: 5, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 1}
+      - {id: M13, name: "Upadhatu – Part I (Stanya, Artava & Tvak)", semester: 5, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 2}
+      - {id: M14, name: "Upadhatu – Part II (Kandara adi)", semester: 5, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 2}
+      - {id: M21, name: "Agni and Koshta", semester: 5, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M22, name: "Grahani and Pittadhara Kala", semester: 5, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M29, name: "Dhruti, Smruti", semester: 5, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+      - {id: M30, name: "Nidra, Svapna", semester: 5, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+      - {id: M7, name: "Manasika Prakriti", semester: 6, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M8, name: "Bija, Bija Bhaga, Bija Bhaga Avayava", semester: 6, paper: "Paper 1: Dosha evam Prakriti Vijnaniyam", credits: 2}
+      - {id: M15, name: "Mala", semester: 6, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 3}
+      - {id: M16, name: "Dhatumala", semester: 6, paper: "Paper 2: Dhatu evam Mala Vijnaniyam", credits: 1}
+      - {id: M23, name: "Dasha Pranayatana, Hrudaya and Agni", semester: 6, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M24, name: "Ayu and Agni", semester: 6, paper: "Paper 3: Koshtanga evam Aahara Pakadi Vijnaniyam", credits: 2}
+      - {id: M31, name: "Ashtavidha, Dashavidha Pariksha", semester: 6, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+      - {id: M32, name: "Swathya Rakshana: Preventive Physiology", semester: 6, paper: "Paper 4: Satva Atma Indriyaadi Vijnaniyam", credits: 2}
+    topics:
+      - {title: "Vata, Pitta, Kapha (M1-M3)", syllabus_term: Vata Dosha, en: "What are the five types each of vāta, pitta and kapha?", hi: "वात, पित्त और कफ के पाँच-पाँच भेद क्या हैं?", mr: "वात, पित्त आणि कफ यांचे पाच प्रकार कोणते?", chapters: [Ah.1.12, Ca.1.12, Ah.1.11], practice: [Tridosha]}
+      - {title: "Dhatu Poshana Nyaya and Dhatu (M9-M10)", syllabus_term: Dhatu Poshana, en: "How are the dhātu nourished one from another?", hi: "धातुओं का पोषण कैसे होता है?", mr: "धातूंचे पोषण कसे होते?", chapters: [Ca.6.15], practice: [Saptadhatu]}
+      - {title: "Aahara Vidhi Visheshayatana (M18)", syllabus_term: Visheshaytana, en: "What are the eight āhāra-vidhi-viśeṣāyatana?", hi: "आठ आहारविधि विशेषायतन क्या हैं?", mr: "आठ आहारविधी विशेषायतन कोणते?", chapters: [Ca.3.1]}
+      - {title: "Dharaniya and Adharaniya Vega (M25)", syllabus_term: Dharaniya, en: "Which natural urges should not be suppressed?", hi: "कौन से वेग नहीं रोकने चाहिए?", mr: "कोणते वेग रोखू नयेत?", chapters: [Ca.1.7, Ah.1.4]}
+      - {title: "Indriya (M26)", syllabus_term: Indriya, en: "What are the indriya and their objects?", hi: "इन्द्रियाँ और उनके विषय क्या हैं?", mr: "इंद्रिये आणि त्यांचे विषय कोणते?", chapters: [Ca.1.8]}
+      - {title: "Dhatu Saara (M11)", syllabus_term: Saara, en: "What are the eight sāra (tissue excellence)?", hi: "आठ सार क्या हैं?", mr: "आठ सार कोणते?", chapters: [Ca.3.8]}
+      - {title: "Oja and Bala (M12)", syllabus_term: Bala, en: "What is ojas?", hi: "ओज क्या है?", mr: "ओज म्हणजे काय?", chapters: [Ca.1.30, Ca.1.17]}
+      - {title: "Manas and Atma (M27)", syllabus_term: Atma, en: "What are manas and ātmā according to Caraka?", hi: "मन और आत्मा क्या हैं?", mr: "मन आणि आत्मा म्हणजे काय?", chapters: [Ca.4.1]}
+      - {title: "Prakriti and Manasika Prakriti (M5, M7)", syllabus_term: Manasika Prakriti, en: "What is prakṛti and how is it formed?", hi: "प्रकृति क्या है?", mr: "प्रकृती म्हणजे काय?", chapters: [Ca.3.8, Ca.4.4], practice: [Prakriti]}
+      - {title: "Bija, Bija Bhaga, Bija Bhaga Avayava (M8)", syllabus_term: Bija Bhaga, en: "What does Caraka say about bīja, bījabhāga and bījabhāgāvayava?", hi: "बीज, बीजभाग और बीजभागावयव क्या हैं?", mr: "बीज, बीजभाग आणि बीजभागावयव म्हणजे काय?", chapters: [Ca.4.3, Ca.4.4]}
+      - {title: "Upadhatu (M13-M14)", syllabus_term: Upadhatu, en: "What are the upadhātu?", hi: "उपधातु क्या हैं?", mr: "उपधातू कोणते?", chapters: [Ca.6.15]}
+      - {title: "Mala and Dhatumala (M15-M16)", syllabus_term: Dhatumala, en: "What are the seven dhātu and their mala?", hi: "सप्त धातु और उनके मल क्या हैं?", mr: "सप्त धातू आणि त्यांचे मल कोणते?", chapters: [Ca.6.15, Ah.1.11], practice: [Dhatumala]}
+      - {title: "Agni, Koshta and Grahani (M21-M22, M24)", syllabus_term: Grahani, en: "What is agni and what are its types?", hi: "अग्नि क्या है और उसके प्रकार क्या हैं?", mr: "अग्नी म्हणजे काय आणि त्याचे प्रकार कोणते?", chapters: [Ca.6.15, Ca.3.6], practice: [Agni, Ama, Koshtha]}
+      - {title: "Dasha Pranayatana and Hrudaya (M23)", syllabus_term: Pranayatana, en: "What are the ten prāṇāyatana?", hi: "दस प्राणायतन क्या हैं?", mr: "दहा प्राणायतन कोणते?", chapters: [Ca.1.29, Ca.1.30]}
+      - {title: "Nidra and Svapna (M30)", syllabus_term: Svapna, en: "What is nidrā (sleep) according to the classical texts?", hi: "निद्रा क्या है?", mr: "निद्रा म्हणजे काय?", chapters: [Ca.1.21, Ca.5.5], practice: [Nidra]}
+      - {title: "Dashavidha Pariksha (M31)", syllabus_term: Dashavidha, en: "What is the tenfold examination (daśavidha parīkṣā) of the patient?", hi: "दशविध परीक्षा क्या है?", mr: "दशविध परीक्षा म्हणजे काय?", chapters: [Ca.3.8]}
+      - {title: "Swasthya Rakshana (M32)", syllabus_term: Swathya, en: "What daily regimen does Caraka give for keeping health?", hi: "स्वास्थ्य रक्षा के लिए दिनचर्या क्या है?", mr: "आरोग्य राखण्यासाठी दिनचर्या काय आहे?", chapters: [Ca.1.5, Ah.1.2]}
