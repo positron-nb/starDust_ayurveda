@@ -522,6 +522,7 @@ def test_curriculum_resolves(store):
     bank = {json.loads(x)["topic"] for x in QUESTION_BANK.read_text(encoding="utf-8").splitlines() if x.strip()}
     cur = load_curriculum(store)
     assert [len(y["subjects"]) for y in cur["years"]] == [5, 6, 9, 1, 1]
+    assert next(s for s in raw["subjects"] if s["code"] == "AyUG-RB")["syllabus"]
     by_code = {s["code"]: s for y in cur["years"] for s in y["subjects"]}
     from pramaan.config import REPO_ROOT
     for s in by_code.values():                       # every syllabus document opens from the Study tab
@@ -553,7 +554,7 @@ def test_text_report_and_chapter_reader():
     assert c.post("/api/text-reports", json={"passage_id": "Ca.9.9.9", "note": "x"}).status_code == 404
     assert c.post("/api/text-reports", json={"passage_id": rows[0]["passage_id"], "note": " "}).status_code == 422
     sm = c.get("/api/samprapti").json()
-    assert sm["status"] == "draft" and len(sm["diseases"]) == 4 and sm["framework"]
+    assert sm["status"] == "draft" and len(sm["diseases"]) == 8 and sm["framework"]
 
 
 def test_samprapti_maps_are_verse_checked(store):
@@ -561,7 +562,7 @@ def test_samprapti_maps_are_verse_checked(store):
     import pytest
     from pramaan.samprapti import SampraptiError, _item, load_samprapti
     d = load_samprapti(store)
-    assert [x["id"] for x in d["diseases"]] == ["jvara", "raktapitta", "prameha", "kushtha"]
+    assert [x["id"] for x in d["diseases"]] == ["jvara", "raktapitta", "prameha", "kushtha", "gulma", "shosha", "unmada", "apasmara"]
     for dz in d["diseases"]:
         st = dz["stages"]
         assert st["nidana"] and st["dosha"] and st["dushya"] and len(st["process"]) >= 4, dz["id"]
@@ -604,3 +605,28 @@ def test_marathi_definition_question_pins_definition(store, terms, retriever, po
     eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
     r = eng.run(QueryRequest(query="स्रोतस म्हणजे काय?", lang="hi", use_model=False))
     assert r.evidence[0].passage.passage_id == "Ca.3.5.3"
+
+
+def test_bare_textbook_terms_and_vatavyadhi_are_answerable(store, terms, retriever, policy):
+    """One-word searches (clinical lead, 9 Dec) return verses; Vātavyādhi questions reach Caraka Cikitsā 28."""
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    for q, lang in [("संप्राप्ति", "hi"), ("samprapti", "en"), ("hetu", "en"), ("nidana", "en"), ("pramana", "en"), ("प्रमाण", "hi")]:
+        r = eng.run(QueryRequest(query=q, lang=lang, use_model=False))
+        assert r.evidence, q
+    r = eng.run(QueryRequest(query="pramana", lang="en", use_model=False))
+    assert any(c.passage.passage_id.startswith(("Ca.1.11.", "Ca.3.4.")) for c in r.evidence[:3])
+    r = eng.run(QueryRequest(query="वातव्याधि के रोग कौन से हैं?", lang="hi", use_model=False))
+    assert any(c.passage.passage_id.startswith(("Ca.6.28.", "Ca.1.20.", "Ah.3.15.", "Ah.4.21.")) for c in r.evidence[:3])
+    assert not eng.run(QueryRequest(query="random words here", lang="en", use_model=False)).evidence
+
+
+def test_formulaic_openings_are_not_evidence_and_treatment_chapters_are_indexed(store, terms, retriever, policy):
+    """Chapter openings are dropped (clinical lead, divāsvapna review); treatment questions reach the Cikitsā chapters."""
+    from pramaan.pipeline import _formulaic
+    assert _formulaic("athātaḥ srotasāṃ vimānaṃ vyākhyāsyāmaḥ//") and _formulaic("yathovāca bhagavān dhanvantariḥ//")
+    assert not _formulaic("divā-svapno hito 'nyasmin kapha-pitta-karo hi saḥ")
+    eng = Engine(store, terms, policy, ScriptedLLM("x"), retriever)
+    r = eng.run(QueryRequest(query="kushtha chikitsa", lang="en", use_model=False))
+    assert any(c.passage.passage_id.startswith(("Ca.6.7.", "Ah.4.19.", "Su.4.9.")) for c in r.evidence)
+    r = eng.run(QueryRequest(query="वात प्रकृति के लक्षण", lang="hi", use_model=False))
+    assert {c.passage.passage_id.split(".")[0] for c in r.evidence} >= {"Ca", "Su", "Ah"}

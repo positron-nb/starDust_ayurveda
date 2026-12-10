@@ -10,7 +10,7 @@
 #   8 Si; Su 1 Sū 2 Ni 3 Śā 4 Ci 5 Ka 6 Utt; Ah 1 Sū 2 Śā 3 Ni 4 Ci 5 Ka 6 Utt).
 #   `practice` lists topic names of the clinical lead's question bank (eval/benchmark/question_bank_v1.jsonl).
 # Topics are a starting map for the classical-text parts of each subject, not the full syllabus.
-version: curriculum-2026.12.09.2
+version: curriculum-2026.12.09.3
 years:
   - id: 1
     name: First Professional BAMS
@@ -137,9 +137,18 @@ subjects:
   - code: AyUG-RB
     year: 2
     name: Rasashastra evam Bhaishajyakalpana
-    syllabus: null   # syllabus document not yet shared; subject listed by the clinical lead
-    outcomes: []
-    topics: []
+    syllabus: NCISM_II_BAMS_AyUG-RB__Rasashastra_evam_Bhaishajyakalpana
+    outcomes:
+      - Demonstrate application of principles of Ayurvediya Aushadhi Nirmana (Ayurvedic Pharmaceutics).
+      - Demonstrate application of principles of Ayurvediya Aushadhi Prayoga Vigyana (Clinical Pharmacology).
+      - Prepare Ayurvedic formulations in adherence to quality control parameters for raw materials, in-process and finished products.
+      - Justify rationality of selection and administration of Ayurvedic formulations.
+      - Demonstrate application of ethical, legal and regulatory aspects of manufacturing and sale of Ayurvedic formulations.
+      - Appraise research in current and emerging trend in Ayurvedic pharmaceuticals and allied sciences.
+    topics:
+      - {title: Panchavidha Kashaya Kalpana, syllabus_term: Panchavidha Kashaya, en: "What are the five forms of kaṣāya kalpanā (svarasa, kalka, śṛta, śīta, phāṇṭa)?", hi: "पंचविध कषाय कल्पना क्या है?", mr: "पंचविध कषाय कल्पना म्हणजे काय?", chapters: [Ca.1.4]}
+      - {title: Sneha Kalpana, syllabus_term: Sneha, en: "What are the sneha (ghṛta, taila, vasā, majjā) and when is each used?", hi: "चार स्नेह कौन से हैं और कब प्रयोग होते हैं?", mr: "चार स्नेह कोणते आणि कधी वापरतात?", chapters: [Ca.1.13]}
+      - {title: Asava and Arishta, syllabus_term: Asava, en: "What are the sources (yoni) of āsava described by Caraka?", hi: "आसव की योनियाँ क्या हैं?", mr: "आसवाच्या योनी कोणत्या?", chapters: [Ca.1.25]}
 
   - code: AyUG-AT
     year: 2

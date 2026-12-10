@@ -7,7 +7,7 @@
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
 # that concept ("what is X"). Chosen from the texts and corrected by the clinical lead (review of 6 Dec 2026).
-version: "terms-2026.12.09.3"
+version: "terms-2026.12.10.2"
 review_status: pending
 concepts:
   - id: agni
@@ -168,6 +168,95 @@ concepts:
       hi: [अश्वगंधा, अश्वगन्धा, असगंध]
       sa: [aśvagandhā, ashwagandha]
     passage_patterns: ['aśvagandh', 'āśvagandh']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  # Herbs from the clinical lead's Dravyaguṇa list (10 Dec 2026): classical textual mentions only, never safety evidence.
+  - id: guduchi
+    label: {iast: "guḍūcī", deva: गुडूची, en: "Guḍūcī (Tinospora cordifolia, as commonly identified)", hi: "गुडूची (गिलोय)"}
+    query_aliases:
+      en: ["guduchi", "guduci", "giloy", "gilloy", "amrita", "amrutha", "tinospora"]
+      hi: ["गुडूची", "गिलोय", "गुळवेल", "अमृता"]
+      sa: ["guḍūcī", "amṛtā"]
+    passage_patterns: ['guḍūc', 'amṛtavall', 'chinnaruh']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: vasa
+    label: {iast: "vāsā", deva: वासा, en: "Vāsā (Adhatoda vasica / Justicia adhatoda, as commonly identified)", hi: "वासा (अडूसा)"}
+    query_aliases:
+      en: ["vasa", "vasaka", "adulsa", "adusa", "adhatoda", "malabar nut"]
+      hi: ["वासा", "वासक", "अडूसा", "अडुळसा"]
+      sa: ["vāsā", "vāsaka", "aṭarūṣa"]
+    passage_patterns: ['vāsā(?!ṃs)', 'vāsak', '[aā]ṭarūṣ']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: kutaki
+    label: {iast: "kaṭukā", deva: कटुका, en: "Kaṭukā / Kaṭurohiṇī (Picrorhiza kurroa, as commonly identified)", hi: "कुटकी"}
+    query_aliases:
+      en: ["kutaki", "kutki", "katuka", "katurohini", "picrorhiza"]
+      hi: ["कुटकी", "कटुकी", "कटुरोहिणी", "कटुका"]
+      sa: ["kaṭurohiṇī", "kaṭukā"]
+    passage_patterns: ['kaṭurohiṇ', 'kaṭukarohiṇ']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: tulasi
+    label: {iast: "tulasī / surasā", deva: तुलसी, en: "Tulasī / Surasā (Ocimum sanctum, as commonly identified)", hi: "तुलसी"}
+    query_aliases:
+      en: ["tulasi", "tulsi", "surasa", "holy basil", "ocimum"]
+      hi: ["तुलसी", "सुरसा", "तुळस"]
+      sa: ["tulasī", "surasā"]
+    passage_patterns: ['surasā', 'tulas']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: chitraka
+    label: {iast: "citraka", deva: चित्रक, en: "Citraka (Plumbago zeylanica, as commonly identified)", hi: "चित्रक"}
+    query_aliases:
+      en: ["chitrak", "chitraka", "citraka", "plumbago"]
+      hi: ["चित्रक"]
+      sa: ["citraka"]
+    passage_patterns: ['citrak']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: pippali
+    label: {iast: "pippalī", deva: पिप्पली, en: "Pippalī (Piper longum, long pepper, as commonly identified)", hi: "पिप्पली"}
+    query_aliases:
+      en: ["pippali", "pipali", "pippli", "long pepper", "piper longum"]
+      hi: ["पिप्पली", "पीपल", "पिंपळी", "पिपली"]
+      sa: ["pippalī"]
+    passage_patterns: ['pippal']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: trikatu
+    label: {iast: "trikaṭu", deva: त्रिकटु, en: "Trikaṭu (śuṇṭhī, marica, pippalī)", hi: "त्रिकटु"}
+    query_aliases:
+      en: ["trikatu", "trikat", "vyosha", "tryushana"]
+      hi: ["त्रिकटु", "व्योष"]
+      sa: ["trikaṭu", "vyoṣa", "tryūṣaṇa"]
+    passage_patterns: ['trikaṭu', 'tryūṣaṇ', 'vyoṣ']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: panchakola
+    label: {iast: "pañcakola", deva: पञ्चकोल, en: "Pañcakola (pippalī, pippalīmūla, cavya, citraka, nāgara)", hi: "पंचकोल"}
+    query_aliases:
+      en: ["panchakol", "panchakola", "pancakola"]
+      hi: ["पंचकोल", "पञ्चकोल"]
+      sa: ["pañcakola"]
+    passage_patterns: ['pañcakol']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: gunja
+    label: {iast: "guñjā", deva: गुञ्जा, en: "Guñjā (Abrus precatorius, as commonly identified)", hi: "गुंजा"}
+    query_aliases:
+      en: ["gunja", "gunjaa", "abrus"]
+      hi: ["गुंजा", "गुञ्जा"]
+      sa: ["guñjā"]
+    passage_patterns: ['guñj']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: vatsanabha
+    label: {iast: "vatsanābha", deva: वत्सनाभ, en: "Vatsanābha (Aconitum, as commonly identified)", hi: "वत्सनाभ"}
+    query_aliases:
+      en: ["vatsanabh", "vatsanabha", "aconite", "aconitum"]
+      hi: ["वत्सनाभ", "बचनाग"]
+      sa: ["vatsanābha"]
+    passage_patterns: ['vatsanābh']
+    note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
+  - id: shatavari
+    label: {iast: "śatāvarī", deva: शतावरी, en: "Śatāvarī (Asparagus racemosus, as commonly identified)", hi: "शतावरी"}
+    query_aliases:
+      en: ["shatavari", "satavari", "asparagus racemosus"]
+      hi: ["शतावरी"]
+      sa: ["śatāvarī"]
+    passage_patterns: ['śatāvar']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   # ---- concepts added after the 2026-11-07 prompt probes, used mainly to detect generated
   # sentences that introduce ideas not present in the cited passage (support heuristic).
@@ -429,6 +518,53 @@ concepts:
       sa: [kuṣṭha]
     passage_patterns: ['kuṣṭh']
     samprapti_verses: [Ca.2.5.6, Ca.2.5.3, Ah.3.14.2]
+  # Added 9 Dec 2026 after the clinical lead's test (one-word searches, Vātavyādhi); awaiting her review.
+  - id: vatavyadhi
+    label: {iast: vātavyādhi, deva: वातव्याधि, en: "Vātavyādhi (diseases of vāta)", hi: "वातव्याधि"}
+    query_aliases:
+      en: [vatavyadhi, vata vyadhi, vatvyadhi, vātavyādhi, vata disorders, vata diseases, diseases of vata, akshepaka, pakshaghata, pakshavadha, ardita, gridhrasi, sciatica, facial palsy, hemiplegia]
+      hi: [वातव्याधि, वात व्याधि, वातरोग, वात रोग, पक्षाघात, अर्दित, गृध्रसी, आक्षेपक]
+      sa: [vātavyādhi, vātavikāra]
+    passage_patterns: ['vātavyādh', 'vātavikār', 'vātarog', 'ākṣepak', 'pakṣavadh', 'pakṣāghāt', 'ardit', 'gṛdhras', 'apatantrak', 'avabāhuk', 'ekāṅgarog', 'sarvāṅgarog']
+  - id: pramana
+    label: {iast: pramāṇa, deva: प्रमाण, en: "Pramāṇa (means of valid knowledge)", hi: "प्रमाण"}
+    query_aliases:
+      en: [pramana, praman, pramāṇa, pariksha, parīkṣā, means of knowledge, means of valid knowledge, aptopadesha, pratyaksha, anumana, yukti, upamana]
+      hi: [प्रमाण, परीक्षा, आप्तोपदेश, प्रत्यक्ष, अनुमान, युक्ति, उपमान]
+      sa: [pramāṇa, parīkṣā]
+    passage_patterns: ['āptopadeś', 'pratyakṣ', 'anumān', 'aupamy', 'upamān', 'caturvidhā parīkṣ', 'trividhaṃ khalu rogaviśeṣavijñān']
+  - id: gulma
+    label: {iast: gulma, deva: गुल्म, en: "Gulma (abdominal lump)", hi: "गुल्म"}
+    query_aliases:
+      en: [gulma, gulm, abdominal lump, abdominal mass]
+      hi: [गुल्म, गुल्माची, गुल्माचे]
+      sa: [gulma]
+    passage_patterns: ['gulm']
+    samprapti_verses: [Ca.2.3.7, Ca.2.3.6, Ca.2.3.16]
+  - id: shosha
+    label: {iast: śoṣa / rājayakṣmā, deva: शोष, en: "Śoṣa / Rājayakṣmā (wasting disease)", hi: "शोष / राजयक्ष्मा"}
+    query_aliases:
+      en: [shosha, sosha, rajayakshma, raja yakshma, rajyakshma, yakshma, wasting disease, consumption]
+      hi: [शोष, राजयक्ष्मा, राजयक्ष्म्याची, यक्ष्मा, क्षयरोग]
+      sa: [śoṣa, rājayakṣmā]
+    passage_patterns: ['rājayakṣm', 'śoṣ[aā]', 'yakṣm']
+    samprapti_verses: [Ca.2.6.4, Ca.2.6.12, Ca.2.6.10]
+  - id: unmada
+    label: {iast: unmāda, deva: उन्माद, en: "Unmāda (insanity, psychosis)", hi: "उन्माद"}
+    query_aliases:
+      en: [unmada, unmad, unmaad, insanity, madness, psychosis]
+      hi: [उन्माद, उन्मादाची, पागलपन]
+      sa: [unmāda]
+    passage_patterns: ['unmād', 'unmatt']
+    samprapti_verses: [Ca.2.7.4, Ca.2.7.5]
+  - id: apasmara
+    label: {iast: apasmāra, deva: अपस्मार, en: "Apasmāra (epilepsy)", hi: "अपस्मार"}
+    query_aliases:
+      en: [apasmara, apasmar, epilepsy, seizures, fits]
+      hi: [अपस्मार, अपस्माराची, मिर्गी, मिरगी]
+      sa: [apasmāra]
+    passage_patterns: ['apasmār', 'apasmar']
+    samprapti_verses: [Ca.2.8.4, Ca.2.8.5]
   - id: intent_samprapti
     meta: true
     label: {iast: "", deva: "", en: "Pathogenesis (saṃprāpti) intent", hi: "संप्राप्ति"}

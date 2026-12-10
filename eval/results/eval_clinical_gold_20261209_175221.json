@@ -1,0 +1,1045 @@
+{
+ "created_at": "2026-12-09T12:22:21.907366+00:00",
+ "benchmark": "clinical_gold_v1.jsonl",
+ "benchmark_locked": true,
+ "corpus_version": "corpus-182ffb1956d0192c",
+ "retrieval_mode": "hybrid",
+ "config": "full pipeline, use_model=False (no AyurParam)",
+ "metrics": {
+  "top1": {
+   "value": 0.56,
+   "numerator": 28,
+   "denominator": 50
+  },
+  "hit_at_3": {
+   "value": 0.78,
+   "numerator": 39,
+   "denominator": 50
+  },
+  "recall_at_5": {
+   "value": 0.5573,
+   "denominator": 50
+  },
+  "definition_first": {
+   "value": 0.6944,
+   "numerator": 25,
+   "denominator": 36
+  }
+ },
+ "per_question": [
+  {
+   "qid": "EV01",
+   "lang": "en",
+   "shown": [
+    "Ca.6.15.3",
+    "Ca.6.15.4",
+    "Ca.6.15.39",
+    "Su.1.35.5",
+    "Ca.3.1.22-2"
+   ],
+   "gold": [
+    "Ca.6.15.3",
+    "Ca.6.15.4",
+    "Ca.6.15.39"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV02",
+   "lang": "en",
+   "shown": [
+    "Ca.6.15.3",
+    "Ca.6.15.4",
+    "Ca.6.15.39",
+    "Ah.1.13.25",
+    "Ah.1.13.26"
+   ],
+   "gold": [
+    "Ca.3.6.12",
+    "Ah.1.1.8"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": false
+  },
+  {
+   "qid": "EV03",
+   "lang": "en",
+   "shown": [
+    "Ah.1.13.27+1",
+    "Ca.3.5.21",
+    "Ca.6.15.57",
+    "Su.4.24.37",
+    "Ca.6.28.214"
+   ],
+   "gold": [
+    "Ah.1.13.25",
+    "Ca.6.15.51",
+    "Ca.6.15.57"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": null
+  },
+  {
+   "qid": "EV04",
+   "lang": "en",
+   "shown": [
+    "Ah.1.13.25",
+    "Ah.1.13.26",
+    "Ah.1.8.14",
+    "Ca.3.2.11",
+    "Ah.1.13.24"
+   ],
+   "gold": [
+    "Ah.1.13.25",
+    "Ah.1.13.26",
+    "Ah.1.13.27"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV05",
+   "lang": "en",
+   "shown": [
+    "Ah.1.13.25",
+    "Ah.1.13.26",
+    "Ca.3.2.11",
+    "Ah.1.8.14",
+    "Ah.1.13.24"
+   ],
+   "gold": [
+    "Ah.1.13.25",
+    "Ca.3.2.8",
+    "Ca.3.2.9"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": true
+  },
+  {
+   "qid": "EV06",
+   "lang": "en",
+   "shown": [
+    "Ah.1.13.24",
+    "Ah.1.8.31",
+    "Ca.3.2.11",
+    "Ah.1.8.14",
+    "Ah.1.13.25"
+   ],
+   "gold": [
+    "Ah.1.13.23",
+    "Ah.1.13.24",
+    "Ah.1.13.27"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": null
+  },
+  {
+   "qid": "EV07",
+   "lang": "en",
+   "shown": [
+    "Ah.1.8.31",
+    "Ah.1.8.25",
+    "Ah.1.8.26",
+    "Su.1.46.508",
+    "As.1.11.30"
+   ],
+   "gold": [
+    "Ah.1.8.31",
+    "Ah.1.8.25",
+    "Ah.1.8.26"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV08",
+   "lang": "en",
+   "shown": [
+    "Ah.1.8.31",
+    "Ah.1.8.25",
+    "Ah.1.8.26",
+    "As.1.11.30",
+    "As.1.11.44"
+   ],
+   "gold": [
+    "Ah.1.8.25",
+    "Ah.1.8.26",
+    "Ah.1.8.29"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": null
+  },
+  {
+   "qid": "EV09",
+   "lang": "en",
+   "shown": [
+    "Ca.6.15.56",
+    "Ca.6.15.57",
+    "Su.1.46.302",
+    "Ca.1.13.69",
+    "Ca.6.15.247"
+   ],
+   "gold": [
+    "Ca.6.15.56",
+    "Ca.6.15.57"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV10",
+   "lang": "en",
+   "shown": [
+    "Ca.6.15.56",
+    "Ca.6.15.57",
+    "Ca.6.15.195",
+    "Ca.1.13.69",
+    "Su.1.35.2"
+   ],
+   "gold": [
+    "Ca.6.15.56",
+    "Ca.6.15.57",
+    "Ca.6.15.195"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": null
+  },
+  {
+   "qid": "EV11",
+   "lang": "en",
+   "shown": [
+    "Ca.3.8.95",
+    "Ah.1.1.9",
+    "Ah.1.1.10",
+    "Su.3.4.16",
+    "Su.3.4.14"
+   ],
+   "gold": [
+    "Ca.3.8.95",
+    "Ah.1.1.9",
+    "Ah.1.1.10"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV12",
+   "lang": "en",
+   "shown": [
+    "Su.3.1.22",
+    "Su.3.4.61",
+    "Ah.2.3.83",
+    "Ah.2.3.104",
+    "Su.3.4.67"
+   ],
+   "gold": [
+    "Ca.3.8.95",
+    "Ah.2.3.83",
+    "Ah.1.1.9"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": false
+  },
+  {
+   "qid": "EV13",
+   "lang": "en",
+   "shown": [
+    "Su.3.4.77",
+    "Su.3.4.99",
+    "Ca.3.8.99",
+    "Ca.3.8.95",
+    "As.2.8.19"
+   ],
+   "gold": [
+    "Ca.3.8.98",
+    "Ah.2.3.85",
+    "Ah.2.3.86"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": false
+  },
+  {
+   "qid": "EV14",
+   "lang": "en",
+   "shown": [
+    "Su.3.4.77",
+    "Su.3.4.96",
+    "Ca.3.8.99",
+    "Ah.2.3.103",
+    "As.2.8.19"
+   ],
+   "gold": [
+    "Ca.3.8.96",
+    "Ah.2.3.96",
+    "Ah.2.3.97"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": false
+  },
+  {
+   "qid": "EV15",
+   "lang": "en",
+   "shown": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57",
+    "Ah.1.1.11",
+    "Ah.1.1.12"
+   ],
+   "gold": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV16",
+   "lang": "en",
+   "shown": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57",
+    "Ah.1.1.11",
+    "Ah.1.1.12"
+   ],
+   "gold": [
+    "Ah.1.1.11",
+    "Ca.1.1.59"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.5,
+   "def_first": false
+  },
+  {
+   "qid": "EV17",
+   "lang": "en",
+   "shown": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57",
+    "Ah.1.1.11",
+    "Ah.1.1.12"
+   ],
+   "gold": [
+    "Ah.1.12.10",
+    "Ah.1.12.11",
+    "Ah.1.12.12",
+    "Ah.1.12.13",
+    "Ah.1.12.14"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": false
+  },
+  {
+   "qid": "EV18",
+   "lang": "en",
+   "shown": [
+    "Ca.4.1.27",
+    "Ca.4.1.28",
+    "Ah.1.9.1",
+    "As.1.17.43",
+    "Su.3.1.3"
+   ],
+   "gold": [
+    "Ca.4.1.27",
+    "Ca.4.1.28",
+    "Ah.1.9.1"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV19",
+   "lang": "en",
+   "shown": [
+    "As.1.17.25",
+    "As.1.17.12",
+    "Ah.1.9.9",
+    "Ah.1.9.1",
+    "Su.3.1.2"
+   ],
+   "gold": [
+    "Ah.1.9.1",
+    "Ah.1.9.2",
+    "Ca.6.15.13",
+    "Ca.6.15.14"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.25,
+   "def_first": false
+  },
+  {
+   "qid": "EV20",
+   "lang": "en",
+   "shown": [
+    "Ah.1.1.13",
+    "Ca.6.15.16",
+    "Ah.1.11.4",
+    "Su.1.14.6",
+    "Su.1.14.20"
+   ],
+   "gold": [
+    "Ah.1.1.13",
+    "Ca.6.15.16",
+    "Ah.1.11.4"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV21",
+   "lang": "en",
+   "shown": [
+    "Su.1.14.6",
+    "Su.1.14.20",
+    "Ca.6.15.22",
+    "Ah.1.1.13",
+    "As.1.1.29"
+   ],
+   "gold": [
+    "Ca.6.15.16",
+    "Ca.6.15.15",
+    "Ah.2.3.62",
+    "Ah.2.3.63"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": null
+  },
+  {
+   "qid": "EV22",
+   "lang": "en",
+   "shown": [
+    "Ca.6.15.18",
+    "Ca.6.15.19",
+    "Ah.2.3.64",
+    "Ah.2.3.65",
+    "Su.1.46.527"
+   ],
+   "gold": [
+    "Ca.6.15.18",
+    "Ca.6.15.19",
+    "Ah.2.3.64"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV23",
+   "lang": "en",
+   "shown": [
+    "Ca.1.28.4",
+    "Ah.2.3.61",
+    "Su.1.46.238",
+    "Su.1.46.84",
+    "Ah.1.1.13"
+   ],
+   "gold": [
+    "Ca.1.28.4",
+    "Ah.2.3.61",
+    "Ca.6.15.18"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV24",
+   "lang": "en",
+   "shown": [
+    "Ca.1.27.3",
+    "Ca.1.25.33",
+    "Su.1.46.469",
+    "Su.1.46.332",
+    "As.1.9.116"
+   ],
+   "gold": [
+    "Ca.1.27.3",
+    "Ca.1.25.33",
+    "Ca.1.28.5"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV25",
+   "lang": "en",
+   "shown": [
+    "Ca.3.1.24",
+    "Ca.3.1.25-1",
+    "As.1.10.21",
+    "As.1.10.18",
+    "Ca.3.1.25-5"
+   ],
+   "gold": [
+    "Ca.3.1.24",
+    "Ca.3.1.25",
+    "Ca.3.1.25"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV26",
+   "lang": "en",
+   "shown": [
+    "Ca.3.1.21",
+    "Ca.3.1.22-1",
+    "As.1.10.21",
+    "Ca.3.2.4",
+    "Ca.3.1.22"
+   ],
+   "gold": [
+    "Ca.3.1.21",
+    "Ca.3.1.22",
+    "Ca.3.1.22"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV27",
+   "lang": "en",
+   "shown": [
+    "Ca.3.5.3",
+    "Ca.3.5.7",
+    "Ca.3.5.8",
+    "Ca.3.5.1",
+    "Su.3.9.13"
+   ],
+   "gold": [
+    "Ca.1.30.12",
+    "Ca.3.5.3",
+    "Ca.3.5.7"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": false
+  },
+  {
+   "qid": "EV28",
+   "lang": "en",
+   "shown": [
+    "Ca.3.5.30",
+    "Ca.3.5.31",
+    "Ca.3.5.1",
+    "Su.3.9.13",
+    "Ca.1.30.12"
+   ],
+   "gold": [
+    "Ca.3.5.12",
+    "Ca.3.5.8"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": null
+  },
+  {
+   "qid": "EV29",
+   "lang": "en",
+   "shown": [
+    "Ca.3.5.24",
+    "Ca.3.5.25",
+    "Su.3.9.13",
+    "Ca.3.5.1",
+    "Ca.1.30.12"
+   ],
+   "gold": [
+    "Ca.3.5.24",
+    "Ca.3.5.23"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.5,
+   "def_first": null
+  },
+  {
+   "qid": "EV30",
+   "lang": "en",
+   "shown": [
+    "Ah.1.1.9",
+    "Ca.1.13.68",
+    "Ca.1.13.69",
+    "Ca.1.13.65",
+    "Ah.1.18.34"
+   ],
+   "gold": [
+    "Ah.1.1.9",
+    "Ca.1.13.68",
+    "Ca.1.13.69"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV31",
+   "lang": "en",
+   "shown": [
+    "Ca.1.13.65",
+    "Ca.1.13.66",
+    "Ca.1.13.68",
+    "Ca.1.26.94",
+    "Ah.1.1.9"
+   ],
+   "gold": [
+    "Ca.1.13.68",
+    "Ca.1.13.69",
+    "Ca.1.13.65",
+    "Ca.1.13.67"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.5,
+   "def_first": null
+  },
+  {
+   "qid": "EV32",
+   "lang": "en",
+   "shown": [
+    "Ah.1.2.1",
+    "As.1.3.2",
+    "Su.4.24.22",
+    "As.1.3.43",
+    "Ah.1.2.33"
+   ],
+   "gold": [
+    "Ah.1.2.1",
+    "Ah.1.2.2",
+    "Ah.1.2.3",
+    "Ah.1.2.8"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.25,
+   "def_first": null
+  },
+  {
+   "qid": "EV33",
+   "lang": "en",
+   "shown": [
+    "Ah.1.2.1",
+    "Su.4.24.22",
+    "As.1.3.109",
+    "As.1.3.43",
+    "Ah.1.2.42"
+   ],
+   "gold": [
+    "Ah.1.2.1",
+    "Ah.1.2.8",
+    "Ah.1.2.10",
+    "Ah.1.2.48"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.25,
+   "def_first": true
+  },
+  {
+   "qid": "EV34",
+   "lang": "en",
+   "shown": [
+    "Ca.1.6.3",
+    "Ah.1.3.1",
+    "Ca.1.6.9",
+    "Ca.1.6.18",
+    "Ah.1.3.7"
+   ],
+   "gold": [
+    "Ca.1.6.9",
+    "Ca.1.6.10",
+    "Ca.1.6.11",
+    "Ca.1.6.13",
+    "Ca.1.6.14",
+    "Ca.1.6.18"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": null
+  },
+  {
+   "qid": "EV35",
+   "lang": "en",
+   "shown": [
+    "Ca.1.6.3",
+    "Ah.1.3.1",
+    "Ah.1.13.35-1+1",
+    "As.1.9.82",
+    "Su.4.24.46"
+   ],
+   "gold": [
+    "Ca.1.6.3",
+    "Ah.1.3.1",
+    "Ah.1.3.2"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV36",
+   "lang": "en",
+   "shown": [
+    "Ca.1.21.35",
+    "Ca.1.21.36",
+    "Su.3.4.71",
+    "Su.3.4.16",
+    "Ah.1.7.68"
+   ],
+   "gold": [
+    "Ca.1.21.35",
+    "Ca.1.21.36",
+    "Ca.1.21.38",
+    "Ca.1.21.59"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.5,
+   "def_first": true
+  },
+  {
+   "qid": "EV37",
+   "lang": "en",
+   "shown": [
+    "Ah.1.7.57",
+    "Ca.1.21.44",
+    "As.1.9.26",
+    "Ca.1.21.49",
+    "Su.3.4.48"
+   ],
+   "gold": [
+    "Ca.1.21.39",
+    "Ca.1.21.40",
+    "Ca.1.21.41",
+    "Ca.1.21.42",
+    "Ca.1.21.43"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": null
+  },
+  {
+   "qid": "EV38",
+   "lang": "en",
+   "shown": [
+    "Ca.1.21.49",
+    "Ah.1.7.57",
+    "Ca.1.21.44",
+    "As.1.9.26",
+    "As.1.9.102"
+   ],
+   "gold": [
+    "Ca.1.21.44",
+    "Ca.1.21.45",
+    "Ca.1.21.46",
+    "Ca.1.21.47",
+    "Ca.1.21.48",
+    "Ca.1.21.49"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.3333333333333333,
+   "def_first": null
+  },
+  {
+   "qid": "EV39",
+   "lang": "en",
+   "shown": [
+    "Ca.1.7.31",
+    "Ca.1.7.32",
+    "As.1.4.24",
+    "Ah.1.2.14",
+    "As.1.4.16"
+   ],
+   "gold": [
+    "Ca.1.7.31",
+    "Ca.1.7.32",
+    "Ah.1.2.10"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV40",
+   "lang": "en",
+   "shown": [
+    "As.1.4.16",
+    "As.1.4.24",
+    "Ah.1.2.14",
+    "Ca.1.7.34",
+    "Su.4.24.48"
+   ],
+   "gold": [
+    "Ca.1.7.33",
+    "Ca.1.7.34",
+    "Ah.1.2.13",
+    "Ah.1.2.14"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.5,
+   "def_first": null
+  },
+  {
+   "qid": "EV41",
+   "lang": "hi",
+   "shown": [
+    "Ca.6.15.3",
+    "Ca.6.15.4",
+    "Ca.6.15.39",
+    "Ca.3.1.22-2",
+    "As.1.1.52"
+   ],
+   "gold": [
+    "Ca.6.15.3",
+    "Ca.6.15.4",
+    "Ca.6.15.39"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV42",
+   "lang": "hi",
+   "shown": [
+    "Ah.1.13.24",
+    "Ah.1.13.27+3",
+    "Ca.3.2.11",
+    "Ca.1.11.28",
+    "Ca.3.5.26"
+   ],
+   "gold": [
+    "Ah.1.13.25",
+    "Ah.1.13.26",
+    "Ca.3.2.9"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.0,
+   "def_first": false
+  },
+  {
+   "qid": "EV43",
+   "lang": "hi",
+   "shown": [
+    "Ca.3.8.95",
+    "Ah.1.1.9",
+    "Ah.1.1.10",
+    "Su.3.4.16",
+    "Su.3.4.71"
+   ],
+   "gold": [
+    "Ca.3.8.95",
+    "Ah.1.1.9",
+    "Ah.1.1.10"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV44",
+   "lang": "hi",
+   "shown": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57",
+    "Ah.1.1.11",
+    "Ah.1.1.12"
+   ],
+   "gold": [
+    "Ah.1.1.6",
+    "Ah.1.1.7",
+    "Ca.1.1.57"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 1.0,
+   "def_first": true
+  },
+  {
+   "qid": "EV45",
+   "lang": "hi",
+   "shown": [
+    "Su.1.14.6",
+    "Su.1.14.20",
+    "Ca.6.15.22",
+    "Ca.2.5.3",
+    "Ah.1.1.13"
+   ],
+   "gold": [
+    "Ah.1.1.13",
+    "Ca.6.15.16"
+   ],
+   "top1": false,
+   "hit3": false,
+   "recall5": 0.5,
+   "def_first": false
+  },
+  {
+   "qid": "EV46",
+   "lang": "hi",
+   "shown": [
+    "Ca.3.5.3",
+    "Ca.3.5.7",
+    "Ca.3.5.8",
+    "Ca.3.5.1",
+    "Su.3.9.13"
+   ],
+   "gold": [
+    "Ca.1.30.12",
+    "Ca.3.5.3",
+    "Ca.3.5.7"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": false
+  },
+  {
+   "qid": "EV47",
+   "lang": "hi",
+   "shown": [
+    "Ah.1.2.1",
+    "Su.4.24.22",
+    "Ah.1.2.33",
+    "Ah.1.2.42",
+    "Su.4.24.46"
+   ],
+   "gold": [
+    "Ah.1.2.1",
+    "Ah.1.2.8",
+    "Ah.1.2.10",
+    "Ah.1.2.48"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.25,
+   "def_first": true
+  },
+  {
+   "qid": "EV48",
+   "lang": "hi",
+   "shown": [
+    "Ca.1.6.3",
+    "Ah.1.3.1",
+    "As.1.9.82",
+    "Su.1.6.12",
+    "Ah.1.13.35-1+1"
+   ],
+   "gold": [
+    "Ca.1.6.3",
+    "Ah.1.3.1",
+    "Ah.1.3.2"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  },
+  {
+   "qid": "EV49",
+   "lang": "hi",
+   "shown": [
+    "Ah.1.7.57",
+    "As.1.9.26",
+    "Ca.1.21.44",
+    "Su.1.21.23",
+    "Su.3.4.48"
+   ],
+   "gold": [
+    "Ca.1.21.39",
+    "Ca.1.21.40",
+    "Ca.1.21.41",
+    "Ca.1.21.43",
+    "Ah.1.7.57"
+   ],
+   "top1": false,
+   "hit3": true,
+   "recall5": 0.2,
+   "def_first": null
+  },
+  {
+   "qid": "EV50",
+   "lang": "hi",
+   "shown": [
+    "Ca.1.7.31",
+    "Ca.1.7.32",
+    "Ca.1.7.34",
+    "Ah.1.2.14",
+    "As.1.4.24"
+   ],
+   "gold": [
+    "Ca.1.7.31",
+    "Ca.1.7.32",
+    "Ah.1.2.10"
+   ],
+   "top1": true,
+   "hit3": true,
+   "recall5": 0.6666666666666666,
+   "def_first": true
+  }
+ ]
+}

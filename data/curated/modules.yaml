@@ -4,7 +4,7 @@
 # Whole chapters are ingested at verse/prose-segment granularity so that negations, exceptions
 # and contraindications are never split from their verse. Selection rationale is recorded per
 # chapter; domain review of every indexed passage is still PENDING.
-version: "modules-2026.12.09.2"
+version: "modules-2026.12.10.2"
 modules:
   - module_id: agni-ama-ajirna
     title: "Agni, Āma, Ajīrṇa and related assessment concepts"
@@ -36,13 +36,81 @@ modules:
         name: "Caraka, Vimānasthāna 6 (Rogānīka)"
         rationale: "Ca. Vi. 6.12 defines the four kinds of agni and links each to a doṣa; the clinical lead asked for it to be shown first for the agni types (review of 6 Dec 2026)."
   - module_id: herb-mentions
-    title: "Classical textual mentions of selected herbs"
+    title: "Classical textual mentions of selected herbs (clinical lead's Dravyaguṇa list, 10 Dec 2026)"
     note: "Textual mentions only (lists, formulations). These are NOT modern safety evidence and are never used to clear a herb."
     term_filter:
       - source_id: sarit-caraka
         concept: ashwagandha
       - source_id: sarit-ah
         concept: ashwagandha
+      - source_id: sarit-susruta
+        concept: ashwagandha
+      - source_id: sarit-caraka
+        concept: guduchi
+      - source_id: sarit-ah
+        concept: guduchi
+      - source_id: sarit-susruta
+        concept: guduchi
+      - source_id: sarit-caraka
+        concept: vasa
+      - source_id: sarit-ah
+        concept: vasa
+      - source_id: sarit-susruta
+        concept: vasa
+      - source_id: sarit-caraka
+        concept: kutaki
+      - source_id: sarit-ah
+        concept: kutaki
+      - source_id: sarit-susruta
+        concept: kutaki
+      - source_id: sarit-caraka
+        concept: tulasi
+      - source_id: sarit-ah
+        concept: tulasi
+      - source_id: sarit-susruta
+        concept: tulasi
+      - source_id: sarit-caraka
+        concept: chitraka
+      - source_id: sarit-ah
+        concept: chitraka
+      - source_id: sarit-susruta
+        concept: chitraka
+      - source_id: sarit-caraka
+        concept: pippali
+      - source_id: sarit-ah
+        concept: pippali
+      - source_id: sarit-susruta
+        concept: pippali
+      - source_id: sarit-caraka
+        concept: trikatu
+      - source_id: sarit-ah
+        concept: trikatu
+      - source_id: sarit-susruta
+        concept: trikatu
+      - source_id: sarit-caraka
+        concept: panchakola
+      - source_id: sarit-ah
+        concept: panchakola
+      - source_id: sarit-susruta
+        concept: panchakola
+      - source_id: sarit-caraka
+        concept: gunja
+      - source_id: sarit-ah
+        concept: gunja
+      - source_id: sarit-susruta
+        concept: gunja
+      - source_id: sarit-caraka
+        concept: vatsanabha
+      - source_id: sarit-ah
+        concept: vatsanabha
+      - source_id: sarit-susruta
+        concept: vatsanabha
+      - source_id: sarit-caraka
+        concept: shatavari
+      - source_id: sarit-ah
+        concept: shatavari
+      - source_id: sarit-susruta
+        concept: shatavari
   - module_id: prakriti
     title: "Prakṛti (constitution): formation and types"
     note: "Added 2026-11-21 after reviewer feedback (Dr. Kirti): Prakṛti is a basic first question. Verse ranges chosen by the build assistant from the texts; domain review pending."
@@ -163,7 +231,48 @@ modules:
       - {source_id: sarit-caraka, prefix: "Ca.2.2.", name: "Caraka, Nidānasthāna 2 (Raktapittanidāna)", rationale: "Causes, saṃprāpti, pathways and prognosis of raktapitta.", concepts: [raktapitta]}
       - {source_id: sarit-caraka, prefix: "Ca.2.4.", name: "Caraka, Nidānasthāna 4 (Pramehanidāna)", rationale: "Nidāna-doṣa-dūṣya, saṃprāpti and the twenty pramehas.", concepts: [prameha]}
       - {source_id: sarit-caraka, prefix: "Ca.2.5.", name: "Caraka, Nidānasthāna 5 (Kuṣṭhanidāna)", rationale: "Seven substances of kuṣṭha, causes, saṃprāpti, types and prognosis.", concepts: [kushtha]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.3.", name: "Caraka, Nidānasthāna 3 (Gulmanidāna)", rationale: "Causes, saṃprāpti, signs and prognosis of gulma (added 10 Dec 2026).", concepts: [gulma]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.6.", name: "Caraka, Nidānasthāna 6 (Śoṣanidāna)", rationale: "Causes, saṃprāpti, signs and prognosis of shosha (added 10 Dec 2026).", concepts: [shosha]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.7.", name: "Caraka, Nidānasthāna 7 (Unmādanidāna)", rationale: "Causes, saṃprāpti, signs and prognosis of unmada (added 10 Dec 2026).", concepts: [unmada]}
+      - {source_id: sarit-caraka, prefix: "Ca.2.8.", name: "Caraka, Nidānasthāna 8 (Apasmāranidāna)", rationale: "Causes, saṃprāpti, signs and prognosis of apasmara (added 10 Dec 2026).", concepts: [apasmara]}
       - {source_id: sarit-ah, prefix: "Ah.3.2.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 2 (Jvaranidāna)", rationale: "Parallel saṃprāpti of jvara.", concepts: [jvara]}
       - {source_id: sarit-ah, prefix: "Ah.3.3.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 3 (Raktapitta-kāsa-nidāna)", rationale: "Parallel saṃprāpti of raktapitta (verses 1-9 onward; the chapter also covers kāsa)."}
       - {source_id: sarit-ah, prefix: "Ah.3.10.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 10 (Pramehanidāna)", rationale: "Parallel saṃprāpti of prameha.", concepts: [prameha]}
       - {source_id: sarit-ah, prefix: "Ah.3.14.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 14 (Kuṣṭha-śvitra-nidāna)", rationale: "Parallel saṃprāpti of kuṣṭha.", concepts: [kushtha]}
+
+  - module_id: cikitsa-four
+    title: "Treatment chapters of the Saṃprāpti diseases"
+    note: "Added 2026-12-09 at the clinical lead's request: treatment verses of jvara, raktapitta, prameha and kuṣṭha in Caraka, Suśruta and Aṣṭāṅga Hṛdaya. Whole chapters."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.6.3.", name: "Caraka, Cikitsāsthāna 3 (Jvaracikitsā)", rationale: "Treatment of jvara.", concepts: [jvara]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.4.", name: "Caraka, Cikitsāsthāna 4 (Raktapittacikitsā)", rationale: "Treatment of raktapitta.", concepts: [raktapitta]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.6.", name: "Caraka, Cikitsāsthāna 6 (Pramehacikitsā)", rationale: "Treatment of prameha.", concepts: [prameha]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.7.", name: "Caraka, Cikitsāsthāna 7 (Kuṣṭhacikitsā)", rationale: "Treatment of kushtha.", concepts: [kushtha]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.5.", name: "Caraka, Cikitsāsthāna 5 (Gulmacikitsā)", rationale: "Treatment of gulma.", concepts: [gulma]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.8.", name: "Caraka, Cikitsāsthāna 8 (Rājayakṣmacikitsā)", rationale: "Treatment of shosha.", concepts: [shosha]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.9.", name: "Caraka, Cikitsāsthāna 9 (Unmādacikitsā)", rationale: "Treatment of unmada.", concepts: [unmada]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.10.", name: "Caraka, Cikitsāsthāna 10 (Apasmāracikitsā)", rationale: "Treatment of apasmara.", concepts: [apasmara]}
+      - {source_id: sarit-ah, prefix: "Ah.4.1.", name: "Aṣṭāṅgahṛdaya, Cikitsitasthāna 1 (Jvaracikitsā)", rationale: "Treatment of jvara.", concepts: [jvara]}
+      - {source_id: sarit-ah, prefix: "Ah.4.2.", name: "Aṣṭāṅgahṛdaya, Cikitsitasthāna 2 (Raktapittacikitsā)", rationale: "Treatment of raktapitta.", concepts: [raktapitta]}
+      - {source_id: sarit-ah, prefix: "Ah.4.12.", name: "Aṣṭāṅgahṛdaya, Cikitsitasthāna 12 (Pramehacikitsā)", rationale: "Treatment of prameha.", concepts: [prameha]}
+      - {source_id: sarit-ah, prefix: "Ah.4.19.", name: "Aṣṭāṅgahṛdaya, Cikitsitasthāna 19 (Kuṣṭhacikitsā)", rationale: "Treatment of kushtha.", concepts: [kushtha]}
+      - {source_id: sarit-susruta, prefix: "Su.4.9.", name: "Suśruta, Cikitsāsthāna 9 (Kuṣṭhacikitsā)", rationale: "Treatment of kushtha.", concepts: [kushtha]}
+      - {source_id: sarit-susruta, prefix: "Su.4.11.", name: "Suśruta, Cikitsāsthāna 11 (Pramehacikitsā)", rationale: "Treatment of prameha.", concepts: [prameha]}
+      - {source_id: sarit-susruta, prefix: "Su.6.39.", name: "Suśruta, Uttaratantra 39 (Jvarapratiṣedha)", rationale: "Treatment of jvara.", concepts: [jvara]}
+      - {source_id: sarit-susruta, prefix: "Su.6.45.", name: "Suśruta, Uttaratantra 45 (Raktapittapratiṣedha)", rationale: "Treatment of raktapitta.", concepts: [raktapitta]}
+
+  - module_id: pramana
+    title: "Pramāṇa and parīkṣā (means of valid knowledge)"
+    note: "Added 2026-12-09 at the clinical lead's request (one-word search 'pramana'). Whole chapters."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.1.11.", name: "Caraka, Sūtrasthāna 11 (Tisraiṣaṇīya)", rationale: "The fourfold parīkṣā: āptopadeśa, pratyakṣa, anumāna, yukti.", concepts: [pramana]}
+      - {source_id: sarit-caraka, prefix: "Ca.3.4.", name: "Caraka, Vimānasthāna 4 (Trividharogaviśeṣavijñānīya)", rationale: "Knowing a disease by āptopadeśa, pratyakṣa and anumāna.", concepts: [pramana]}
+
+  - module_id: vatavyadhi
+    title: "Vātavyādhi (diseases of vāta)"
+    note: "Added 2026-12-09 at the clinical lead's request: all the vātavyādhi diseases of Caraka Cikitsā 28 and the Aṣṭāṅga Hṛdaya parallels. Whole chapters."
+    chapters:
+      - {source_id: sarit-caraka, prefix: "Ca.1.20.", name: "Caraka, Sūtrasthāna 20 (Mahārogādhyāya)", rationale: "Lists the eighty vāta disorders (nānātmaja vikāra), with the pitta and kapha lists.", concepts: [vatavyadhi]}
+      - {source_id: sarit-caraka, prefix: "Ca.6.28.", name: "Caraka, Cikitsāsthāna 28 (Vātavyādhicikitsā)", rationale: "Vāta's functions, causes, the eighty vāta disorders, āvaraṇa, ākṣepaka, pakṣavadha, ardita, gṛdhrasī and their treatment.", concepts: [vatavyadhi]}
+      - {source_id: sarit-ah, prefix: "Ah.3.15.", name: "Aṣṭāṅgahṛdaya, Nidānasthāna 15 (Vātavyādhinidāna)", rationale: "Causes and signs of the vātavyādhi.", concepts: [vatavyadhi]}
+      - {source_id: sarit-ah, prefix: "Ah.4.21.", name: "Aṣṭāṅgahṛdaya, Cikitsitasthāna 21 (Vātavyādhicikitsā)", rationale: "Treatment of the vātavyādhi.", concepts: [vatavyadhi]}

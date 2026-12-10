@@ -41,6 +41,15 @@ OTHER_HERBS = {
     "sitopaladi": ["sitopaladi", "सितोपलादि"],
     "kanchanar": ["kanchanar", "कांचनार"],
     "janam_ghutti": ["janam ghutti", "janma ghutti", "जन्म घुट्टी", "जन्मघुटी", "जन्म घुटी"],
+    "pippali": ["pippali", "pipali", "long pepper", "पिप्पली", "पिंपळी"],
+    "chitraka": ["chitrak", "chitraka", "चित्रक"],
+    "vasa": ["vasaka", "adulsa", "adusa", "adhatoda", "अडूसा", "अडुळसा", "वासा"],
+    "kutaki": ["kutaki", "kutki", "कुटकी"],
+    "tulasi": ["tulasi", "tulsi", "तुलसी", "तुळस"],
+    "panchakola": ["panchakol", "पंचकोल"],
+    "gunja": ["gunja", "गुंजा"],
+    "vatsanabha": ["vatsanabh", "aconite", "वत्सनाभ", "बचनाग"],
+    "kuchala": ["kuchla", "kuchala", "nux vomica", "कुचला"],
     "rasaushadhi": ["ras sindoor", "rasa sindoor", "rasasindoor", "bhasma", "रस सिंदूर", "रससिंदूर", "भस्म"],
 }
 # medication classes named in rules (values added to the 'medications' fact)

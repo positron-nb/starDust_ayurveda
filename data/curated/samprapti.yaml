@@ -7,7 +7,7 @@
 #
 # Written by the team from the Sanskrit text on 9 Dec 2026. Status stays "draft" until the clinical lead
 # reviews it; the app shows that status on every map. These are classical statements for study, not advice.
-version: samprapti-2026.12.09.1
+version: samprapti-2026.12.10.1
 status: draft
 status_note:
   en: "Written by the team from the Caraka Saṃhitā text; awaiting the clinical lead's review."
@@ -439,3 +439,373 @@ diseases:
         hi: "अष्टांग हृदय: दोष तिर्यक् सिराओं में प्रवेश कर त्वचा, लसीका, रक्त और मांस को शिथिल व दूषित करते हैं और बाहर निकलकर त्वचा को विवर्ण करते हैं।"
         verses: [Ah.3.14.2, Ah.3.14.3]
         q: "tvag-lasīkāsṛg-āmiṣam"
+
+  # ---- added 10 Dec 2026 at the clinical lead's request (the remaining Caraka Nidānasthāna diseases)
+  - id: gulma
+    name: {iast: "Gulma", en: "Gulma (abdominal lump)", hi: "गुल्म", mr: "गुल्म"}
+    chapter: Ca.2.3
+    summary:
+      en: "Vāta, aggravated by depleting causes, enters the great channel, becomes hard from dryness and rounds itself into a lump in the heart region, bladder, flanks or navel; vāta is part of every gulma."
+      hi: "कृश करने वाले कारणों से कुपित वात महास्रोत में प्रवेश करके रूक्षता से कठिन होकर हृदय, बस्ति, पार्श्व या नाभि में पिंड बनाता है; हर गुल्म में वात रहता है।"
+    ask: {en: "What is the samprapti of gulma?", hi: "गुल्म की संप्राप्ति क्या है?", mr: "गुल्माची संप्राप्ती काय आहे?"}
+    stages:
+      nidana:
+        - en: "Vāta type: a person weakened by fever, vomiting, purgation or diarrhoea eats vāta-increasing or very cold food, takes emesis or purgation without prior oleation, suppresses urges, rides jolting vehicles, or overdoes sex, exercise, wine or grief."
+          hi: "वातज: ज्वर, वमन, विरेचन या अतिसार से कृश व्यक्ति का वातल या अति शीत आहार, स्नेहन बिना वमन-विरेचन, वेग-धारण, झटके वाली सवारी, अति व्यवाय, व्यायाम, मद्य, शोक।"
+          verses: [Ca.2.3.6]
+          q: "asnehapūrve vā vamanavirecane pibati"
+        - en: "Pitta type: sour, salty, pungent, alkaline, hot, sharp food, spoiled wine, burning foods, eating before digestion, too much sun and wind."
+          hi: "पित्तज: अम्ल, लवण, कटु, क्षार, उष्ण, तीक्ष्ण आहार, बिगड़ा मद्य, विदाही अन्न, अजीर्ण में भोजन, अति धूप और वायु।"
+          verses: [Ca.2.3.8]
+          q: "mlalavaṇakaṭukakṣāroṣṇatīkṣṇa"
+        - en: "Kapha type: overeating, very unctuous, heavy, sweet, cold food, flour, sugarcane, milk, sesame, black gram and jaggery products, too much wine, meat of marshy and aquatic animals."
+          hi: "कफज: अति भोजन, अति स्निग्ध, गुरु, मधुर, शीत आहार, पिष्ट, इक्षु, दूध, तिल, उड़द, गुड़ विकार, अति मद्य, आनूप-औदक मांस।"
+          verses: [Ca.2.3.10]
+          q: "atisnigdhagurumadhuraśītāśanāt"
+        - en: "Śoṇita gulma occurs only in women: suppressing urges, after miscarriage or childbirth, or using vāta-aggravating things during menses."
+          hi: "शोणित गुल्म केवल स्त्रियों में: वेग-धारण, गर्भपात या प्रसव के बाद, या ऋतुकाल में वातवर्धक सेवन से।"
+          verses: [Ca.2.3.13]
+          q: "śoṇitagulmastu khalu striyā eva bhavati"
+      dosha:
+        - en: "No gulma arises without vāta; five types: vāta, pitta, kapha, sannipāta (nicaya) and śoṇita."
+          hi: "वात के बिना कोई गुल्म नहीं होता; पाँच भेद: वातज, पित्तज, कफज, सान्निपातिक (निचय) और शोणित।"
+          verses: [Ca.2.3.16, Ca.2.3.3]
+          q: "na kaścidvātādṛte saṃbhavati gulmaḥ"
+      dushya:
+        - en: "In śoṇita gulma, the menstrual blood (ārtava), held back month after month."
+          hi: "शोणित गुल्म में आर्तव, जो हर मास रुककर बढ़ता है।"
+          verses: [Ca.2.3.14]
+          q: "māsi māsi tadārtavamuparudhyamānaṃ"
+        - en: "In pitta and kapha gulma, vāta gathers pitta or kapha into one part of the āmāśaya."
+          hi: "पित्तज और कफज गुल्म में वात पित्त या कफ को आमाशय के एक भाग में इकट्ठा करता है।"
+          verses: [Ca.2.3.9, Ca.2.3.11]
+          q: "āmāśayaikadeśe saṃvartya"
+      srotas:
+        - en: "Mahāsrotas, the great channel (the gut)."
+          hi: "महास्रोत (कोष्ठ)।"
+          verses: [Ca.2.3.7]
+          q: "mahāsroto 'nupraviśya"
+      process:
+        - en: "Vāta is aggravated by these causes."
+          hi: "इन कारणों से वात कुपित होता है।"
+          verses: [Ca.2.3.6]
+          q: "tasyāpacārādvātaḥ prakopamāpadyate"
+        - en: "It enters the great channel."
+          hi: "वह महास्रोत में प्रवेश करता है।"
+          verses: [Ca.2.3.7]
+          q: "mahāsroto 'nupraviśya"
+        - en: "Being dry, it becomes hard and gathers into a lump."
+          hi: "रूक्षता से कठिन होकर पिंड बनाता है।"
+          verses: [Ca.2.3.7]
+          q: "raukṣyāt kaṭhinībhūtamāplutya piṇḍito"
+        - en: "It settles in the heart region, bladder, flanks or navel."
+          hi: "हृदय, बस्ति, पार्श्व या नाभि में स्थित होता है।"
+          verses: [Ca.2.3.7]
+          q: "hṛdi bastau pārśvayornābhyāṃ vā"
+        - en: "Because it stays as a lump (piṇḍita) it is called gulma."
+          hi: "पिंड के रूप में रहने से इसे गुल्म कहते हैं।"
+          verses: [Ca.2.3.7]
+          q: "piṇḍitatvād 'gulma' ityabhidhīyate"
+        - en: "It swells and shrinks again and again, because vāta is mobile."
+          hi: "वात चल होने से यह बार-बार फूलता और छोटा होता है।"
+          verses: [Ca.2.3.7]
+          q: "muhurādhamati, muhuralpatvamāpadyate"
+      purvarupa:
+        - en: "No desire for food, anorexia, indigestion, irregular agni, burning after meals, vomiting and belching at digestion time, flatus, urine and stool held back or scanty, colic, gurgling, weakness, intolerance of a full meal."
+          hi: "अन्न में अरुचि, अविपाक, अग्नि-वैषम्य, भोजन का विदाह, पाक-काल में छर्दि-उद्गार, वात-मूत्र-पुरीष का न आना या कम आना, शूल, आंत्र-कूजन, दुर्बलता, तृप्ति न सह पाना।"
+          verses: [Ca.2.3.15]
+          q: "anannābhilaṣaṇam, arocakāvipākau, agnivaiṣamyaṃ"
+      rupa:
+        - en: "Vāta gulma: pain that changes in size and place, as if ants crawl in the limbs, pricking and throbbing, fever at day's end, dry mouth; dark, rough skin, nails, eyes, urine and stool."
+          hi: "वातज: स्थान और आकार बदलती वेदना, अंगों में चींटी चलने जैसा, तोद-भेद, दिन के अंत में ज्वर, मुख-शोष; त्वचा, नख, नेत्र, मूत्र-पुरीष कृष्ण-अरुण।"
+          verses: [Ca.2.3.7]
+          q: "muhuḥ pipīlikāsaṃpracāra ivāṅgeṣu"
+        - en: "Pitta gulma: burning in belly, chest and throat, sour smoky belching; the lump burns, sweats and cannot bear touch; green-yellow colour."
+          hi: "पित्तज: कुक्षि, हृदय, कंठ में दाह, धूमयुक्त अम्ल उद्गार; गुल्म-स्थान में दाह, स्वेद, स्पर्श असह्य; हरित-हारिद्र वर्ण।"
+          verses: [Ca.2.3.9]
+          q: "sadhūmamivodgāramudgiratyamlānvitaṃ"
+        - en: "Kapha gulma: cold fever, anorexia, heaviness, sleepiness; the lump is stable, heavy, hard, deep and numb; white colour."
+          hi: "कफज: शीत ज्वर, अरोचक, गौरव, निद्रा; गुल्म स्थिर, गुरु, कठिन, गहरा और सुप्त; श्वेत वर्ण।"
+          verses: [Ca.2.3.11]
+          q: "gulmasya sthairyagauravakāṭhinyāvagāḍhasuptatāḥ"
+        - en: "Śoṇita gulma: stopped menses with signs like pregnancy, but the lump throbs only as a whole, so the ignorant think she is pregnant."
+          hi: "शोणित गुल्म: आर्तव रुकना, गर्भ जैसे लक्षण, पर गुल्म पूरा एक साथ ही स्पंदित होता है, इसलिए अज्ञानी उसे गर्भिणी समझते हैं।"
+          verses: [Ca.2.3.14]
+          q: "kevalaścāsyā gulmaḥ piṇḍita eva spandate"
+      upadrava:
+        - en: "Vāta gulma: spleen disorder, distension, gurgling, indigestion, udāvarta, body ache, pain in neck, head and temples."
+          hi: "वातज: प्लीहा, आटोप, आंत्र-कूजन, अविपाक, उदावर्त, अंगमर्द, मन्या-शिर-शंख शूल।"
+          verses: [Ca.2.3.7]
+          q: "plīhāṭopāntrakūjanāvipākodāvart"
+      sadhyata:
+        - en: "Sannipāta (nicaya) gulma is incurable, because its treatments contradict each other."
+          hi: "सान्निपातिक (निचय) गुल्म असाध्य है, क्योंकि उसकी चिकित्सा परस्पर विरुद्ध है।"
+          verses: [Ca.2.3.12]
+          q: "asādhyo nicayagulmaḥ"
+      chikitsa:
+        - en: "In an urgent case treat vāta first: oleation and sudation, mild purgation with fat, enemas; once vāta is calm the other doṣa is easily controlled."
+          hi: "आत्ययिक अवस्था में पहले वात की चिकित्सा: स्नेहन-स्वेदन, स्नेहयुक्त मृदु विरेचन, बस्ति; वात शांत होने पर दूसरा दोष सहज वश में आता है।"
+          verses: [Ca.2.3.16]
+          q: "snehasvedau vātaharau snehopasaṃhitaṃ ca mṛdu virecanaṃ bastīṃśca"
+
+  - id: shosha
+    name: {iast: "Śoṣa / Rājayakṣmā", en: "Śoṣa / Rājayakṣmā (wasting disease)", hi: "शोष / राजयक्ष्मा", mr: "शोष / राजयक्ष्मा"}
+    chapter: Ca.2.6
+    summary:
+      en: "Four causes (over-exertion, suppressing urges, depletion, irregular diet) aggravate all three doṣas; they block the channels or injure the chest, so food does not nourish the tissues and the person slowly wastes away."
+      hi: "चार कारण (साहस, वेग-धारण, क्षय, विषमाशन) तीनों दोषों को कुपित करते हैं; वे स्रोतों को रोकते या उरःक्षत करते हैं, आहार धातुओं को पोषित नहीं करता और व्यक्ति धीरे-धीरे सूखता है।"
+    ask: {en: "What is the samprapti of rajayakshma?", hi: "राजयक्ष्मा की संप्राप्ति क्या है?", mr: "राजयक्ष्म्याची संप्राप्ती काय आहे?"}
+    stages:
+      nidana:
+        - en: "Four causes: over-exertion beyond one's strength (sāhasa), suppressing urges, depletion (kṣaya), irregular diet (viṣamāśana)."
+          hi: "चार कारण: साहस, संधारण (वेग-धारण), क्षय, विषमाशन।"
+          verses: [Ca.2.6.3]
+          q: "sāhasaṃ saṃdhāraṇaṃ kṣayo viṣamāśanamiti"
+        - en: "Sāhasa: a weak person wrestling a strong one, drawing a heavy bow, talking too much, carrying heavy loads, swimming far."
+          hi: "साहस: दुर्बल का बलवान से लड़ना, भारी धनुष खींचना, अति बोलना, भारी बोझ उठाना, दूर तक तैरना।"
+          verses: [Ca.2.6.4]
+          q: "durbalo hi san balavatā saha vigṛhṇāti"
+        - en: "Suppression: holding back flatus, urine and stool out of fear or shyness, in a king's court or among elders."
+          hi: "संधारण: भय या लज्जा से राजसभा या गुरुजनों के बीच वात-मूत्र-पुरीष के वेग रोकना।"
+          verses: [Ca.2.6.6]
+          q: "niruṇaddhyāgatān vātamūtrapurīṣavegān"
+        - en: "Depletion: excess sex exhausts śukra."
+          hi: "क्षय: अति मैथुन से शुक्र-क्षय।"
+          verses: [Ca.2.6.8]
+          q: "tasyātimātraprasaṅgādretaḥ kṣayameti"
+        - en: "Irregular diet: eating against the rules of nature, preparation, combination, quantity, place, time and wholesomeness."
+          hi: "विषमाशन: प्रकृति, करण, संयोग, राशि, देश, काल, उपयोग-संस्था और उपशय के विरुद्ध भोजन।"
+          verses: [Ca.2.6.10]
+          q: "prakṛtikaraṇasaṃyogarāśideśakālopayogasaṃsthopaśayaviṣamānāsevate"
+      dosha:
+        - en: "All three doṣas are aggravated by these four causes; vāta leads."
+          hi: "इन चार कारणों से तीनों दोष कुपित होते हैं; वात प्रधान।"
+          verses: [Ca.2.6.12]
+          q: "etaiścaturbhiḥ śoṣasyāyatanairupasevitairvātapittaśleṣmāṇaḥ prakopamāpadyate"
+      dushya:
+        - en: "Śukra first in the depletion type; then flesh and blood dry up."
+          hi: "क्षयज में पहले शुक्र; फिर मांस और शोणित सूखते हैं।"
+          verses: [Ca.2.6.8]
+          q: "pariśoṣayati māṃsaśoṇite"
+        - en: "In the diet type, food turns mostly into urine and stool, not into body tissue."
+          hi: "विषमाशनज में आहार अधिकतर मूत्र-पुरीष बनता है, धातु नहीं।"
+          verses: [Ca.2.6.10]
+          q: "nānyastathā śarīradhātuḥ"
+      srotas:
+        - en: "The doṣas block the mouths of the channels, so the tissues are not nourished."
+          hi: "दोष स्रोतों के मुख रोक देते हैं, इसलिए धातुओं का पोषण नहीं होता।"
+          verses: [Ca.2.6.10]
+          q: "srotasāmayanamukhāni prativāryāvatiṣṭhante"
+        - en: "Prāṇavaha channels: breathlessness and coryza."
+          hi: "प्राणवह स्रोत: श्वास और प्रतिश्याय।"
+          verses: [Ca.2.6.4]
+          q: "prāṇavahāni srotāṃsyanveti"
+      process:
+        - en: "Over-exertion injures the chest."
+          hi: "अति कर्म से उर क्षत होता है।"
+          verses: [Ca.2.6.4]
+          q: "karmaṇoraḥ kṣaṇyate"
+        - en: "Vāta reaches the injured chest."
+          hi: "क्षत उर में वायु पहुँचता है।"
+          verses: [Ca.2.6.4]
+          q: "tasyoraḥ kṣatamupaplavate vāyuḥ"
+        - en: "It gathers the kapha of the chest, vitiates pitta, and moves up, down and sideways."
+          hi: "वह उर के कफ को लेकर, पित्त को दूषित करते हुए ऊपर, नीचे, तिरछा घूमता है।"
+          verses: [Ca.2.6.4]
+          q: "dūṣayan viharatyūrdhvamadhistiryak ca"
+        - en: "In the joints it causes yawning, body ache and fever; in the stomach anorexia; in the throat hoarseness; in the prāṇavaha channels breathlessness; in the head headache."
+          hi: "संधियों में जृम्भा, अंगमर्द, ज्वर; आमाशय में अरोचक; कंठ में स्वरभेद; प्राणवह स्रोतों में श्वास; सिर में शिरःशूल।"
+          verses: [Ca.2.6.4]
+          q: "śarīrasandhīnāviśati tenāsya jṛmbhā"
+        - en: "Constant cough makes him spit blood from the chest wound; losing blood, he grows weak."
+          hi: "लगातार कास से उरःक्षत से रक्त थूकता है; रक्त जाने से दुर्बल होता है।"
+          verses: [Ca.2.6.4]
+          q: "kāsaprasaṅgādurasi kṣate śoṇitaṃ ṣṭhīvati"
+        - en: "Afflicted by these complications he slowly wastes away."
+          hi: "इन उपद्रवों से पीड़ित होकर वह धीरे-धीरे सूखता है।"
+          verses: [Ca.2.6.4]
+          q: "śanaiḥ śanairupaśuṣyati"
+        - en: "Physicians call it rājayakṣmā because it is the hardest of all diseases (and first afflicted Soma, king of the stars)."
+          hi: "सब रोगों में सबसे कष्टकर होने से (और पहले नक्षत्रराज सोम को होने से) इसे राजयक्ष्मा कहते हैं।"
+          verses: [Ca.2.6.12]
+          q: "kaṣṭatamatvādrājayakṣmāṇamācakṣate"
+      purvarupa:
+        - en: "Coryza, frequent sneezing, salivation, sweet taste in the mouth, no wish for food, finding faults in clean food and vessels, nausea after meals, swelling of face and feet, staring at the hands, white eyes, desire for women, dreams of dry places and of riding dogs, camels and donkeys."
+          hi: "प्रतिश्याय, बार-बार छींक, कफ-प्रसेक, मुख-माधुर्य, अन्न में अरुचि, निर्दोष अन्न-पात्र में दोष देखना, भोजन के बाद हृल्लास, मुख-पाद शोथ, हाथों को बार-बार देखना, नेत्रों में श्वेतता, स्त्रीकामता, सूखे स्थान और श्वान-उष्ट्र-खर पर सवारी के स्वप्न।"
+          verses: [Ca.2.6.13]
+          q: "pratiśyāyaḥ, kṣavathurabhīkṣṇaṃ, śleṣmaprasekaḥ, mukhamādhuryam"
+      rupa:
+        - en: "Eleven signs: fullness of the head, cough, breathlessness, hoarseness, vomiting of phlegm, spitting blood, pain in the sides, pressing pain in the shoulders, fever, diarrhoea, anorexia."
+          hi: "ग्यारह रूप: शिर की पूर्णता, कास, श्वास, स्वरभेद, कफ-छर्दि, रक्त-ष्ठीवन, पार्श्व-शूल, अंसावमर्द, ज्वर, अतिसार, अरोचक।"
+          verses: [Ca.2.6.14]
+          q: "ekādaśarūpāṇi"
+      sadhyata:
+        - en: "Curable if strength, flesh and blood are not depleted and no fatal signs have appeared; a very weak, depleted patient should be refused even with few signs."
+          hi: "बल, मांस, शोणित क्षीण न हों और अरिष्ट न हों तो साध्य; अति दुर्बल, क्षीण रोगी कम लक्षण होने पर भी त्याज्य।"
+          verses: [Ca.2.6.15, Ca.2.6.16]
+          q: "parikṣīṇabalamāṃsaśoṇito balavānajātāriṣṭaḥ"
+      chikitsa:
+        - en: "Prevention in the same chapter: act within your strength, do not suppress urges, guard śukra, and eat by the rules of diet."
+          hi: "इसी अध्याय में बचाव: अपने बल के अनुसार कर्म, वेग न रोकना, शुक्र की रक्षा, आहार-विधि से भोजन।"
+          verses: [Ca.2.6.4, Ca.2.6.8, Ca.2.6.10]
+          q: "aviṣamamāhāramāharet"
+
+  - id: unmada
+    name: {iast: "Unmāda", en: "Unmāda (insanity, psychosis)", hi: "उन्माद", mr: "उन्माद"}
+    chapter: Ca.2.7
+    summary:
+      en: "In a person with a weak mind and excess doṣas, unwholesome food and conduct and emotional shocks shake the intellect; the aggravated doṣas reach the heart, cover the channels of the mind and produce unmāda."
+      hi: "दुर्बल सत्त्व और बढ़े दोषों वाले व्यक्ति में अहित आहार-आचार और मानसिक आघात बुद्धि को विचलित करते हैं; कुपित दोष हृदय में पहुँचकर मनोवह स्रोतों को ढककर उन्माद उत्पन्न करते हैं।"
+    ask: {en: "What is the samprapti of unmada?", hi: "उन्माद की संप्राप्ति क्या है?", mr: "उन्मादाची संप्राप्ती काय आहे?"}
+    stages:
+      nidana:
+        - en: "Timid people with a weak mind and excess doṣas eating unclean, spoiled, unaccustomed food irregularly, irregular activities, great depletion; a mind struck by desire, anger, greed, joy, fear, delusion, grief, worry or shock."
+          hi: "भीरु, दुर्बल सत्त्व, बढ़े दोष वाले व्यक्ति; मलिन, विकृत, अनुचित आहार का विषम सेवन, विषम चेष्टा, अति क्षीणता; काम, क्रोध, लोभ, हर्ष, भय, मोह, शोक, चिंता, उद्वेग से आहत मन।"
+          verses: [Ca.2.7.4]
+          q: "samalavikṛtopahitānyanucitānyāhārajātāni"
+        - en: "Āgantu (exogenous) unmāda: its root is prajñāparādha, wilful wrong conduct such as disrespecting gods, teachers and elders."
+          hi: "आगंतुज उन्माद: मूल कारण प्रज्ञापराध, जैसे देव, गुरु, वृद्धों का अपमान।"
+          verses: [Ca.2.7.10]
+          q: "tasya ca hetuḥ prajñāparādha eveti"
+      dosha:
+        - en: "Five unmāda: vāta, pitta, kapha, sannipāta and āgantu."
+          hi: "पाँच उन्माद: वातज, पित्तज, कफज, सान्निपातिक और आगंतुज।"
+          verses: [Ca.2.7.3]
+          q: "vātapittakaphasannipātāgantunimittāḥ"
+      dushya:
+        - en: "Manas and buddhi: unmāda is derangement of mind, intellect, awareness, knowledge, memory, desire, habit, behaviour and conduct."
+          hi: "मन और बुद्धि: उन्माद मन, बुद्धि, संज्ञा, ज्ञान, स्मृति, भक्ति, शील, चेष्टा और आचार का विभ्रम है।"
+          verses: [Ca.2.7.5]
+          q: "manobuddhisaṃjñājñānasmṛtibhaktiśīla"
+      srotas:
+        - en: "Manovaha channels (channels of the mind), which the doṣas cover."
+          hi: "मनोवह स्रोत, जिन्हें दोष ढक देते हैं।"
+          verses: [Ca.2.7.4]
+          q: "manovahāni srotāṃsyāvṛtya"
+      process:
+        - en: "The mind is weakened and the intellect shaken."
+          hi: "मन उपहत और बुद्धि विचलित होती है।"
+          verses: [Ca.2.7.4]
+          q: "manasyupahate buddhau ca pracalitāyām"
+        - en: "The aggravated doṣas reach the heart."
+          hi: "कुपित दोष हृदय में पहुँचते हैं।"
+          verses: [Ca.2.7.4]
+          q: "doṣāḥ prakupitā hṛdayamupasṛtya"
+        - en: "They cover the channels of the mind and produce unmāda."
+          hi: "मनोवह स्रोतों को ढककर उन्माद उत्पन्न करते हैं।"
+          verses: [Ca.2.7.4]
+          q: "manovahāni srotāṃsyāvṛtya janayantyunmādam"
+        - en: "Unmāda shows as derangement of mind, intellect, awareness, knowledge, memory, desire, habit, behaviour and conduct."
+          hi: "उन्माद मन, बुद्धि, संज्ञा, ज्ञान, स्मृति, भक्ति, शील, चेष्टा, आचार के विभ्रम के रूप में दिखता है।"
+          verses: [Ca.2.7.5]
+          q: "ceṣṭācāravibhramaṃ vidyāt"
+      purvarupa:
+        - en: "Emptiness in the head, restless eyes, ringing in the ears, heavy breathing, salivation, no wish for food, indigestion, tight chest, misplaced brooding and anxiety, constant horripilation, fever, dreams of whirling and unsteady forms."
+          hi: "शिर में शून्यता, नेत्रों में व्याकुलता, कर्णनाद, उच्छ्वास अधिक, मुख-स्राव, अरुचि, अविपाक, हृद्ग्रह, अस्थान में ध्यान-उद्वेग, लोमहर्ष, ज्वर, भ्रांत-चलित रूपों के स्वप्न।"
+          verses: [Ca.2.7.6]
+          q: "śirasaḥ śūnyatā, cakṣuṣorākulatā, svanaḥ karṇayoḥ"
+      rupa:
+        - en: "Vāta: wandering constantly, sudden movements of eyes, brows, lips and limbs, incoherent talk, froth at the mouth, laughing, dancing and singing out of place, emaciation, rough skin."
+          hi: "वातज: निरंतर घूमना, नेत्र-भ्रू-ओष्ठ-अंगों का अचानक विक्षेप, असंबद्ध वाणी, मुख से फेन, अस्थान में हँसना-नाचना-गाना, कृशता, रूक्षता।"
+          verses: [Ca.2.7.71]
+          q: "parisaraṇamajasram"
+        - en: "Pitta: intolerance, anger, excitement, striking self or others with weapons, sticks or fists, craving shade, cold water and food, coppery, green or yellow eyes."
+          hi: "पित्तज: अमर्ष, क्रोध, संरंभ, शस्त्र-लकड़ी-मुट्ठी से अपने या दूसरों पर प्रहार, छाया-शीतल जल-अन्न की इच्छा, ताम्र-हरित-हारिद्र नेत्र।"
+          verses: [Ca.2.7.7-2]
+          q: "amarṣaḥ, krodhaḥ, saṃrambhaścāsthāne"
+        - en: "Kapha: staying in one place, silence, little walking, drooling, no wish for food, liking solitude, dislike of cleanliness, much sleep, swollen face, white, dull eyes."
+          hi: "कफज: एक स्थान पर रहना, मौन, कम चलना, लाला-स्राव, अरुचि, एकांत-प्रियता, शौच-द्वेष, अधिक निद्रा, मुख-शोथ, श्वेत-स्तिमित नेत्र।"
+          verses: [Ca.2.7.7-3]
+          q: "sthānamekadeśe, tūṣṇīṃbhāvaḥ"
+        - en: "Āgantu: strength, valour, memory, knowledge and speech beyond one's own; onset at no fixed time."
+          hi: "आगंतुज: अपनी क्षमता से अधिक बल, वीर्य, स्मृति, ज्ञान, वाणी; उन्माद का कोई नियत काल नहीं।"
+          verses: [Ca.2.7.13]
+          q: "atyātmabalavīryapauruṣaparākrama"
+      sadhyata:
+        - en: "Sannipāta unmāda is incurable; of the āgantu types, the one whose aim is harm (the patient tries to kill himself) is incurable."
+          hi: "सान्निपातिक उन्माद असाध्य; आगंतुज में हिंसा वाला (रोगी आत्मघात का प्रयास करे) असाध्य।"
+          verses: [Ca.2.7.7, Ca.2.7.15]
+          q: "sānnipātikaṃ vidyāt; tamasādhyamācakṣate"
+      chikitsa:
+        - en: "For the curable doṣa types: oleation, sudation, emesis, purgation, enemas, nasal therapy, fumigation, collyrium, massage, and shock or surprise therapies; for āgantu: mantra, medicines, gems, auspicious rites, vows and fasting."
+          hi: "साध्य दोषज में: स्नेह, स्वेद, वमन, विरेचन, बस्ति, नस्य, धूम, अंजन, अभ्यंग, त्रासन-विस्मापन; आगंतुज में: मंत्र, औषधि, मणि, मंगल, बलि, व्रत, उपवास।"
+          verses: [Ca.2.7.8, Ca.2.7.16]
+          q: "snehasvedavamanavirecanāsthāpanānuvāsan"
+
+  - id: apasmara
+    name: {iast: "Apasmāra", en: "Apasmāra (epilepsy)", hi: "अपस्मार", mr: "अपस्मार"}
+    chapter: Ca.2.8
+    summary:
+      en: "In a mind overcome by rajas and tamas, aggravated doṣas reach the heart, the seat of the inner self, and the seats of the senses; stirred by strong emotion they suddenly fill them, and the person falls into darkness with loathsome movements."
+      hi: "रज-तम से आहत चित्त में कुपित दोष हृदय (अंतरात्मा का स्थान) और इंद्रियायतनों में पहुँचते हैं; तीव्र भावों से प्रेरित होकर वे अचानक उन्हें भर देते हैं और व्यक्ति बीभत्स चेष्टा के साथ तम में प्रवेश करता है।"
+    ask: {en: "What is the samprapti of apasmara?", hi: "अपस्मार की संप्राप्ति क्या है?", mr: "अपस्माराची संप्राप्ती काय आहे?"}
+    stages:
+      nidana:
+        - en: "People whose mind is overcome by rajas and tamas, with deranged and excess doṣas, eating unclean, spoiled food irregularly, irregular conduct, or extreme depletion."
+          hi: "रज-तम से आहत चित्त, विक्षुब्ध और बहु दोष वाले व्यक्ति; अशुचि, विकृत आहार का विषम सेवन, विषम चेष्टा, या अति क्षय।"
+          verses: [Ca.2.8.4]
+          q: "rajastamobhyāmupahatacetasām"
+      dosha:
+        - en: "Four apasmāra: vāta, pitta, kapha and sannipāta."
+          hi: "चार अपस्मार: वातज, पित्तज, कफज, सान्निपातिक।"
+          verses: [Ca.2.8.3]
+          q: "vātapittakaphasannipātanimittāḥ"
+      dushya:
+        - en: "Memory (smṛti), intellect (buddhi) and mind (sattva) are disturbed."
+          hi: "स्मृति, बुद्धि और सत्त्व का संप्लव।"
+          verses: [Ca.2.8.5]
+          q: "smṛtibuddhisattvasaṃplavād"
+      srotas:
+        - en: "The heart, best seat of the inner self, and the seats of the senses."
+          hi: "हृदय (अंतरात्मा का श्रेष्ठ आयतन) और इंद्रियायतन।"
+          verses: [Ca.2.8.4]
+          q: "hṛdayamupasṛtyopari tiṣṭhante, tathendriyāyatanāni ca"
+      process:
+        - en: "In such a person the doṣas are aggravated."
+          hi: "ऐसे व्यक्ति में दोष कुपित होते हैं।"
+          verses: [Ca.2.8.4]
+          q: "doṣāḥ prakupitā"
+        - en: "They reach the heart and stay over it and over the seats of the senses."
+          hi: "वे हृदय और इंद्रियायतनों के ऊपर स्थित होते हैं।"
+          verses: [Ca.2.8.4]
+          q: "hṛdayamupasṛtyopari tiṣṭhante"
+        - en: "Stirred by desire, anger, fear, greed, delusion, joy, grief, worry or shock, they suddenly fill the heart and the senses."
+          hi: "काम, क्रोध, भय, लोभ, मोह, हर्ष, शोक, चिंता, उद्वेग से प्रेरित होकर वे अचानक हृदय और इंद्रियों को भर देते हैं।"
+          verses: [Ca.2.8.4]
+          q: "sahasā 'bhipūrayanti"
+        - en: "Then the person has a fit (apasmarati)."
+          hi: "तब व्यक्ति को अपस्मार होता है।"
+          verses: [Ca.2.8.4]
+          q: "tadā janturapasmarati"
+        - en: "Apasmāra: entering darkness with loathsome movements, from disturbance of memory, intellect and mind."
+          hi: "अपस्मार: स्मृति, बुद्धि, सत्त्व के संप्लव से बीभत्स चेष्टा के साथ तम में प्रवेश।"
+          verses: [Ca.2.8.5]
+          q: "bībhatsaceṣṭamāvasthikaṃ tamaḥpraveśam"
+      purvarupa:
+        - en: "Twisting of the brows, constant abnormal eyes, hearing sounds that are not there, drooling, no wish for food, tight chest, distension, weakness, aching bones and body, seeing darkness, fainting, giddiness, dreams of dancing, falling and trembling."
+          hi: "भ्रू-व्युदास, नेत्रों में विकृति, अशब्द-श्रवण, लाला-स्राव, अरुचि, हृदय-ग्रह, आटोप, दुर्बलता, अस्थिभेद, अंगमर्द, तम-दर्शन, मूर्छा, भ्रम, नाचने-गिरने-काँपने के स्वप्न।"
+          verses: [Ca.2.8.6]
+          q: "bhrūvyudāsaḥ satatamakṣṇorvaikṛtam"
+      rupa:
+        - en: "Vāta: frequent fits with quick recovery, bulging eyes, crying out, froth from the mouth, swollen neck, head bent, fingers bent, limbs unsteady; rough, dark nails, eyes, face and skin."
+          hi: "वातज: बार-बार अपस्मार और शीघ्र होश, उभरे नेत्र, प्रलाप, मुख से फेन, ग्रीवा फूलना, सिर टेढ़ा, अंगुलियाँ मुड़ी, हाथ-पैर अस्थिर; नख-नेत्र-मुख-त्वचा रूक्ष, श्याव।"
+          verses: [Ca.2.8.8-1]
+          q: "udvamantaṃ phenam"
+        - en: "Pitta: frequent fits with quick recovery, moaning, striking the ground; green, yellow or coppery nails, eyes, face and skin; sees bloody, fierce, blazing forms."
+          hi: "पित्तज: बार-बार अपस्मार और शीघ्र होश, कराहना, भूमि पर पटकना; हरित-हारिद्र-ताम्र नख-नेत्र-मुख-त्वचा; रक्तयुक्त, उग्र, दीप्त रूप दिखना।"
+          verses: [Ca.2.8.8-2]
+          q: "āsphālayantaṃ bhūmiṃ"
+        - en: "Kapha: fits after long intervals with slow recovery, falling, little abnormal movement, drooling; white nails, eyes, face and skin; sees white, heavy forms."
+          hi: "कफज: देर से अपस्मार और देर से होश, गिरना, कम विकृत चेष्टा, लाला-स्राव; श्वेत नख-नेत्र-मुख-त्वचा; श्वेत, गुरु रूप दिखना।"
+          verses: [Ca.2.8.8-3]
+          q: "cirādapasmarantaṃ, cirācca saṃjñāṃ pratilabhamānaṃ"
+      sadhyata:
+        - en: "Sannipāta apasmāra, with all signs combined, is incurable."
+          hi: "सब लक्षणों वाला सान्निपातिक अपस्मार असाध्य है।"
+          verses: [Ca.2.8.8-4]
+          q: "samavetasarvaliṅgamapasmāraṃ sānnipātikaṃ vidyāt, tamasādhyam"
+      chikitsa:
+        - en: "Strong cleansing and pacifying therapies according to the doṣa; mantra and similar measures when an āgantu factor joins."
+          hi: "दोष के अनुसार तीक्ष्ण संशोधन और उपशमन; आगंतु के संयोग में मंत्र आदि।"
+          verses: [Ca.2.8.10]
+          q: "tīkṣṇāni saṃśodhanānyupaśamanāni ca yathāsvaṃ"

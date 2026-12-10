@@ -104,6 +104,15 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+_FORMULA = re.compile(r"vyākhyāsyām|yathovāca bhagavān|iti ha smāha|^\s*athāta?[ḥs]?|^\s*athāto|ityadhyāyārthasaṅgrah|vyākhyātā[ḥs]?\s*/*\s*$|adhyāyaḥ\s*[/|]*\s*$")
+
+
+def _formulaic(text: str) -> bool:
+    """A short chapter-opening or closing formula (no teaching content of its own)."""
+    t = (text or "").strip()
+    return len(t) < 90 and bool(_FORMULA.search(t))
+
+
 def _boundary(run_id: str, n: int, text: str, meta: dict, locations: list[str] | None = None) -> Claim:
     return Claim(
         claim_id=f"{run_id}-b{n}", text=text, claim_type="boundary_statement", evidence_ids=[],
@@ -328,6 +337,10 @@ class Engine:
                                             source_filter=req.source_filter)
         timings["retrieve_ms"] = (time.perf_counter() - t) * 1000
         domain_direct = [c for c in direct if c not in self.terms.meta_ids]
+        if not domain_direct and len(raw.split()) <= 4:   # whitespace words: \w misses Devanagari vowel signs
+            # a bare textbook term such as "samprapti", "hetu" or "nidana" names a meta intent and no disease:
+            # the passages that carry that term are the evidence (same BM25 and concept-match rule)
+            domain_direct = [c for c in direct if c != "intent_definition"]
         ok, why = answerability(hits, domain_direct)
         if requested_cards:
             ok, why = True, "explicit locator requested and resolved"
@@ -371,6 +384,10 @@ class Engine:
         for h in hits:
             if h.passage.passage_id in seen:
                 continue
+            if _formulaic(h.passage.text_iast):
+                continue    # chapter openings/closings ("athāto ... vyākhyāsyāmaḥ", "iti ha smāha") carry no teaching
+            if domain_direct and not requested_cards and not set(h.matched_concepts) & set(domain_direct + list(self.terms.meta_ids)):
+                continue    # matched only through a model-suggested concept, not the user's own term (clinical lead, 9 Dec)
             seen.add(h.passage.passage_id)
             cards.append(EvidenceCard(label="", passage=h.passage, retrieval=h.as_dict(), role="primary", matched_concepts=h.matched_concepts))
         if cards:
