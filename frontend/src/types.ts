@@ -35,7 +35,17 @@ export interface RunResult {
   facts: CaseFact[]; safety_alerts: SafetyAlert[]; missing_information: string[]; evidence: EvidenceCard[];
   claims: Claim[]; rejected_claims: Claim[]; answer_notice: string; escalation_message?: string | null;
   unresolved_questions: string[]; trace: RunTrace; revalidated_at?: string | null; stale: boolean; stale_reasons: string[];
-  cached?: boolean; classical_rules?: ClassicalRule[];
+  cached?: boolean; classical_rules?: ClassicalRule[]; monographs?: Monograph[]; formulations?: Formulation[];
+}
+export interface Monograph {
+  id: string; volume: number; number: number; title: string; botanical: string; family: string; definition: string;
+  synonyms_sanskrit: string; properties: Record<string, string>; formulations: string; therapeutic_uses: string;
+  dose: string; constituents: string; source: string; citation: string;
+}
+export interface Formulation {
+  id: string; part: string; chapter: number; number: number; name: string; synonym: string; reference: string;
+  ingredients: { name: string; part: string; quantity: string }[]; dose: string; anupana: string; therapeutic_uses: string;
+  source: string; citation: string;
 }
 export interface Health {
   api: string; version: string; deploy_mode: string; llm: Record<string, any>; llm_mode_configured: string;

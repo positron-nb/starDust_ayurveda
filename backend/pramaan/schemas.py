@@ -176,6 +176,8 @@ class RunResult(BaseModel):
     escalation_message: Optional[str] = None
     unresolved_questions: list[str] = []
     classical_rules: list[dict] = []  # curated classical restrictions matched by the question (study material)
+    monographs: list[dict] = []  # Ayurvedic Pharmacopoeia of India single-drug monographs (reference, not classical evidence)
+    formulations: list[dict] = []  # Ayurvedic Formulary of India entries named in the question (reference)
     trace: RunTrace
     revalidated_at: Optional[str] = None
     stale: bool = False

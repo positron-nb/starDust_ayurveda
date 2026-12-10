@@ -17,6 +17,9 @@ from functools import lru_cache
 
 import yaml
 
+# bump when a code change alters results, so cached runs are not served stale
+PIPELINE_REV = "2026-12-11.2"
+from .monographs import CONCEPT_BOTANICAL, find_formulations, find_monographs, monographs_version
 from .config import (AYURPARAM_MODEL_ID, AYURPARAM_REVISION, EMBED_MODEL_ID, PROMPT_VERSION, settings)
 from .corpus.store import CorpusStore
 from .ledger import build_claims, similar
@@ -153,7 +156,7 @@ class Engine:
             "filter": req.source_filter, "mode": req.retrieval_mode, "use_model": req.use_model,
             "model": AYURPARAM_MODEL_ID, "rev": AYURPARAM_REVISION, "prompt": PROMPT_VERSION,
             "corpus": self.store.corpus_version(), "rules": self.policy.version, "terms": self.terms.version,
-            "llm_mode": self.llm.mode,
+            "llm_mode": self.llm.mode, "monographs": monographs_version(), "pipeline": PIPELINE_REV,
         }
         return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -275,7 +278,10 @@ class Engine:
             return RunResult(run_id=run_id, status=status, query=raw, lang=lang, normalized_query=normalized, facts=facts,
                              safety_alerts=alerts, missing_information=missing, evidence=evidence, claims=claims,
                              rejected_claims=rejected, answer_notice=notice, escalation_message=esc,
-                             unresolved_questions=unresolved or [], classical_rules=list(classical_out), trace=trace)
+                             unresolved_questions=unresolved or [], classical_rules=list(classical_out),
+                             monographs=[] if status == "escalated" else find_monographs(raw + " " + (iast or ""), list(direct)),
+                             formulations=[] if status == "escalated" else find_formulations(raw + " " + (iast or "")),
+                             trace=trace)
 
         # 3. safety precheck: escalation stops ordinary content
         esc = escalation(facts, self.policy, lang)
@@ -309,7 +315,13 @@ class Engine:
 
         # 5. AyurParam stage 1: concept/query expansion
         expanded: dict[str, list[str]] = {}
-        if req.use_model and self.llm.mode != "off" and settings.ayurparam_expand:
+        # a bare herb name ('amruta', 'pippali') is already exact; model expansion only pulled in unrelated
+        # agni/ajīrṇa verses there (clinical lead, 10 Dec 2026), so it is skipped for short herb questions.
+        herb_only = len(raw.split()) <= 4 and any(c in CONCEPT_BOTANICAL for c in direct)
+        if herb_only:
+            stages.append(StageTrace(name="ayurparam_expand", ran=False, mode="skipped",
+                                     detail={"note": "short herb-name question: the herb's own term is used without expansion"}))
+        elif req.use_model and self.llm.mode != "off" and settings.ayurparam_expand:
             t = time.perf_counter()
             g = self.llm.generate(build_expand_prompt(raw), stage="expand", max_new_tokens=32)
             timings["expand_ms"] = (time.perf_counter() - t) * 1000

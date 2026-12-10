@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { api } from "../api";
-import type { CaseFact, Claim, ClassicalRule, EvidenceCard, Health, RunResult, TriState } from "../types";
+import type { CaseFact, Claim, ClassicalRule, EvidenceCard, Formulation, Monograph, Health, RunResult, TriState } from "../types";
 import { Chip, ErrorBox, Highlight, Section, Spinner } from "./common";
 
 const FACT_LABELS: Record<string, string> = {
@@ -111,6 +111,53 @@ export function TextProvenance({ p }: { p: { source_id: string; text_etext?: str
         <p className="mt-1 text-[11px] text-muted">Verse numbers follow the SARIT e-text of Aṣṭāṅga Saṅgraha; printed editions (e.g. I-AIM) number some verses differently, by a varying amount.</p>
       )}
     </>
+  );
+}
+
+function MonographPanel({ items }: { items: Monograph[] }) {
+  return (
+    <Section title={`Ayurvedic Pharmacopoeia of India · ${items.length} monograph(s)`} className="border-forest-700/30">
+      <p className="text-[11px] text-muted mb-2">Reference data from the Government of India pharmacopoeia, not a classical verse. Doses are the API's standard doses for the crude drug, not advice for a patient.</p>
+      <div className="space-y-2">
+        {items.map((m) => (
+          <details key={m.id} className="rounded-md border border-line bg-white p-3 text-sm" open={items.length === 1}>
+            <summary className="cursor-pointer font-medium text-forest-700">{m.title} <span className="font-normal italic text-muted">{m.botanical}{m.family ? ` (${m.family})` : ""}</span></summary>
+            <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-2 gap-y-1 text-[13px]">
+              {m.synonyms_sanskrit && <><dt className="text-muted">Synonyms</dt><dd>{m.synonyms_sanskrit}</dd></>}
+              {Object.entries(m.properties).map(([k, v]) => <React.Fragment key={k}><dt className="text-muted">{k}</dt><dd>{v}</dd></React.Fragment>)}
+              {m.therapeutic_uses && <><dt className="text-muted">Therapeutic uses</dt><dd>{m.therapeutic_uses}</dd></>}
+              {m.formulations && <><dt className="text-muted">Formulations</dt><dd>{m.formulations}</dd></>}
+              {m.dose && <><dt className="text-muted">Dose</dt><dd>{m.dose}</dd></>}
+              {m.constituents && <><dt className="text-muted">Constituents</dt><dd>{m.constituents}</dd></>}
+            </dl>
+            <p className="mt-2 text-[11px] text-muted">{m.citation}. {m.definition}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function FormulationPanel({ items }: { items: Formulation[] }) {
+  return (
+    <Section title={`Ayurvedic Formulary of India · ${items.length} formulation(s)`} className="border-forest-700/30">
+      <p className="text-[11px] text-muted mb-2">Reference data from the Government of India formulary, not a classical verse. The dose is the formulary's standard dose, not advice for a patient.</p>
+      <div className="space-y-2">
+        {items.map((f) => (
+          <details key={f.id} className="rounded-md border border-line bg-white p-3 text-sm" open={items.length === 1}>
+            <summary className="cursor-pointer font-medium text-forest-700">{f.name} <span className="font-normal italic text-muted">{f.reference}</span></summary>
+            <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-2 gap-y-1 text-[13px]">
+              {f.synonym && <><dt className="text-muted">Synonym</dt><dd>{f.synonym}</dd></>}
+              {f.therapeutic_uses && <><dt className="text-muted">Therapeutic uses</dt><dd>{f.therapeutic_uses}</dd></>}
+              {f.dose && <><dt className="text-muted">Dose</dt><dd>{f.dose}</dd></>}
+              {f.anupana && <><dt className="text-muted">Anupāna</dt><dd>{f.anupana}</dd></>}
+              {f.ingredients.length > 0 && <><dt className="text-muted">Ingredients</dt><dd>{f.ingredients.map((i) => [i.name, i.part && `(${i.part})`, i.quantity].filter(Boolean).join(" ")).join("; ")}</dd></>}
+            </dl>
+            <p className="mt-2 text-[11px] text-muted">{f.citation}. Ingredient list read from the PDF's two-column layout; check the formulary for the exact recipe.</p>
+          </details>
+        ))}
+      </div>
+    </Section>
   );
 }
 
@@ -396,6 +443,8 @@ export function Workspace({ health, onOpenPassage, onRun, incoming }: { health: 
             </ul>
           </Section>
         )}
+        {result && (result.monographs?.length ?? 0) > 0 && <MonographPanel items={result.monographs!} />}
+        {result && (result.formulations?.length ?? 0) > 0 && <FormulationPanel items={result.formulations!} />}
         {result && (result.classical_rules?.length ?? 0) > 0 && <ClassicalRulesPanel rules={result.classical_rules!} onOpen={onOpenPassage} />}
         <Section title={`Evidence${result ? ` · ${result.evidence.length} passage(s)` : ""}`} right={result && result.evidence.length > 1 ? (
           <div className="flex rounded-md border border-line overflow-hidden text-xs" role="radiogroup" aria-label="Order passages by">

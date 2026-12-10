@@ -630,3 +630,27 @@ def test_formulaic_openings_are_not_evidence_and_treatment_chapters_are_indexed(
     assert any(c.passage.passage_id.startswith(("Ca.6.7.", "Ah.4.19.", "Su.4.9.")) for c in r.evidence)
     r = eng.run(QueryRequest(query="वात प्रकृति के लक्षण", lang="hi", use_model=False))
     assert {c.passage.passage_id.split(".")[0] for c in r.evidence} >= {"Ca", "Su", "Ah"}
+
+
+def test_api_monographs_are_found_by_herb_concept_or_drug_name():
+    """API Part I monographs (parsed from the government PDFs) appear for a herb concept or the drug's own name."""
+    from pramaan.monographs import find_monographs, load_monographs
+    mons = load_monographs()
+    assert len(mons) >= 350 and all(m["properties"].get("Rasa") for m in mons[:50])
+    g = next(m for m in mons if m["id"] == "API-I-1-027")
+    assert g["botanical"].startswith("Tinospora cordifolia") and g["properties"]["Vīrya"] == "Uṣṇa"
+    assert find_monographs("amruta", ["guduchi"])[0]["id"] == "API-I-1-027"
+    assert find_monographs("pippali", ["pippali"])[0]["title"].startswith("PIPPALĪ (")
+    assert find_monographs("What is the dose of Haridra?", [])[0]["title"].startswith("HARIDRĀ")
+    assert find_monographs("vata prakriti", ["vata", "prakriti"]) == []
+
+
+def test_afi_formulations_are_found_only_when_named():
+    from pramaan.monographs import find_formulations, load_formulations
+    assert len(load_formulations()) >= 600
+    assert [f["id"] for f in find_formulations("punarnavasava dose")] == ["AFI-I-1.23"]
+    assert find_formulations("chyawanprash")[0]["name"] == "Cyavanaprāśa"
+    assert find_formulations("punarnavadi kvath churna")[0]["id"] == "AFI-I-4.21"
+    assert find_formulations("what is vata dosha") == [] and find_formulations("pippali") == []
+    p = find_formulations("punarnavasava")[0]
+    assert p["dose"] == "12 to 24 ml" and "Śuṇṭhī" in [i["name"] for i in p["ingredients"]]

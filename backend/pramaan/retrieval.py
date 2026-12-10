@@ -5,6 +5,7 @@ Scores are ranking signals, not clinical confidence probabilities.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 
 import logging
@@ -139,7 +140,9 @@ class DenseIndex:
         from qdrant_client import QdrantClient
         from qdrant_client.models import Distance, PointStruct, VectorParams
 
-        self.collection = "passages_" + store.corpus_version().replace("corpus-", "") + ("" if with_labels else "_nolabels")
+        # the concept labels in the dense text come from the terminology, so its version is part of the key
+        tv = hashlib.sha1(terms.version.encode()).hexdigest()[:8] if with_labels else "nolabels"
+        self.collection = "passages_" + store.corpus_version().replace("corpus-", "") + "_" + tv
         if settings.qdrant_url:
             self.client = QdrantClient(url=settings.qdrant_url, timeout=30)
         else:

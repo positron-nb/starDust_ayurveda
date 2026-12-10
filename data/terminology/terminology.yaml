@@ -7,7 +7,7 @@
 # (NFC). "-?" allows the editorial compound hyphens used in the Aṣṭāṅgahṛdaya e-text.
 # definition_verses: curated, ordered passage ids shown FIRST for a definition-type question about
 # that concept ("what is X"). Chosen from the texts and corrected by the clinical lead (review of 6 Dec 2026).
-version: "terms-2026.12.10.2"
+version: "terms-2026.12.11.2"
 review_status: pending
 concepts:
   - id: agni
@@ -164,7 +164,7 @@ concepts:
   - id: ashwagandha
     label: {iast: aśvagandhā, deva: अश्वगन्धा, en: "Aśvagandhā (Withania somnifera, as commonly identified)", hi: "अश्वगंधा"}
     query_aliases:
-      en: [ashwagandha, ashvagandha, aswagandha, withania]
+      en: [ashwagandha, ashvagandha, aswagandha, withania, "asgandh", "ashwagandh", "winter cherry"]
       hi: [अश्वगंधा, अश्वगन्धा, असगंध]
       sa: [aśvagandhā, ashwagandha]
     passage_patterns: ['aśvagandh', 'āśvagandh']
@@ -173,15 +173,15 @@ concepts:
   - id: guduchi
     label: {iast: "guḍūcī", deva: गुडूची, en: "Guḍūcī (Tinospora cordifolia, as commonly identified)", hi: "गुडूची (गिलोय)"}
     query_aliases:
-      en: ["guduchi", "guduci", "giloy", "gilloy", "amrita", "amrutha", "tinospora"]
-      hi: ["गुडूची", "गिलोय", "गुळवेल", "अमृता"]
+      en: ["guduchi", "guduci", "giloy", "gilloy", "amrita", "amrutha", "tinospora", "amruta", "amritha", "amrut", "gulvel", "gulwel", "guduchee", "gudduchi", "guduchi satva", "madhuparni", "chinnaruha"]
+      hi: ["गुडूची", "गिलोय", "गुळवेल", "अमृता", "अमृत", "गुडुची", "गुरुच"]
       sa: ["guḍūcī", "amṛtā"]
     passage_patterns: ['guḍūc', 'amṛtavall', 'chinnaruh']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: vasa
     label: {iast: "vāsā", deva: वासा, en: "Vāsā (Adhatoda vasica / Justicia adhatoda, as commonly identified)", hi: "वासा (अडूसा)"}
     query_aliases:
-      en: ["vasa", "vasaka", "adulsa", "adusa", "adhatoda", "malabar nut"]
+      en: ["vasa", "vasaka", "adulsa", "adusa", "adhatoda", "malabar nut", "arusa"]
       hi: ["वासा", "वासक", "अडूसा", "अडुळसा"]
       sa: ["vāsā", "vāsaka", "aṭarūṣa"]
     passage_patterns: ['vāsā(?!ṃs)', 'vāsak', '[aā]ṭarūṣ']
@@ -189,7 +189,7 @@ concepts:
   - id: kutaki
     label: {iast: "kaṭukā", deva: कटुका, en: "Kaṭukā / Kaṭurohiṇī (Picrorhiza kurroa, as commonly identified)", hi: "कुटकी"}
     query_aliases:
-      en: ["kutaki", "kutki", "katuka", "katurohini", "picrorhiza"]
+      en: ["kutaki", "kutki", "katuka", "katurohini", "picrorhiza", "katuki"]
       hi: ["कुटकी", "कटुकी", "कटुरोहिणी", "कटुका"]
       sa: ["kaṭurohiṇī", "kaṭukā"]
     passage_patterns: ['kaṭurohiṇ', 'kaṭukarohiṇ']
@@ -197,7 +197,7 @@ concepts:
   - id: tulasi
     label: {iast: "tulasī / surasā", deva: तुलसी, en: "Tulasī / Surasā (Ocimum sanctum, as commonly identified)", hi: "तुलसी"}
     query_aliases:
-      en: ["tulasi", "tulsi", "surasa", "holy basil", "ocimum"]
+      en: ["tulasi", "tulsi", "surasa", "holy basil", "ocimum", "tulas", "basil"]
       hi: ["तुलसी", "सुरसा", "तुळस"]
       sa: ["tulasī", "surasā"]
     passage_patterns: ['surasā', 'tulas']
@@ -205,31 +205,31 @@ concepts:
   - id: chitraka
     label: {iast: "citraka", deva: चित्रक, en: "Citraka (Plumbago zeylanica, as commonly identified)", hi: "चित्रक"}
     query_aliases:
-      en: ["chitrak", "chitraka", "citraka", "plumbago"]
-      hi: ["चित्रक"]
+      en: ["chitrak", "chitraka", "citraka", "plumbago", "chitrakmool", "chitrakamula", "chita"]
+      hi: ["चित्रक", "चित्रकमूल", "चित्ता"]
       sa: ["citraka"]
     passage_patterns: ['citrak']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: pippali
     label: {iast: "pippalī", deva: पिप्पली, en: "Pippalī (Piper longum, long pepper, as commonly identified)", hi: "पिप्पली"}
     query_aliases:
-      en: ["pippali", "pipali", "pippli", "long pepper", "piper longum"]
-      hi: ["पिप्पली", "पीपल", "पिंपळी", "पिपली"]
+      en: ["pippali", "pipali", "pippli", "long pepper", "piper longum", "pipli", "magadhi", "pippalimool", "pippali mool"]
+      hi: ["पिप्पली", "पीपल", "पिंपळी", "पिपली", "मागधी"]
       sa: ["pippalī"]
     passage_patterns: ['pippal']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: trikatu
     label: {iast: "trikaṭu", deva: त्रिकटु, en: "Trikaṭu (śuṇṭhī, marica, pippalī)", hi: "त्रिकटु"}
     query_aliases:
-      en: ["trikatu", "trikat", "vyosha", "tryushana"]
-      hi: ["त्रिकटु", "व्योष"]
+      en: ["trikatu", "trikat", "vyosha", "tryushana", "trikut", "trikatu churna"]
+      hi: ["त्रिकटु", "व्योष", "त्र्यूषण"]
       sa: ["trikaṭu", "vyoṣa", "tryūṣaṇa"]
     passage_patterns: ['trikaṭu', 'tryūṣaṇ', 'vyoṣ']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: panchakola
     label: {iast: "pañcakola", deva: पञ्चकोल, en: "Pañcakola (pippalī, pippalīmūla, cavya, citraka, nāgara)", hi: "पंचकोल"}
     query_aliases:
-      en: ["panchakol", "panchakola", "pancakola"]
+      en: ["panchakol", "panchakola", "pancakola", "panchkol"]
       hi: ["पंचकोल", "पञ्चकोल"]
       sa: ["pañcakola"]
     passage_patterns: ['pañcakol']
@@ -237,24 +237,24 @@ concepts:
   - id: gunja
     label: {iast: "guñjā", deva: गुञ्जा, en: "Guñjā (Abrus precatorius, as commonly identified)", hi: "गुंजा"}
     query_aliases:
-      en: ["gunja", "gunjaa", "abrus"]
-      hi: ["गुंजा", "गुञ्जा"]
+      en: ["gunja", "gunjaa", "abrus", "ratti", "rosary pea"]
+      hi: ["गुंजा", "गुञ्जा", "रत्ती"]
       sa: ["guñjā"]
     passage_patterns: ['guñj']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: vatsanabha
     label: {iast: "vatsanābha", deva: वत्सनाभ, en: "Vatsanābha (Aconitum, as commonly identified)", hi: "वत्सनाभ"}
     query_aliases:
-      en: ["vatsanabh", "vatsanabha", "aconite", "aconitum"]
-      hi: ["वत्सनाभ", "बचनाग"]
+      en: ["vatsanabh", "vatsanabha", "aconite", "aconitum", "vatsnabh", "bachnag", "vachnag", "meetha vish"]
+      hi: ["वत्सनाभ", "बचनाग", "बछनाग", "मीठा विष"]
       sa: ["vatsanābha"]
     passage_patterns: ['vatsanābh']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
   - id: shatavari
     label: {iast: "śatāvarī", deva: शतावरी, en: "Śatāvarī (Asparagus racemosus, as commonly identified)", hi: "शतावरी"}
     query_aliases:
-      en: ["shatavari", "satavari", "asparagus racemosus"]
-      hi: ["शतावरी"]
+      en: ["shatavari", "satavari", "asparagus racemosus", "shatavar", "shatawari", "asparagus"]
+      hi: ["शतावरी", "शतावर"]
       sa: ["śatāvarī"]
     passage_patterns: ['śatāvar']
     note: "Botanical identification is the conventional one; classical references here are textual mentions, not safety evidence."
@@ -339,23 +339,23 @@ concepts:
   - id: dinacharya
     label: {iast: dinacaryā, deva: दिनचर्या, en: "Dinacaryā (daily regimen)", hi: "दिनचर्या"}
     query_aliases:
-      en: [dinacharya, dincharya, dinacarya, daily routine, daily regimen, morning routine, brahma muhurta, snana, bathing, bath, abhyanga, oil massage, tooth brushing, danta dhavana, anjana, gandusha, nasya]
+      en: [dinacharya, dincharya, dinacarya, daily routine, daily regimen, morning routine, brahma muhurta, anjana, nasya, swasthavritta]
       hi: [दिनचर्या, दैनिक दिनचर्या, ब्रह्म मुहूर्त]
       sa: [dinacaryā]
-    passage_patterns: ['brāhme muhūrt', 'danta-?dhāv', 'dantakāṣṭh', 'añjan', 'nasy[aā]', 'gaṇḍūṣ', 'abhyaṅg', 'udvartan', 'snān[aā]', 'sad-?vṛtt', 'ācār']
+    passage_patterns: ['brāhme muhūrt', 'danta-?dhāv', 'nyagrodha-khadira', 'sad-?vrat', 'kaval', 'dantakāṣṭh', 'añjan', 'nasy[aā]', 'gaṇḍūṣ', 'abhyaṅg', 'udvartan', 'snān[aā]', 'sad-?vṛtt', 'ācār']
     definition_verses: [Ah.1.2.1]
   - id: ritucharya
     label: {iast: ṛtucaryā, deva: ऋतुचर्या, en: "Ṛtucaryā (seasonal regimen)", hi: "ऋतुचर्या"}
     query_aliases:
-      en: [ritucharya, rutucharya, rtucarya, seasonal regimen, seasonal routine, seasons, season, winter, summer, monsoon, spring, autumn, ritu, grishma, varsha, sharad, hemanta, shishira, vasanta]
+      en: [ritucharya, rutucharya, rtucarya, seasonal regimen, seasonal routine, seasons, season, winter, summer, monsoon, spring, autumn, ritu, grishma, varsha, sharad, hemanta, shishira, vasanta, adana, adana kala, visarga, visarga kala, uttarayana, dakshinayana]
       hi: [ऋतुचर्या, ऋतु, मौसम, सर्दी, गर्मी, बरसात, वसंत]
       sa: [ṛtucaryā, ṛtu, hemanta, śiśira, vasanta, grīṣma, varṣā, śarad]
-    passage_patterns: ['ṛtu', 'hemant', 'śiśir', 'vasant', 'grīṣm', 'varṣā', 'śarad', 'ādān', 'visarg']
+    passage_patterns: ['ṛtu', 'hemant', 'śiśir', 'vasant', 'grīṣm', 'varṣā', 'śarad', 'ādān', 'visarg', 'ayanam']
     definition_verses: [Ca.1.6.3, Ah.1.3.1]
   - id: nidra
     label: {iast: nidrā, deva: निद्रा, en: "Nidrā (sleep)", hi: "निद्रा (नींद)"}
     query_aliases:
-      en: [nidra, sleep, sleeping, insomnia, sleeplessness, night waking, staying awake at night]
+      en: [nidra, sleep, sleeping, insomnia, anidra, anidraa, sleeplessness, night waking, staying awake at night]
       hi: [निद्रा, नींद, अनिद्रा, रात्रि जागरण]
       sa: [nidrā, svapna, jāgaraṇa]
     passage_patterns: ['nidr', 'svapi', 'svapan', 'jāgar', 'prajāgar']
@@ -565,6 +565,62 @@ concepts:
       sa: [apasmāra]
     passage_patterns: ['apasmār', 'apasmar']
     samprapti_verses: [Ca.2.8.4, Ca.2.8.5]
+  - id: trayopastambha
+    label: {iast: trayopastambha, deva: त्रयोपस्तम्भ, en: "Trayopastambha (three supporting pillars of life)", hi: "त्रयोपस्तम्भ"}
+    query_aliases:
+      en: [trayopastambha, trayopasthambha, trayopastamba, three pillars, three supporting pillars, upastambha]
+      hi: [त्रयोपस्तम्भ, त्रयोपस्तंभ, उपस्तम्भ]
+      sa: [trayopastambha, upastambha]
+    passage_patterns: ['upastamb']
+  - id: kriyakala
+    label: {iast: ṣaṭ kriyākāla, deva: षट् क्रियाकाल, en: "Ṣaṭ kriyākāla (six stages of disease formation)", hi: "षट् क्रियाकाल"}
+    query_aliases:
+      en: [kriyakala, kriya kala, shat kriyakala, shatkriyakala, six stages of disease, stages of disease formation, sanchaya, prakopa, prasara, sthanasamshraya, vyakti, bheda]
+      hi: [क्रियाकाल, षट् क्रियाकाल, षट्क्रियाकाल, संचय, प्रकोप, प्रसर, स्थानसंश्रय]
+      sa: [kriyākāla]
+    passage_patterns: ['kriyākāl', 'saṃcay', 'prasar[aā]', 'sthānasaṃśray']
+  - id: snana
+    label: {iast: "snāna", en: "Snāna (bathing)", hi: "स्नान"}
+    query_aliases:
+      en: [snana, snaan, bathing, bath, hot water bath, hot water bathing]
+      hi: [स्नान, नहाना]
+      sa: ["snāna"]
+    passage_patterns: ['snān', 'uṣṇāmbu']
+  - id: abhyanga
+    label: {iast: "abhyaṅga", en: "Abhyaṅga (oil massage)", hi: "अभ्यंग"}
+    query_aliases:
+      en: [abhyanga, abhyang, oil massage, massage]
+      hi: [अभ्यंग, अभ्यङ्ग, मालिश]
+      sa: ["abhyaṅga"]
+    passage_patterns: ['abhyaṅg', 'śiraḥ-?śravaṇa-?pād', 'pādābhyaṅg']
+  - id: dantadhavana
+    label: {iast: "dantadhāvana", en: "Dantadhāvana (cleaning the teeth)", hi: "दन्तधावन"}
+    query_aliases:
+      en: [dantadhavana, danta dhavana, dant dhavan, tooth brushing, toothbrush, cleaning the teeth, datun]
+      hi: [दन्तधावन, दंतधावन, दातुन]
+      sa: ["dantadhāvana"]
+    passage_patterns: ['danta-?dhāv', 'dantakāṣṭh', 'nyagrodha-khadira', 'mṛdv-agraṃ']
+  - id: gandusha
+    label: {iast: "gaṇḍūṣa", en: "Gaṇḍūṣa and kavala (gargling, oil pulling)", hi: "गण्डूष"}
+    query_aliases:
+      en: [gandusha, gandush, kavala, kaval, oil pulling, gargling, gargle]
+      hi: [गण्डूष, गंडूष, कवल]
+      sa: ["gaṇḍūṣa"]
+    passage_patterns: ['gaṇḍūṣ', 'kaval']
+  - id: sadvritta
+    label: {iast: "sadvṛtta", en: "Sadvṛtta (code of right conduct)", hi: "सद्वृत्त"}
+    query_aliases:
+      en: [sadvritta, sadvrutta, sadvrutt, sadvrut, code of conduct, right conduct, good conduct]
+      hi: [सद्वृत्त, सदवृत्त, आचार रसायन]
+      sa: ["sadvṛtta"]
+    passage_patterns: ['sad-?vṛtt', 'sad-?vrat', 'sadvṛtt']
+  - id: dosha_sthana
+    label: {iast: "doṣasthāna", en: "Seats (sthāna) of the doṣas", hi: "दोष स्थान"}
+    query_aliases:
+      en: [pradhana sthana, main sites, sites of pitta, sites of vata, sites of kapha, sthana of pitta, sthana of vata, sthana of kapha, seat of pitta, seats of doshas]
+      hi: [दोष स्थान, पित्त के स्थान, वात के स्थान, कफ के स्थान]
+      sa: ["doṣasthāna"]
+    passage_patterns: ['pittasya', 'vātasya', 'kaphasya', 'śleṣmaṇaḥ sthān', 'urah-?kaṇṭha']
   - id: intent_samprapti
     meta: true
     label: {iast: "", deva: "", en: "Pathogenesis (saṃprāpti) intent", hi: "संप्राप्ति"}
