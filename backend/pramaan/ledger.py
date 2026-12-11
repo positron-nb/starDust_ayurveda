@@ -71,7 +71,9 @@ def support_spans(terms: Terminology, card: EvidenceCard, concept_ids: list[str]
     return out
 
 
-GENERIC_CONCEPTS = {"ahara"}
+# 'food' words: 'ahara' and the Āhāra-topic concept share the alias "ahara", so a sentence that merely says
+# "ahara rasa" would otherwise need a verse about the nature of food (found 11 Dec on demo question A)
+GENERIC_CONCEPTS = {"ahara", "ahara_tattva"}
 
 
 def assess_support(claim_concepts: list[str], passage_concepts: set[str]) -> tuple[str, str]:

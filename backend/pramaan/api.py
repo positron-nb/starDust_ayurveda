@@ -259,7 +259,10 @@ def query(req: QueryRequest):
         d["cached"] = True
         return d
     r = eng.run(req)
-    db.save_run(r, req.session_id)
+    # a run where AyurParam was asked for but was unavailable or timed out is not cached: the next
+    # request should try the model again instead of replaying the degraded answer
+    if not (req.use_model and r.status == "retrieval_only"):
+        db.save_run(r, req.session_id)
     d = r.model_dump()
     d["cached"] = False
     return d

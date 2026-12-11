@@ -18,7 +18,7 @@ from functools import lru_cache
 import yaml
 
 # bump when a code change alters results, so cached runs are not served stale
-PIPELINE_REV = "2026-12-11.2"
+PIPELINE_REV = "2026-12-11.3"
 from .monographs import CONCEPT_BOTANICAL, find_formulations, find_monographs, monographs_version
 from .config import (AYURPARAM_MODEL_ID, AYURPARAM_REVISION, EMBED_MODEL_ID, PROMPT_VERSION, settings)
 from .corpus.store import CorpusStore

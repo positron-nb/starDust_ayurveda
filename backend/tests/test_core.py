@@ -654,3 +654,10 @@ def test_afi_formulations_are_found_only_when_named():
     assert find_formulations("what is vata dosha") == [] and find_formulations("pippali") == []
     p = find_formulations("punarnavasava")[0]
     assert p["dose"] == "12 to 24 ml" and "Śuṇṭhī" in [i["name"] for i in p["ingredients"]]
+
+
+def test_food_topic_concept_does_not_block_support():
+    """'ahara rasa' in a sentence must not demand a verse about the nature of food (demo question A, 11 Dec)."""
+    from pramaan.ledger import assess_support
+    assert assess_support(["agni", "mandagni", "ama", "dhatu", "ahara_tattva"], {"agni", "mandagni", "ama", "dhatu"})[0] == "concept_overlap_auto"
+    assert assess_support(["agni", "ama"], {"agni"})[0] == "partial_overlap_auto"
